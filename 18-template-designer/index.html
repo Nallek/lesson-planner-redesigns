@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 18 · Template Designer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Calm week look (mock-up 17): warm paper, one green accent, amber only for "changed", class = thin bar */
+:root{
+  --bg:#f4f1ea; --sf:#fffdf9; --line:#e3ddd0; --line2:#d5cebf; --tint:#faf6ec;
+  --ink:#2b2931; --ink2:#47434d; --mut:#655f6b; --faint:#8a8491;
+  --ac:#3f6f61; --ac-d:#2c5247; --acs:#e6efe9;
+  --warn:#6b4a00; --warn-s:#fbefd2; --warn-l:#ecd59a;
+  --sun:#e0ac2b; --roc:#5d86cf; --aco:#c57a4e; --sat:#9773c4; --win:#4a9aa3;
+  --st-ready:#3d8f64;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;min-width:1240px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+.badge{position:fixed;top:13px;right:12px;z-index:99;font:700 11px/1 Nunito,system-ui,sans-serif;background:var(--ink);color:#fff;padding:7px 11px;border-radius:999px;text-decoration:none}
+.badge span{opacity:.65;font-weight:600;margin-left:5px}
+body.roc .s,body.sat .r{display:none!important}
+
+.top{height:54px;flex:none;display:flex;align-items:center;gap:6px;padding:0 300px 0 16px;background:var(--sf);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px/1 "Baloo 2",sans-serif;margin-right:16px;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--acs);display:grid;place-items:center;color:var(--ac)}
+.nav{display:flex;gap:3px;background:#efeadf;border-radius:999px;padding:4px}
+.nav button{border:0;background:none;white-space:nowrap;padding:6px 16px;border-radius:999px;font-weight:800;color:var(--mut)}
+.nav button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,30,.16)}
+.sp{flex:1}
+.saved{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink2);white-space:nowrap;font-size:13.5px}
+.saved:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--st-ready)}
+
+.head{flex:none;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.head h1{font-size:30px;font-weight:800;line-height:1;margin-top:2px;white-space:nowrap}
+.head p{margin:4px 0 0 6px;color:var(--mut);font-size:13.5px;white-space:nowrap}
+.btn{height:36px;border:1.5px solid var(--line2);background:var(--sf);border-radius:999px;padding:0 15px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+.chg{margin-left:auto;background:var(--warn-s);color:var(--warn);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+.primary{background:var(--ac);color:#fff;border:0;border-radius:13px;padding:0 18px;height:40px;font:800 16.5px/1 "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--ac-d);white-space:nowrap;margin-bottom:3px}
+
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:170px minmax(0,1fr) 268px 300px;gap:12px;padding:0 16px 14px}
+.col{background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.cap{font:800 11.5px/1 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;color:var(--ac);font-weight:800;font-size:13px;white-space:nowrap}
+.grip{width:7px;height:14px;flex:none;opacity:.5;background:radial-gradient(circle,#6f6875 1px,transparent 1.3px) 0 0/3.5px 4.6px;cursor:grab}
+
+/* 1 template list */
+.list{padding:12px 0 0}
+.list h2{font-size:18px;font-weight:800;line-height:1;margin:0 14px 8px}
+.ti{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 0;width:100%;border:0;background:none;text-align:left;line-height:1.2}
+.ti:before{content:"";width:4px;align-self:stretch;border-radius:0 3px 3px 0;background:var(--c)}
+.ti b{display:block;font:700 15.5px/1.15 "Baloo 2",sans-serif}
+.ti small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.ti:hover{background:var(--tint)}
+body.roc .ti[data-t=roc],body.sat .ti[data-t=sat]{background:var(--acs)}
+body.roc .ti[data-t=roc] b,body.sat .ti[data-t=sat] b{color:var(--ac-d)}
+.list hr{border:0;border-top:1px solid var(--line);margin:8px 14px}
+.ti.draft b{color:var(--mut);font-weight:600}
+.newt{margin:8px 12px 0;border:1.5px dashed var(--line2);background:#fff;border-radius:12px;padding:7px 10px;font-weight:800;font-size:13px;text-align:left;line-height:1.25}
+.newt small{display:block;font-weight:600;color:var(--faint);font-size:12px}
+.lfoot{margin-top:auto;border-top:1px solid var(--line);background:var(--tint);padding:9px 13px 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
+
+/* 2 the template */
+.mid{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:18px;flex:none}
+.tname{padding:10px 16px 11px;position:relative}
+.tname:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 3px 3px 0;background:var(--c)}
+.tname .row{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nm{font:800 22px/1 "Baloo 2",sans-serif;border:1.5px solid var(--line2);border-radius:11px;background:#fff;padding:6px 11px 3px;flex:none}
+.used{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;white-space:nowrap}
+.used b{font-weight:800;color:var(--ink2)}
+.uchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:2px 10px 2px 8px;font-weight:800;font-size:13px}
+.uchip i{width:4px;height:13px;border-radius:2px;background:var(--c)}
+.uchip u{text-decoration:none;color:var(--faint);font-weight:700;margin-left:2px}
+.uadd{border:1.5px dashed var(--line2);background:none;border-radius:999px;padding:2px 11px;font-weight:700;font-size:13px;color:var(--ink2)}
+.used2{margin:5px 0 0 2px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.used2 b{color:var(--ink2);font-weight:800}
+.word{margin-left:auto;min-width:0;overflow:hidden;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.word b{color:var(--ink);font-weight:800}
+.ok{color:var(--st-ready);font-weight:800}
+
+.sched{padding:9px 14px 12px}
+.sched .row{display:flex;align-items:center;gap:8px;margin-bottom:7px;white-space:nowrap}
+.seg{display:inline-flex;background:#efeadf;border-radius:999px;padding:3px;gap:2px;margin-left:auto}
+.seg span{padding:2px 11px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--mut)}
+.seg span.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,30,.16)}
+.strip{display:flex;gap:6px;align-items:stretch}
+.per{flex:1 1 0;min-width:0;border:1.5px solid var(--line2);border-radius:12px;background:#fff;padding:5px 8px 6px 7px;display:flex;gap:6px;align-items:center}
+.per div{min-width:0;flex:1}
+.per small{display:block;font:800 11px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.per{cursor:grab}
+.per b{display:block;font:700 15px/1.15 "Baloo 2",sans-serif}
+.strip.r .per b{white-space:nowrap}
+.per time{display:block;font-size:12.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+.per.brk{flex:.62 1 0;background:var(--tint);border-style:dashed}
+.per.brk small{color:var(--faint)}
+.per.home{flex:.8 1 0;background:var(--tint)}
+.padd{flex:none;display:flex}
+.padd button{border:1.5px dashed var(--line2);background:none;border-radius:12px;width:32px;font-weight:800;font-size:18px;color:var(--ink2)}
+
+.form{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.fhd{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;white-space:nowrap}
+.fhd h2{font-size:18px;font-weight:800;line-height:1}
+.fhd .lnk{margin-left:auto}
+.colhd,.fr{display:grid;grid-template-columns:9px minmax(0,1.15fr) 66px minmax(0,1.1fr) 64px;gap:9px;align-items:center}
+.colhd{padding:0 16px 4px 22px;font:800 10.5px/1 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.secs{flex:1;min-height:0;overflow:hidden;padding:0 8px;position:relative}
+.secs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(transparent,var(--sf))}
+.sec{border:1px solid var(--line);border-radius:13px;margin-bottom:7px;background:#fff;overflow:hidden}
+.sech{display:flex;align-items:center;gap:8px;padding:5px 10px 4px 8px;background:var(--tint);border-bottom:1px solid var(--line);white-space:nowrap}
+.sech b{font:800 15px/1.2 "Baloo 2",sans-serif}
+.sech small{color:var(--mut);font-size:12.5px}
+.sech .lnk{margin-left:auto;font-size:12.5px}
+.fr{height:26px;padding:0 8px 0 13px;font-size:13.5px;border-bottom:1px solid #f0ebe0}
+.fr:last-child{border-bottom:0}
+.fr b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr b em{font-style:normal;color:var(--faint);font-weight:600}
+.k{font:800 11.5px/18px Nunito,sans-serif;border-radius:999px;background:#efeadf;color:var(--ink2);text-align:center;white-space:nowrap}
+.k.sp{background:var(--acs);color:var(--ac-d)}
+.fr span{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr span.set{color:var(--ink2);font-weight:700}
+
+.fr b u{text-decoration:none;font:800 10px/1 Nunito,sans-serif;background:var(--warn-l);color:var(--warn);border-radius:999px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.w{font:800 10.5px/1 Nunito,sans-serif;color:var(--st-ready);text-align:right;white-space:nowrap}
+.w.no{color:var(--faint)}
+.fr.sel{background:var(--acs);box-shadow:inset 0 0 0 2px var(--ac);border-radius:9px;border-bottom-color:transparent}
+.fr.new{background:var(--warn-s)}
+.fr.add{color:var(--ac);font-weight:800;font-size:12.5px;display:flex;gap:14px;padding-left:30px}
+
+/* 3 box settings */
+.set{padding:0}
+.sethd{padding:11px 16px 9px;border-bottom:1px solid var(--line)}
+.sethd h2{font-size:19px;font-weight:800;line-height:1.15;margin-top:3px}
+.setb{flex:1;min-height:0;overflow:hidden;padding:9px 16px 0}
+.lb{font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 3px 2px}
+.in{border:1.5px solid var(--line2);border-radius:10px;padding:5px 10px;background:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 92px;gap:7px;margin-bottom:8px}
+.kinds{display:flex;gap:5px;margin-bottom:10px}
+.kinds span{flex:1;text-align:center;border:1.5px solid var(--line2);border-radius:10px;padding:4px 0;font-weight:800;font-size:12.5px;background:#fff;color:var(--ink2);white-space:nowrap}
+.kinds span.on{border-color:var(--ac);background:var(--acs);color:var(--ac-d)}
+.rules{border:1.5px solid var(--line2);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden}
+.ru{display:flex;gap:8px;align-items:flex-start;padding:5px 10px;font-size:13.5px;border-bottom:1px solid #f0ebe0;line-height:1.25}
+.ru:last-child{border-bottom:0}
+.ru i{width:15px;height:15px;border-radius:50%;border:2px solid #b9b3bd;flex:none;margin-top:1px;background:#fff}
+.ru.on{background:var(--acs)}
+.ru.on i{border-color:var(--ac);background:radial-gradient(circle,var(--ac) 0 4px,#fff 4.6px)}
+.ru.on b{font-weight:800;color:var(--ac-d)}
+.ru .sub{display:flex;gap:7px;align-items:flex-start;margin-top:5px;font-size:12.5px;color:var(--ink2);line-height:1.25}
+.ru .sub u{text-decoration:none;width:15px;height:15px;border-radius:5px;background:var(--ac);flex:none;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.ru .pick{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:9px;background:#fff;padding:1px 8px;font-weight:800;font-size:12.5px;margin-top:4px}
+.ru .pick i{width:4px;height:12px;border-radius:2px;border:0;background:var(--sun);margin:0}
+.out{display:grid;grid-template-columns:86px 1fr;gap:5px 8px;font-size:13px;align-items:baseline}
+.out dt{color:var(--mut)}
+.out dd{margin:0;font-weight:700;line-height:1.3}
+.out q{quotes:none;background:#efeadf;border-radius:6px;padding:0 6px;font-weight:800}
+.setf{flex:none;border-top:1px solid var(--line);background:var(--tint);padding:8px 16px 9px;font-size:12.5px;color:var(--mut);line-height:1.3}
+.setf .lnk{color:#9a4b3c;font-size:12.5px;display:block;margin-bottom:1px}
+
+/* 4 live preview */
+.pv{background:#ece7dc;border-color:var(--line2)}
+.pvh{padding:10px 14px 8px;background:var(--sf);border-bottom:1px solid var(--line)}
+.pvh .row{display:flex;align-items:center;gap:8px}
+.pvh h2{font-size:18px;font-weight:800;line-height:1}
+.pvh p{margin:5px 0 0;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.pvh p b{color:var(--ink);font-weight:800}
+.pvb{flex:1;min-height:0;overflow:hidden;padding:9px 9px 0;position:relative}
+.pvb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(transparent,#ece7dc)}
+.pc{background:var(--sf);border:1px solid var(--line);border-radius:13px;margin-bottom:7px;padding:6px 10px 8px}
+.pch{display:flex;align-items:baseline;gap:7px;margin-bottom:3px;white-space:nowrap}
+.pch small{font:800 10px/1 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ac)}
+.pch b{font:800 15px/1.15 "Baloo 2",sans-serif}
+.pch time{margin-left:auto;font-size:11.5px;color:var(--mut);font-weight:700}
+.pf{margin-top:4px}
+.pf label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ink2);margin:0 0 2px 2px;white-space:nowrap}
+.src{margin-left:auto;font:800 10px/15px Nunito,sans-serif;border-radius:999px;padding:0 7px;background:var(--acs);color:var(--ac-d)}
+.src.fx{background:#efeadf;color:var(--ink2)}
+.src.nw{background:var(--warn-l);color:var(--warn)}
+.pin{border:1.5px solid var(--line2);border-radius:8px;background:#fff;min-height:24px;padding:2px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:17px}
+.pin:has(span){display:flex;gap:4px;align-items:center}
+.pin.e{color:var(--faint);font-weight:600;background:#fdfcf9}
+.pin.cp{background:#f1f6f3;border-color:#c9dcd2}
+.pin span{background:var(--acs);color:var(--ac-d);border-radius:999px;padding:0 8px;font:700 12.5px/1.45 "Baloo 2",sans-serif}
+.pin.old span{background:#efeadf;color:var(--mut)}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.ptabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ptabs span{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.ptabs span i{font-style:normal;color:var(--faint);margin-right:4px;font-weight:800}
+.pbrk{text-align:center;font-size:12px;font-weight:800;color:var(--mut);margin:-1px 0 6px;letter-spacing:.03em}
+
+@media(max-width:1345px){
+  .shell{grid-template-columns:160px minmax(0,1fr) 256px 282px;gap:10px}
+  .brand span{display:none}
+  .head p{display:none}
+}
+</style>
+</head>
+<body class="roc">
+<a class="badge" href="../index.html" title="All designs">Mock-up 18 · Template Designer<span>· All designs</span></a>
+
+<header class="top">
+  <div class="brand"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="3.500" width="13" height="12" rx="3"/><path d="M2.500 7.500h13M6 2v3M12 2v3"/></svg></i><span>Lesson Planner</span></div>
+  <nav class="nav" aria-label="Screens">
+    <button>Calendar</button>
+    <button>Planner</button>
+    <button>Worksheet Bank</button>
+    <button>Classes</button>
+    <button class="on">Templates</button>
+  </nav>
+  <div class="sp"></div>
+  <div class="saved">Draft kept 20:30</div>
+</header>
+
+<div class="head">
+  <h1>Templates</h1>
+  <p>How each class's planner form is built, and how a new plan starts.</p>
+  <span class="chg r">2 changes not in use yet</span>
+  <span class="chg s" style="background:none;color:var(--mut);font-weight:700">In use · no changes</span>
+  <button class="btn r">↶ Go back to the version in use</button>
+  <button class="primary r">Use for new plans</button>
+  <button class="btn s">Duplicate</button>
+</div>
+
+<div class="shell">
+
+  <!-- 1 · template list -->
+  <aside class="col list">
+    <h2>Templates</h2>
+    <button class="ti" style="--c:var(--sun)"><div><b>Weekday lesson</b><small>Sunflowers · Tue</small></div></button>
+    <button class="ti" data-t="roc" style="--c:var(--roc)"><div><b>Rockets</b><small>Rockets · Wed + Fri</small></div></button>
+    <button class="ti" style="--c:var(--aco)"><div><b>Little ones</b><small>Acorns · Thu</small></div></button>
+    <button class="ti" data-t="sat" style="--c:var(--sat)"><div><b>Saturday full day</b><small>Saturday Stars · Sat</small></div></button>
+    <hr>
+    <button class="ti draft" style="--c:var(--win)"><div><b>Winter school</b><small>not used by a class yet</small></div></button>
+    <button class="newt">+ New template<small>starts as a copy of one above</small></button>
+    <div class="lfoot">The first four came with the app. They build the form exactly as it worked before.</div>
+  </aside>
+
+  <!-- 2 · the selected template -->
+  <main class="mid">
+    <section class="box tname r" style="--c:var(--roc)">
+      <div class="row"><span class="nm">Rockets</span>
+        <span class="word">Word plan <b>Rockets.docx</b> <span class="ok">✓ 18 of 19 found</span> <button class="lnk">Check</button></span></div>
+      <div class="used"><b>Used by</b>
+        <span class="uchip" style="--c:var(--roc)"><i></i>Rockets · Wed<u>×</u></span>
+        <span class="uchip" style="--c:var(--roc)"><i></i>Rockets · Fri<u>×</u></span>
+        <button class="uadd">+ class or day</button></div>
+      <div class="used2">Wed 8 children · Fri 6 children · <b>5 come on both days</b> (set in Classes)</div>
+    </section>
+    <section class="box tname s" style="--c:var(--sat)">
+      <div class="row"><span class="nm">Saturday full day</span>
+        <span class="word">Word plan <b>Saturday.docx</b> <span class="ok">✓ all 17 found</span> <button class="lnk">Check</button></span></div>
+      <div class="used"><b>Used by</b>
+        <span class="uchip" style="--c:var(--sat)"><i></i>Saturday Stars · Sat<u>×</u></span>
+        <button class="uadd">+ class or day</button></div>
+      <div class="used2">Copies from <b>Sunflowers</b>’ lesson of the same week · no Catch-up box</div>
+    </section>
+
+    <section class="box sched">
+      <div class="row"><span class="cap">Schedule</span>
+        <span class="r" style="color:var(--mut);font-size:13px">4:30 to 6:20 · drag a block to reorder</span>
+        <span class="s" style="color:var(--mut);font-size:13px">10:00 to 14:50 · full day with Lunch · drag a block to reorder</span>
+        <span class="seg r"><span class="on">Both days</span><span>Wed</span><span>Fri</span></span></div>
+      <div class="strip r">
+        <div class="per"><div><small>Period 1</small><b>Circle Time</b><time>4:30–5:20</time></div></div>
+        <div class="per"><div><small>Period 2</small><b>Textbook Time</b><time>5:30–6:10</time></div></div>
+        <div class="per"><div><small>Period 3</small><b>Class Journal</b><time>6:10–6:20</time></div></div>
+        <div class="per home"><div><small>After</small><b>Home Time</b><time>homework</time></div></div>
+        <div class="padd"><button title="Add a period or a break">+</button></div>
+      </div>
+      <div class="strip s">
+        <div class="per"><div><small>Period 1</small><b>Circle Time</b><time>10:00–10:50</time></div></div>
+        <div class="per"><div><small>Period 2</small><b>Textbook Time</b><time>11:00–12:00</time></div></div>
+        <div class="per brk"><div><small>Break</small><b>Lunch</b><time>60 min</time></div></div>
+        <div class="per"><div><small>Period 3</small><b>Language Arts</b><time>13:00–13:50</time></div></div>
+        <div class="per"><div><small>Period 4</small><b>Playtime</b><time>14:00–14:50</time></div></div>
+        <div class="padd"><button title="Add a period or a break">+</button></div>
+      </div>
+    </section>
+
+    <section class="box form">
+      <div class="fhd"><h2>The form</h2><span style="color:var(--mut);font-size:13px">sections and their boxes, top to bottom</span><button class="lnk">+ Add section</button></div>
+      <div class="colhd"><span></span><span>Box</span><span>Kind</span><span>A new plan starts with</span><span style="text-align:right">Word</span></div>
+      <div class="secs">
+        <!-- Rockets -->
+        <div class="sec r">
+          <div class="sech"><i class="grip"></i><b>Lesson facts</b><small>7 boxes</small><button class="lnk">+ Add box</button></div>
+          <div class="fr"><i class="grip"></i><b>Monthly topics</b><span class="k">Text</span><span class="set">the school calendar’s topics</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Target language</b><span class="k">Text</span><span>empty</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Key phrase</b><span class="k">Text</span><span>empty</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Key vocabulary</b><span class="k">Word list</span><span>empty</span><span class="w">✓</span></div>
+          <div class="fr sel"><i class="grip"></i><b>Spelling words <em>last week</em></b><span class="k">Word list</span><span class="set">last week’s new words</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Spelling words <em>this week</em></b><span class="k">Word list</span><span class="set">empty · Fri keeps Wed’s</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Textbooks</b><span class="k">Fills itself</span><span>from the lesson file’s pages</span><span class="w">✓</span></div>
+        </div>
+        <div class="sec r">
+          <div class="sech"><i class="grip"></i><b>Circle Time</b><small>Period 1 · 5 boxes</small><button class="lnk">+ Add box</button></div>
+          <div class="fr"><i class="grip"></i><b>Goal</b><span class="k">Text</span><span>empty</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Warm-up</b><span class="k">Long text</span><span class="set">always “Hello Song + Months Song”</span><span class="w">✓</span></div>
+          <div class="fr new"><i class="grip"></i><b>Speaking challenge<u>new</u></b><span class="k">Long text</span><span class="set">same as last Wed / last Fri</span><span class="w no">in Activity</span></div>
+          <div class="fr"><i class="grip"></i><b>Activity</b><span class="k">Long text</span><span>empty</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Extra time</b><span class="k">Long text</span><span>empty</span><span class="w">✓</span></div>
+        </div>
+        <div class="sec r">
+          <div class="sech"><i class="grip"></i><b>Textbook Time</b><small>Period 2</small></div>
+          <div class="fr"><i class="grip"></i><b>Pages and tabs</b><span class="k sp">Special</span><span class="set">4 starting tabs</span><span class="w">✓</span></div>
+        </div>
+        <!-- Saturday -->
+        <div class="sec s">
+          <div class="sech"><i class="grip"></i><b>Lesson facts</b><small>7 boxes · copied from Sunflowers</small><button class="lnk">+ Add box</button></div>
+          <div class="fr"><i class="grip"></i><b>Monthly topics</b><span class="k">Text</span><span class="set">the school calendar’s topics</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Target language</b><span class="k">Text</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Key phrase</b><span class="k">Text</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Key vocabulary</b><span class="k">Word list</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Spelling words <em>last week</em></b><span class="k">Word list</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Spelling words <em>this week</em></b><span class="k">Word list</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Textbooks</b><span class="k">Fills itself</span><span>from the lesson file’s pages</span><span class="w">✓</span></div>
+        </div>
+        <div class="sec s">
+          <div class="sech"><i class="grip"></i><b>Circle Time</b><small>Period 1 · 4 boxes</small><button class="lnk">+ Add box</button></div>
+          <div class="fr sel"><i class="grip"></i><b>Goal</b><span class="k">Text</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Warm-up</b><span class="k">Long text</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Activity</b><span class="k">Long text</span><span class="set">Sunflowers’ lesson that week</span><span class="w">✓</span></div>
+          <div class="fr"><i class="grip"></i><b>Extra time</b><span class="k">Long text</span><span>empty</span><span class="w">✓</span></div>
+        </div>
+        <div class="sec s">
+          <div class="sech"><i class="grip"></i><b>Playtime</b><small>Period 4</small></div>
+          <div class="fr"><i class="grip"></i><b>What we do</b><span class="k">Long text</span><span class="set">always “We go to the park…”</span><span class="w">✓</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3 · the selected box's settings -->
+  <aside class="col set">
+    <div class="sethd"><span class="cap">Box settings</span>
+      <h2 class="r">Spelling words · last week</h2><h2 class="s">Goal</h2></div>
+    <div class="setb">
+      <div class="lb">Name on the form</div>
+      <div class="two r"><div class="in">Spelling words</div><div class="in" style="color:var(--mut)">last week</div></div>
+      <div class="two s" style="grid-template-columns:1fr"><div class="in">Goal</div></div>
+      <div class="lb">Kind</div>
+      <div class="kinds r"><span>Text</span><span>Long text</span><span class="on">Word list</span></div>
+      <div class="kinds s"><span class="on">Text</span><span>Long text</span><span>Word list</span></div>
+
+      <div class="lb">When a new plan starts, this box is…</div>
+      <div class="rules r">
+        <div class="ru"><i></i><span>Empty</span></div>
+        <div class="ru"><i></i><span>Always the same text</span></div>
+        <div class="ru"><i></i><span>The same as the last lesson</span></div>
+        <div class="ru on"><i></i><div><b>Last week’s “Spelling words · this week”</b>
+          <div class="sub"><u>✓</u><span>A second lesson in the same week keeps the first one’s words <b>(Fri keeps Wed’s)</b></span></div></div></div>
+        <div class="ru"><i></i><span>Copied from another class’s lesson that week</span></div>
+      </div>
+      <div class="rules s">
+        <div class="ru"><i></i><span>Empty</span></div>
+        <div class="ru"><i></i><span>Always the same text</span></div>
+        <div class="ru"><i></i><span>The same as the last lesson</span></div>
+        <div class="ru"><i></i><span>The same box in last week’s lesson</span></div>
+        <div class="ru on"><i></i><div><b>Copied from another class’s lesson that week</b><br>
+          <span class="pick"><i></i>Sunflowers ▾</span>
+          <div class="sub"><u>✓</u><span>Tinted until I edit it, with a “Copy again” button</span></div></div></div>
+      </div>
+
+      <dl class="out r">
+        <dt>Word plan</dt><dd>beside the label <q>Old</q> <span class="ok">✓ found</span></dd>
+        <dt>Lesson file</dt><dd>makes the tab “Spelling: last week”</dd>
+      </dl>
+      <dl class="out s">
+        <dt>Word plan</dt><dd>beside the label <q>Goal</q> <span class="ok">✓ found</span></dd>
+        <dt>Lesson file</dt><dd>shown on the Lesson Plan tab</dd>
+      </dl>
+    </div>
+    <div class="setf"><button class="lnk">Remove this box from the template</button>Plans already written keep what was typed in it.</div>
+  </aside>
+
+  <!-- 4 · live preview -->
+  <aside class="col pv">
+    <div class="pvh">
+      <div class="row"><h2>Live preview</h2>
+        <span class="seg r"><span>Wed</span><span class="on">Fri</span></span>
+        <span class="seg s"><span class="on">Sat</span></span></div>
+      <p class="r">New plan · <b>Fri 18 Dec · Rockets</b></p>
+      <p class="s">New plan · <b>Sat 19 Dec · Saturday Stars</b></p>
+    </div>
+    <div class="pvb">
+      <!-- Rockets, Fri -->
+      <div class="pc r">
+        <div class="pch"><b>Lesson facts</b><time>Week 30 · Ms Hart</time></div>
+        <div class="pf"><label>Monthly topics<span class="src fx">school calendar</span></label><div class="pin">Winter, Day &amp; Night</div></div>
+        <div class="pg2">
+          <div class="pf"><label>Target language</label><div class="pin e">empty</div></div>
+          <div class="pf"><label>Key phrase</label><div class="pin e">empty</div></div>
+        </div>
+        <div class="pf"><label>Spelling words · last week<span class="src">from Wed 16</span></label><div class="pin old"><span>snow</span><span>coat</span><span>boots</span><span>scarf</span><span>gloves</span></div></div>
+        <div class="pf"><label>Spelling words · this week<span class="src">from Wed 16</span></label><div class="pin"><span>frozen</span><span>winter</span><span>mitten</span><span>sledge</span></div></div>
+      </div>
+      <div class="pc r">
+        <div class="pch"><small>Period 1</small><b>Circle Time</b><time>4:30–5:20</time></div>
+        <div class="pf"><label>Goal</label><div class="pin e">empty</div></div>
+        <div class="pf"><label>Warm-up<span class="src fx">always</span></label><div class="pin">Hello Song + Months Song</div></div>
+        <div class="pf"><label>Speaking challenge<span class="src nw">new box · from last Fri</span></label><div class="pin">One-minute talk: my winter holiday</div></div>
+      </div>
+      <div class="pc r">
+        <div class="pch"><small>Period 2</small><b>Textbook Time</b><time>5:30–6:10</time></div>
+        <div class="ptabs"><span><i>1</i>Lesson Plan</span><span><i>2</i>Spelling: this week</span><span><i>3</i>Spelling: last week</span><span><i>4</i>Journal</span><span><i>5</i>Register</span></div>
+      </div>
+      <!-- Saturday -->
+      <div class="pc s">
+        <div class="pch"><b>Lesson facts</b><time>Week 30 · Ms Hart</time></div>
+        <div class="pf"><label>Target language<span class="src">Sunflowers Tue 15</span></label><div class="pin cp">Saying goodbye; short u words</div></div>
+        <div class="pf"><label>Key phrase<span class="src">Sunflowers Tue 15</span></label><div class="pin cp">I’m going now. / Bye-bye! / See you tomorrow.</div></div>
+        <div class="pf"><label>Spelling words · this week<span class="src">Sunflowers Tue 15</span></label><div class="pin cp"><span>bus</span><span>nut</span><span>sun</span><span>cup</span><span>bug</span><span>run</span></div></div>
+      </div>
+      <div class="pc s">
+        <div class="pch"><small>Period 1</small><b>Circle Time</b><time>10:00–10:50</time></div>
+        <div class="pf"><label>Goal<span class="src">Sunflowers Tue 15</span></label><div class="pin cp">Say goodbye politely and read short u words</div></div>
+      </div>
+      <div class="pc s">
+        <div class="pch"><small>Period 2</small><b>Textbook Time</b><time>11:00–12:00</time></div>
+        <div class="ptabs"><span><i>1</i>Lesson Plan</span><span><i>2</i>Hello Song</span><span><i>3</i>SK1 SB p.42</span><span><i>4</i>SK1 SB p.43</span><span><i>5</i>SK1 WB p.38</span><span>+ 6 more</span></div>
+      </div>
+      <div class="pbrk s">Lunch · 60 min</div>
+      <div class="pc s">
+        <div class="pch"><small>Period 3</small><b>Language Arts</b><time>13:00–13:50</time></div>
+        <div class="pf"><label>What we do</label><div class="pin e">empty</div></div>
+      </div>
+      <div class="pc s">
+        <div class="pch"><small>Period 4</small><b>Playtime</b><time>14:00–14:50</time></div>
+        <div class="pf"><label>What we do<span class="src fx">always</span></label><div class="pin">We go to the park and play games in English.</div></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// Two states to tell the story: the Rockets (Wed + Fri) template and the Saturday full day one. "#sat" opens the second.
+const show = (t) => { document.body.className = t; };
+if (location.hash === '#sat') show('sat');
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+</script>
+</body>
+</html>

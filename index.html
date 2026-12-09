@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson Planner · 17 redesign ideas</title>
+<title>Lesson Planner · 18 redesign ideas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #1d2433; --muted: #5d6676; --line: #e3e0d8; --bg: #f7f5f0; --card: #fff;
-          --tweak: #3b7f6b; --rework: #c27a1e; --overhaul: #8a4fb8; --combined: #2e6b5a; --project: #2f6fb3; }
+          --tweak: #3b7f6b; --rework: #c27a1e; --overhaul: #8a4fb8; --combined: #2e6b5a; --tool: #a3532f; --project: #2f6fb3; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 Inter, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   header { max-width: 1240px; margin: 0 auto; padding: 48px 24px 8px; }
@@ -43,11 +43,12 @@
 </head>
 <body>
 <header>
-  <h1>Lesson Planner: 17 redesign ideas</h1>
+  <h1>Lesson Planner: 18 redesign ideas</h1>
   <p class="lede">Mock-ups of a desktop planner for primary English lessons, from small tweaks to total overhauls. Each one shows the same sample lesson (Tue 15 Dec, the Sunflowers class), so they are easy to compare. Click a picture to open the full mock-up. These are pictures only: nothing in them is wired up.</p>
   <div class="filters" role="group" aria-label="Show">
-    <button data-f="all" aria-pressed="true">All 17</button>
+    <button data-f="all" aria-pressed="true">All 18</button>
     <button data-f="combined" aria-pressed="false"><span class="dot" style="background:var(--combined)"></span>Your picks combined</button>
+    <button data-f="tool" aria-pressed="false"><span class="dot" style="background:var(--tool)"></span>New tool</button>
     <button data-f="tweak" aria-pressed="false"><span class="dot" style="background:var(--tweak)"></span>Slight tweaks</button>
     <button data-f="rework" aria-pressed="false"><span class="dot" style="background:var(--rework)"></span>Reworks</button>
     <button data-f="overhaul" aria-pressed="false"><span class="dot" style="background:var(--overhaul)"></span>Total overhauls</button>
@@ -260,10 +261,23 @@ const DESIGNS = [
    "The This Week form (lesson title as switcher, week rail, sticky Lesson file panel with the 11 numbered tabs) in larger rounded type with word chips"
   ],
   "dir": "17-calm-week"
+ },
+ {
+  "num": "18",
+  "name": "Template Designer",
+  "band": "tool",
+  "pitch": "A separate Templates tab where each class's planner form is built: pick a template, drag its sections and boxes, set how each box starts in a new plan, edit the schedule as blocks, and watch a live preview of the new plan.",
+  "points": [
+   "\"Used by: Rockets · Wed + Fri\" chips tie one template to a class and its days; Saturday full day is just a schedule with Lunch and a Period 4",
+   "Each box has one plain start rule (empty, always this text, same as last lesson, last week's words, copied from another class's lesson that week) and shows where it lands on the Word plan",
+   "The live preview shows a new plan for a chosen day with a tag on every prefilled box saying where its value came from; changes are a draft until \"Use for new plans\""
+  ],
+  "dir": "18-template-designer"
  }
 ];
 const BANDS = [
   { key: 'combined', title: 'Your picks combined', note: 'Calendar Home’s start (13), the This Week form (05), Calm colours (04) and Classroom Bright’s type (14), in one design.' },
+  { key: 'tool', title: 'New tool', note: 'The Template Designer: a separate tab where each class’s planner form is built, instead of hard-coded rules.' },
   { key: 'tweak', title: 'Slight tweaks', note: 'Today’s screens, kept recognisable, with one thing fixed at a time.' },
   { key: 'rework', title: 'Reworks', note: 'The same fields and job, in a new layout.' },
   { key: 'overhaul', title: 'Total overhauls', note: 'The whole planner rethought.' }
