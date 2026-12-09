@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 19 · Students &amp; Classes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Calm week look (mock-ups 17 and 18): warm paper, one green accent, class = thin bar or its colour, nothing else coloured */
+@font-face{font-family:"Baloo 2";src:url("fonts/Baloo2-latin.woff2") format("woff2");font-weight:400 800;font-display:block}
+@font-face{font-family:Nunito;src:url("fonts/Nunito-latin.woff2") format("woff2");font-weight:200 1000;font-display:block}
+:root{
+  --bg:#f4f1ea; --sf:#fffdf9; --line:#e3ddd0; --line2:#d5cebf; --tint:#faf6ec;
+  --ink:#2b2931; --ink2:#47434d; --mut:#655f6b; --faint:#8a8491;
+  --ac:#3f6f61; --ac-d:#2c5247; --acs:#e6efe9;
+  --warn:#6b4a00; --warn-s:#fbefd2; --warn-l:#ecd59a;
+  --sun:#e0ac2b; --roc:#5d86cf; --aco:#c57a4e; --sat:#9773c4;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,"Segoe UI","Yu Gothic UI",system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;min-width:1240px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+.badge{position:fixed;top:13px;right:12px;z-index:99;font:700 11px/1 Nunito,system-ui,sans-serif;background:var(--ink);color:#fff;padding:7px 11px;border-radius:999px;text-decoration:none}
+.badge span{opacity:.65;font-weight:600;margin-left:5px}
+
+.top{height:54px;flex:none;display:flex;align-items:center;gap:6px;padding:0 300px 0 16px;background:var(--sf);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px/1 "Baloo 2",sans-serif;margin-right:16px;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--acs);display:grid;place-items:center;color:var(--ac)}
+.nav,.seg{display:flex;gap:3px;background:#efeadf;border-radius:999px;padding:4px}
+.nav button,.seg button{border:0;background:none;white-space:nowrap;padding:6px 16px;border-radius:999px;font-weight:800;color:var(--mut)}
+.nav button.on,.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,30,.16)}
+.seg.sm{padding:3px}.seg.sm button{padding:3px 11px;font-size:12.5px}
+.sp{flex:1}
+.saved{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink2);white-space:nowrap;font-size:13.5px}
+.saved:before{content:"";width:9px;height:9px;border-radius:50%;background:#3d8f64}
+
+.head{flex:none;height:60px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.head h1{font-size:30px;font-weight:800;line-height:1;margin-top:2px;white-space:nowrap}
+.head p{margin:4px 0 0;color:var(--mut);font-size:13.5px;white-space:nowrap}
+.btn{height:34px;border:1.5px solid var(--line2);background:var(--sf);border-radius:999px;padding:0 14px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+.primary{background:var(--ac);color:#fff;border:0;border-radius:13px;padding:0 18px;height:40px;font:800 16.5px/1 "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--ac-d);white-space:nowrap;margin-bottom:3px}
+.cap{font:800 11px/1 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;color:var(--ac);font-weight:800;font-size:13px;white-space:nowrap}
+.col{background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0;display:flex;flex-direction:column;position:relative}
+.grip{width:7px;height:14px;flex:none;opacity:.45;background:radial-gradient(circle,#6f6875 1px,transparent 1.3px) 0 0/3.5px 4.6px;cursor:grab}
+
+body:not(.cls) .v-cls,body.cls .v-stu{display:none!important}
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 556px;gap:12px;padding:0 16px 14px}
+
+/* ---------- student list */
+.tools{display:flex;align-items:center;gap:7px;padding:11px 12px 9px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.search{flex:1 1 120px;min-width:100px;height:34px;border:1.5px solid var(--line2);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8491' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") 11px 50%/15px no-repeat;padding:0 12px 0 33px;font-weight:700;outline:0}
+.search:focus{border-color:var(--ac)}
+.f{height:34px;border:1.5px solid var(--line2);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23655f6b' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") right 10px center no-repeat;padding:0 25px 0 11px;font-weight:800;font-size:13px;appearance:none;outline:0;cursor:pointer;flex:none}
+.f.set,.tog.on{border-color:var(--ac);background-color:var(--acs);color:var(--ac-d)}
+.tog{height:34px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;padding:0 11px;font-weight:800;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex:none}
+#fc{width:92px}#fd{width:66px}#fs{width:84px}#fe{width:80px}#ft{width:94px}
+.sub{display:flex;align-items:center;gap:9px;padding:6px 14px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line);background:var(--tint);white-space:nowrap}
+.sub b{color:var(--ink);font-weight:800}
+.rows{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-bottom:6px}
+.bulk:not([hidden])~.legend{margin-top:0}.rows:has(~.bulk:not([hidden])){padding-bottom:58px}
+.gh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px 4px 0;background:var(--sf);white-space:nowrap}
+.gh:before{content:"";width:5px;height:18px;border-radius:0 3px 3px 0;background:var(--c,#b9b3a6)}
+.gh b{font:800 16.5px/1 "Baloo 2",sans-serif}
+.gh small{color:var(--mut);font-size:12.5px;font-weight:700}
+.r{display:grid;grid-template-columns:18px 140px minmax(0,1fr) 104px 122px 52px;gap:10px;align-items:center;padding:5px 14px;border-top:1px solid #f0ebe0;cursor:pointer;min-height:46px}
+.r:hover{background:var(--tint)}
+.r.sel{background:var(--acs);box-shadow:inset 3px 0 0 var(--ac)}
+.r.off .nm b,.r.off .c2{opacity:.55}
+.ck{width:17px;height:17px;border-radius:6px;border:2px solid #b9b3bd;background:#fff;display:grid;place-items:center;color:#fff;font:800 11px/1 Nunito;padding:0}
+.ck.on{background:var(--ac);border-color:var(--ac)}
+.nm{min-width:0}
+.nm b{display:block;font:700 15.5px/1.15 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font:800 10.5px/1 Nunito,sans-serif;border-radius:999px;padding:2px 7px;background:#e9e4d9;color:var(--ink2);margin-left:5px;vertical-align:2px;letter-spacing:.02em}
+.tag.o{background:none;box-shadow:inset 0 0 0 1.5px var(--line2)}
+.c2{min-width:0}
+.chips{display:flex;gap:5px;white-space:nowrap;overflow:hidden}
+.cchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:0 8px 0 6px;font-weight:800;font-size:12px;line-height:20px;flex:none}
+.cchip i{width:4px;height:12px;border-radius:2px;background:var(--c)}
+.cchip u{text-decoration:none;color:var(--c);font-size:12px;margin-left:-1px}
+.cchip em{font-style:normal;color:var(--mut);font-weight:700}
+.cchip.tmp{border-style:dashed}
+.note{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+/* the week: one cell per day, in the class's colour. Solid = main day, soft = also comes, dashed = for a while, dot = private lesson */
+.wk{display:flex;gap:2px}
+.wk span{width:16px;height:19px;border-radius:5px;font:800 10px/19px Nunito,sans-serif;text-align:center;color:#b5afba;background:#f1ece2;position:relative}
+.wk span.m{background:var(--c);color:#fff}
+.wk span.a{background:color-mix(in srgb,var(--c) 20%,#fff);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
+.wk span.t{background:#fff;color:var(--ink);box-shadow:none;border:1.5px dashed var(--c);line-height:16px}
+.wk span.p:after{content:"";position:absolute;left:50%;bottom:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+.bd{display:flex;gap:4px;flex-wrap:wrap;align-content:center}
+.ek,.pvb{font:800 11.5px/19px Nunito,sans-serif;border-radius:999px;padding:0 8px;white-space:nowrap;background:#e9e4d9;color:var(--ink)}
+.ek.aim{background:none;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink2);border-radius:999px}
+.pvb{background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:4px}
+.pvb:before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset -3px -1px 0 0 #fff}
+.att{display:flex;gap:2px;justify-content:flex-end}
+.att i{width:4px;height:15px;border-radius:2px;background:#8f8a80}
+.att i.x{background:none;box-shadow:inset 0 0 0 1.2px #b9b3a6;height:7px;align-self:flex-end}
+.legend{flex:none;display:flex;gap:14px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);background:var(--tint);font-size:12px;color:var(--mut);white-space:nowrap}
+.legend .wk span{--c:var(--mut)}
+.legend label{display:inline-flex;align-items:center;gap:5px}
+.bulk{position:absolute;left:12px;right:12px;bottom:40px;z-index:5;background:var(--ink);color:#fff;border-radius:14px;padding:7px 8px 7px 14px;display:flex;align-items:center;gap:7px;box-shadow:0 8px 22px rgba(40,30,20,.28);white-space:nowrap}
+.bulk b{font-weight:800;margin-right:4px}
+.bulk button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;height:30px;padding:0 13px;font-weight:800;font-size:13px}
+.bulk button.x{background:none;margin-left:auto;opacity:.75}
+.pop{position:absolute;z-index:20;background:var(--sf);color:var(--ink);border:1px solid var(--line2);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.22);padding:6px;min-width:190px}
+.pop h4{margin:4px 8px 5px;font:800 11px/1 Nunito;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.pop button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:5px 8px;border-radius:9px;font-weight:800;font-size:13.5px;height:auto}
+.pop button:hover{background:var(--acs)}
+.pop button i{width:4px;height:14px;border-radius:2px;background:var(--c)}
+.pop input{width:100%;height:30px;border:1.5px solid var(--line2);border-radius:9px;padding:0 9px;font-weight:700;margin-bottom:4px;outline:0}
+.empty{padding:36px 20px;text-align:center;color:var(--mut)}
+
+/* ---------- detail */
+.dh{display:flex;gap:12px;align-items:flex-start;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:25px;font-weight:800;line-height:1.05;white-space:nowrap}
+.dh .rd{font-size:13px;color:var(--mut);margin-top:2px;white-space:nowrap}
+.ah{margin-left:auto;text-align:right}
+.astrip{display:flex;gap:3px;margin-top:5px;justify-content:flex-end}
+.astrip div{width:31px;border-radius:7px;background:#fff;border:1px solid var(--line);overflow:hidden;text-align:center;font:800 9.5px/1.15 Nunito,sans-serif;color:var(--mut);padding-bottom:2px}
+.astrip div:before{content:"";display:block;height:4px;background:var(--c);margin-bottom:2px}
+.astrip b{display:block;font-size:12px;color:var(--ink);line-height:1.2}
+.astrip div.x{background:#f1ece2}.astrip div.x b{color:var(--faint)}
+.db{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:8px 16px 12px}
+.sec{margin-bottom:9px}
+.sh{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;white-space:nowrap}
+.sh h3{font-size:16px;font-weight:800;line-height:1}
+.sh small{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.sh .lnk{margin-left:auto;font-size:12.5px}
+.g{display:grid;gap:7px}
+.fld label{display:block;font-size:11.5px;font-weight:800;color:var(--ink2);margin:0 0 2px 2px;white-space:nowrap}
+.in{width:100%;height:30px;border:1.5px solid var(--line2);border-radius:10px;padding:0 9px;background:#fff;font-weight:700;font-size:13.5px;outline:0;min-width:0}
+.in:focus{border-color:var(--ac)}
+select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23655f6b' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") right 9px center no-repeat}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 0 2px;line-height:1.3}
+.hint.w{background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:4px 9px;color:var(--ink2);margin-left:0}
+.hint b{font-weight:800;color:var(--ink)}
+.card{border:1.5px solid var(--line2);border-radius:12px;background:#fff;overflow:hidden}
+.mr{display:flex;align-items:center;gap:8px;padding:5px 9px 5px 0;border-bottom:1px solid #f0ebe0;white-space:nowrap;min-height:36px}
+.mr:last-child{border-bottom:0}
+.mr:before{content:"";width:4px;align-self:stretch;border-radius:0 3px 3px 0;background:var(--c)}
+.mr>b{font:700 15px/1 "Baloo 2",sans-serif;width:104px;flex:none;overflow:hidden;text-overflow:ellipsis}
+.mr>b small{display:block;font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.dp{border:1.5px solid var(--line2);background:#fff;border-radius:9px;height:26px;min-width:44px;padding:0 7px;font-weight:800;font-size:12.5px;color:var(--faint)}
+.dp.a{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--ink)}
+.dp.m{border-color:var(--c);background:var(--c);color:#fff}
+.mb{border:1.5px solid var(--line2);background:#fff;border-radius:999px;height:26px;padding:0 10px;font-weight:800;font-size:12.5px;color:var(--mut)}
+.mb.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.when{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.when b{color:var(--ink);font-weight:800}
+.mr.tmp{background:repeating-linear-gradient(135deg,#fff 0 9px,#faf6ec 9px 18px)}
+.x{border:0;background:none;color:var(--faint);font-weight:800;padding:0 2px;font-size:14px}
+.adds{display:flex;gap:6px;margin-top:6px}
+.add{border:1.5px dashed var(--line2);background:none;border-radius:999px;padding:2px 12px;font-weight:800;font-size:12.5px;color:var(--ink2);height:26px;white-space:nowrap}
+.pr{display:grid;grid-template-columns:62px 82px 96px minmax(0,1fr) 14px;gap:6px;align-items:center;padding:5px 8px 5px 9px}
+.ekr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ekp{display:inline-flex;align-items:center;gap:7px;background:#e9e4d9;border-radius:10px;padding:3px 9px 3px 10px;font-size:12.5px;color:var(--ink2);font-weight:700;white-space:nowrap}
+.ekp b{font:800 14.5px/1.3 "Baloo 2",sans-serif;color:var(--ink)}
+.ekp.aim{background:#fff;border:1.5px dashed var(--line2);padding:2px 9px}
+.three{grid-template-columns:1.25fr 1.1fr .9fr}
+.four{grid-template-columns:1.15fr .95fr .8fr 1.1fr .85fr}
+textarea.in{height:46px;padding:5px 9px;resize:none;line-height:1.3;font-family:inherit;display:block}
+
+/* ---------- classes */
+.cshell{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 16px 14px}
+.cgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.cc{max-height:100%}
+.cc.over{outline:3px solid var(--ac);outline-offset:-1px;background:var(--acs)}
+.cch{padding:11px 14px 9px;position:relative;border-bottom:1px solid var(--line)}
+.cch:before{content:"";position:absolute;left:0;top:13px;height:24px;width:5px;border-radius:0 3px 3px 0;background:var(--c)}
+.cch h2{font-size:22px;font-weight:800;line-height:1.1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.cch h2 small{font:700 12.5px/1 Nunito,sans-serif;color:var(--mut)}
+.meta{display:grid;grid-template-columns:58px 1fr;gap:2px 6px;font-size:12.5px;margin-top:6px;white-space:nowrap}
+.meta dt{color:var(--mut)}.meta dd{margin:0;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.uchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:0 9px 0 7px;font-weight:800;font-size:12.5px;line-height:19px}
+.uchip i{width:4px;height:12px;border-radius:2px;background:var(--c)}
+.cnt{display:flex;align-items:center;gap:6px;padding:7px 14px 6px;background:var(--tint);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut);white-space:nowrap}
+.cnt b{font:800 17px/1 "Baloo 2",sans-serif;color:var(--ink)}
+.cnt span{margin-right:6px}
+.mx{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:2px 0 4px}
+.mh,.mrow{display:grid;grid-template-columns:9px minmax(0,1fr) repeat(var(--n),36px);gap:6px;align-items:center;padding:0 12px 0 10px}
+.mh{font:800 10.5px/22px Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:center}
+.mh span:nth-child(2){text-align:left}
+.mrow{height:25px;border-top:1px solid #f3eee4;font-size:13.5px}
+.mrow:hover{background:var(--tint)}
+.mrow .who{border:0;background:none;padding:0;text-align:left;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .who small{font-weight:700;color:var(--mut);font-size:11.5px;margin-left:5px}
+.mrow.off .who{color:var(--faint)}
+.cell{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;justify-self:center;padding:0;font:800 10px/1 Nunito;color:#fff;display:grid;place-items:center}
+.cell.a{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#fff);color:var(--ink)}
+.cell.m{border-color:var(--c);background:var(--c)}
+.cell.t{border:1.5px dashed var(--c);background:#fff}
+.vh{padding:6px 12px 2px 12px;font:800 10.5px/1.4 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--line);margin-top:3px}
+.cf{flex:none;display:flex;align-items:center;gap:8px;padding:7px 12px 8px;border-top:1px solid var(--line);background:var(--tint);font-size:12px;color:var(--mut);position:relative}
+.cf .add{background:#fff}
+.priv{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;white-space:nowrap;flex-direction:row;overflow:hidden}
+.priv h3{font-size:16px;font-weight:800;line-height:1}
+.priv small{color:var(--mut);font-size:12.5px;margin-right:4px}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pchip b{font-weight:800;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:13.5px;z-index:90;box-shadow:0 8px 22px rgba(40,30,20,.28);transition:opacity .2s;white-space:nowrap}
+.toast[hidden]{display:block;opacity:0;pointer-events:none}
+@media (max-width:1330px){.shell{grid-template-columns:minmax(0,1fr) 520px}.r{grid-template-columns:18px 140px minmax(0,1fr) 104px 118px}.r .att,.legend label:last-child{display:none}}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 19 · Students &amp; Classes<span>· All designs</span></a>
+
+<header class="top">
+  <div class="brand"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="12" rx="3"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/></svg></i><span>Lesson Planner</span></div>
+  <nav class="nav" aria-label="Screens">
+    <button>Calendar</button>
+    <button>Planner</button>
+    <button>Worksheet Bank</button>
+    <button class="on">Students</button>
+    <button>Templates</button>
+  </nav>
+  <span class="sp"></span>
+  <span class="saved">All changes saved</span>
+</header>
+
+<div class="head">
+  <h1 id="h1">Students</h1>
+  <div class="seg" id="mode"><button data-m="stu" class="on">Students</button><button data-m="cls">Classes</button></div>
+  <p id="sum"></p>
+  <span class="sp"></span>
+  <button class="btn v-cls">+ New class</button>
+  <button class="primary">+ Add student</button>
+</div>
+
+<!-- ===== Students mode ===== -->
+<div class="shell v-stu">
+  <section class="col">
+    <div class="tools">
+      <input class="search" id="q" placeholder="Search a name" autocomplete="off">
+      <select class="f" id="fc"><option value="">Class</option></select>
+      <select class="f" id="fd"><option value="">Day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select>
+      <select class="f" id="fs"><option value="">School</option><option>Uehonmachi</option><option>Horie</option></select>
+      <select class="f" id="fe"><option value="">Eiken</option><option value="any">Has a pass</option><option value="aim">Aiming for one</option><option value="5">Grade 5</option><option value="4">Grade 4</option><option value="3">Grade 3</option><option value="Pre-2">Pre-2</option><option value="none">None yet</option></select>
+      <button class="tog" id="fp">Private lessons</button>
+      <select class="f" id="ft"><option value="">Current</option><option value="paused">Paused</option><option value="trial">Trial</option><option value="left">Left</option><option value="all">Everyone</option></select>
+    </div>
+    <div class="sub"><span id="count"></span><button class="lnk" id="clear" hidden>Clear filters</button><span class="sp"></span><span>Group by</span>
+      <div class="seg sm" id="grp"><button data-g="class" class="on">Class</button><button data-g="day">Day</button><button data-g="az">A–Z</button></div></div>
+    <div class="rows" id="rows"></div>
+    <div class="bulk" id="bulk" hidden></div>
+    <div class="legend"><b class="cap">Week</b>
+      <label><span class="wk"><span class="m">T</span></span> main day</label>
+      <label><span class="wk"><span class="a">F</span></span> also comes</label>
+      <label><span class="wk"><span class="t">F</span></span> trial or for a while</label>
+      <label><span class="wk"><span class="p" style="margin-bottom:4px">T</span></span> private lesson that evening</label>
+      <label style="margin-left:auto"><span class="att"><i></i><i class="x"></i><i></i></span> last 8 lessons</label>
+    </div>
+  </section>
+  <aside class="col" id="detail"></aside>
+</div>
+
+<!-- ===== Classes mode ===== -->
+<div class="cshell v-cls">
+  <div class="cgrid" id="cgrid"></div>
+  <section class="col priv" id="priv"></section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* Invented children, classes and teachers. Today in the mock-up: Mon 14 Dec 2026. */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat'];
+const C={
+  sun:{n:'Sunflowers',days:['Tue'],sch:'Uehonmachi',room:'Room 1',t:'Ms Hart',age:'ages 7–8',time:'4:30–6:20'},
+  roc:{n:'Rockets',days:['Wed','Fri'],sch:'Uehonmachi',room:'Room 2',t:'Ms Hart',age:'ages 10–11',time:'4:30–6:20'},
+  aco:{n:'Acorns',days:['Thu'],sch:'Uehonmachi',room:'Room 1',t:'Ms Hart',age:'ages 4–5',time:'4:30–6:20'},
+  sat:{n:'Saturday Stars',days:['Sat'],sch:'Horie',room:'Big room',t:'Mr Cole',age:'ages 6–8',time:'10:00–3:00'}
+};
+// d: day → 2 main day, 1 also comes.  kind: 'temp' | 'trial' with from/to.
+const m=(c,d,x)=>Object.assign({c,d},x||{});
+const S=[
+ {id:'mia',n:'Mia Tanabe',k:'みあ たなべ',s:'Mia',m:[m('sun',{Tue:2})],yr:'Year 2',bd:'3 Aug 2018',jn:'Apr 2025',att:'11111111',note:'Read the whole short u page aloud (8 Dec)'},
+ {id:'leo',n:'Leo Hayakawa',k:'れお はやかわ',s:'Leo',m:[m('sun',{Tue:2})],yr:'Year 2',bd:'21 Jan 2019',jn:'Apr 2025',att:'11011110',note:'Away 8 Dec · forgot his workbook twice'},
+ {id:'hana',n:'Hana Mizuno',k:'はな みずの',s:'Hana',m:[m('sun',{Tue:2},{from:'2024-04-09'}),m('roc',{Fri:1},{kind:'temp',label:'for December',from:'2026-12-04',to:'2026-12-25'})],
+  p:[{d:'Thu',t:'6:30 pm',w:'Mr Cole',note:'Eiken 3 interview practice'}],e:[{g:'5',on:'Jan 2026'},{g:'4',on:'Oct 2026'}],aim:{g:'3',on:'Sun 24 Jan 2027',left:'41 days'},
+  yr:'Year 3',bd:'14 May 2018',jn:'Apr 2024',att:'11111111',note:'Joining Rockets on Fridays for December',contact:'Mum collects on Tuesdays; Grandad on Fridays (he waits downstairs). Mum prefers a note in the bag to a phone call.'},
+ {id:'sora',n:'Sora Kitagawa',k:'そら きたがわ',s:'Sora',m:[m('sun',{Tue:2}),m('sat',{Sat:2})],yr:'Year 2',bd:'30 Nov 2018',jn:'Sep 2025',att:'11111011',note:'Two main classes: Tuesday and Saturday'},
+ {id:'ethan',n:'Ethan Brooks',k:'いーさん ぶるっくす',s:'Ethan',m:[m('sun',{Tue:2})],p:[{d:'Thu',t:'7:15 pm',w:'Mr Cole',note:'Reading catch-up'}],aim:{g:'5',on:'Sun 24 Jan 2027',left:'41 days'},yr:'Year 2',bd:'9 Feb 2019',jn:'Apr 2026',att:'11101111'},
+ {id:'yuis',n:'Yui Sakamoto',k:'ゆい さかもと',s:'Yui S',m:[m('sun',{Tue:2})],yr:'Year 2',bd:'17 Jun 2018',jn:'Apr 2025',att:'11111111'},
+ {id:'noah',n:'Noah Fujii',k:'のあ ふじい',s:'Noah',st:'paused',m:[m('sun',{Tue:2})],yr:'Year 2',bd:'2 Oct 2018',jn:'Apr 2025',att:'11100000',note:'Paused since 17 Nov · back Tue 12 Jan'},
+ {id:'emma',n:'Emma Oshiro',k:'えま おおしろ',s:'Emma',m:[m('sun',{Tue:2})],yr:'Year 1',bd:'25 Dec 2019',jn:'Oct 2026',att:'11111101'},
+ {id:'mei',n:'Mei Okabe',k:'めい おかべ',s:'Mei',m:[m('roc',{Wed:2,Fri:2})],p:[{d:'Mon',t:'6:30 pm',w:'Ms Hart',note:'Pre-2 writing'}],e:[{g:'4',on:'Jun 2026'},{g:'3',on:'Oct 2026'}],aim:{g:'Pre-2',on:'Sun 24 Jan 2027',left:'41 days'},yr:'Year 5',bd:'11 Jul 2015',jn:'Apr 2022',att:'11111111',note:'Passed Grade 3 in October'},
+ {id:'riku',n:'Riku Nagase',k:'りく ながせ',s:'Riku',m:[m('roc',{Wed:2,Fri:1})],e:[{g:'5',on:'Jun 2026'}],yr:'Year 5',bd:'6 Mar 2016',jn:'Apr 2023',att:'11011011',note:'Main day is Wednesday; Fridays when football allows'},
+ {id:'yuik',n:'Yui Kimura',k:'ゆい きむら',s:'Yui K',m:[m('roc',{Wed:2,Fri:2})],e:[{g:'5',on:'Jun 2026'}],aim:{g:'4',on:'Sun 24 Jan 2027',left:'41 days'},yr:'Year 4',bd:'19 Sep 2016',jn:'Apr 2024',att:'11111110'},
+ {id:'daiki',n:'Daiki Mori',k:'だいき もり',s:'Daiki',m:[m('roc',{Wed:2,Fri:2})],e:[{g:'5',on:'Oct 2026'}],yr:'Year 4',bd:'28 Apr 2016',jn:'Apr 2024',att:'11111111'},
+ {id:'sara',n:'Sara Inoue',k:'さら いのうえ',s:'Sara',m:[m('roc',{Wed:2,Fri:2})],e:[{g:'4',on:'Oct 2026'}],yr:'Year 5',bd:'1 Dec 2015',jn:'Sep 2023',att:'10111111'},
+ {id:'kenta',n:'Kenta Arai',k:'けんた あらい',s:'Kenta',m:[m('roc',{Wed:2})],e:[{g:'5',on:'Oct 2026'}],yr:'Year 4',bd:'13 Jan 2017',jn:'Apr 2025',att:'11111101'},
+ {id:'nana',n:'Nana Ueda',k:'なな うえだ',s:'Nana',m:[m('roc',{Wed:2})],yr:'Year 4',bd:'8 Aug 2016',jn:'Apr 2025',att:'11110111'},
+ {id:'jun',n:'Jun Hirose',k:'じゅん ひろせ',s:'Jun',m:[m('roc',{Wed:2})],yr:'Year 5',bd:'22 May 2015',jn:'Apr 2024',att:'11111111'},
+ {id:'aya',n:'Aya Matsuda',k:'あや まつだ',s:'Aya',m:[m('roc',{Fri:1})],yr:'Year 4',bd:'4 Nov 2016',jn:'Jun 2026',att:'10110101',note:'No main day: comes on Fridays when she can'},
+ {id:'ren',n:'Ren Kubo',k:'れん くぼ',s:'Ren',st:'trial',m:[m('roc',{Wed:1},{kind:'trial',label:'trial',from:'2026-12-16',to:'2026-12-16'})],yr:'Year 4',bd:'—',jn:'—',att:'',note:'Trial lesson Wed 16 Dec · friend of Daiki'},
+ {id:'kota',n:'Kota Abe',k:'こうた あべ',s:'Kota',m:[m('aco',{Thu:2})],yr:'Kinder',bd:'7 Jul 2021',jn:'Apr 2026',att:'11111111'},
+ {id:'miyu',n:'Miyu Endo',k:'みゆ えんどう',s:'Miyu',m:[m('aco',{Thu:2})],yr:'Kinder',bd:'15 Feb 2022',jn:'Apr 2026',att:'11101111'},
+ {id:'haru',n:'Haru Nishi',k:'はる にし',s:'Haru',m:[m('aco',{Thu:2})],yr:'Kinder',bd:'29 Sep 2021',jn:'Apr 2026',att:'11111011',note:'Shy at the door: give him the name cards job'},
+ {id:'rin',n:'Rin Ogawa',k:'りん おがわ',s:'Rin',m:[m('aco',{Thu:2})],yr:'Kinder',bd:'10 Dec 2021',jn:'Sep 2026',att:'11111111'},
+ {id:'taro',n:'Taro Seki',k:'たろう せき',s:'Taro',m:[m('aco',{Thu:2})],yr:'Kinder',bd:'18 Mar 2022',jn:'Apr 2026',att:'01111110'},
+ {id:'luna',n:'Luna Takagi',k:'るな たかぎ',s:'Luna',sch:'Horie',m:[m('sat',{Sat:2})],yr:'Year 2',bd:'5 May 2018',jn:'Apr 2025',att:'11111111'},
+ {id:'ken',n:'Ken Yoshino',k:'けん よしの',s:'Ken',sch:'Horie',m:[m('sat',{Sat:2})],yr:'Year 1',bd:'27 Oct 2019',jn:'Apr 2026',att:'11011111'},
+ {id:'momo',n:'Momo Iida',k:'もも いいだ',s:'Momo',sch:'Horie',m:[m('sat',{Sat:2})],e:[{g:'5',on:'Oct 2026'}],yr:'Year 3',bd:'12 Jun 2017',jn:'Apr 2024',att:'11111110'},
+ {id:'shun',n:'Shun Baba',k:'しゅん ばば',s:'Shun',sch:'Horie',m:[m('sat',{Sat:2})],yr:'Year 2',bd:'23 Jan 2019',jn:'Apr 2025',att:'11111111'},
+ {id:'emi',n:'Emi Kondo',k:'えみ こんどう',s:'Emi',sch:'Horie',m:[m('sat',{Sat:2})],yr:'Year 1',bd:'16 Aug 2019',jn:'Oct 2026',att:'11101111'},
+ {id:'tomo',n:'Tomo Wada',k:'とも わだ',s:'Tomo',sch:'Horie',st:'left',m:[m('sat',{Sat:2},{to:'2026-10-31'})],yr:'Year 3',bd:'9 Apr 2017',jn:'Apr 2024',att:'11110000',note:'Left at the end of October (moved away)'}
+];
+S.forEach(s=>{s.st=s.st||'active';s.sch=s.sch||'Uehonmachi';s.p=s.p||[];s.e=s.e||[]});
+
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const st={q:'',c:'',d:'',s:'',e:'',p:false,t:'',g:'class',sel:'hana',ck:new Set(['mei','daiki'])};
+const by=id=>S.find(s=>s.id===id);
+const col=c=>`--c:var(--${c})`;
+const fdate=iso=>{const d=new Date(iso+'T00:00:00Z');return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]};
+const span=mm=>mm.from.slice(0,7)===mm.to.slice(0,7)?+mm.from.slice(8)+'–'+fdate(mm.to):fdate(mm.from)+' – '+fdate(mm.to);
+const isMain=mm=>Object.values(mm.d).length>0&&Object.values(mm.d).every(v=>v===2);
+const anyMain=mm=>Object.values(mm.d).some(v=>v===2);
+const daysOf=s=>DAYS.filter(d=>s.m.some(mm=>mm.d[d]));
+const hereCount=s=>[...s.att].filter(x=>x==='1').length;
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+
+/* ---------- list */
+function week(s){
+  return '<span class="wk">'+DAYS.map(d=>{
+    const mm=s.m.find(x=>x.d[d]), p=s.p.some(x=>x.d===d);
+    const k=!mm?'':mm.kind?'t':mm.d[d]===2?'m':'a';
+    return `<span class="${k}${p?' p':''}" ${mm?`style="${col(mm.c)}"`:''} title="${d}${mm?' · '+C[mm.c].n:''}${p?' · private lesson':''}">${d[0]}</span>`}).join('')+'</span>';
+}
+function chip(mm){
+  const dd=Object.keys(mm.d), part=!isMain(mm)&&anyMain(mm);
+  const tail=mm.kind==='trial'?'trial':mm.kind?mm.label.replace('for ','').slice(0,3):part?'★ '+dd.filter(d=>mm.d[d]===2).join(' '):'';
+  return `<span class="cchip${mm.kind?' tmp':''}" style="${col(mm.c)}" title="${isMain(mm)?'Main class':part?'Main day: '+tail.slice(2):mm.kind?mm.label:'Comes, not a main class'}"><i></i>${C[mm.c].n}${isMain(mm)?'<u>★</u>':''}${tail?`<em>${tail}</em>`:''}</span>`;
+}
+function badges(s){
+  let h='';
+  if(s.e.length)h+=`<span class="ek" title="${s.e.map(e=>'Grade '+e.g+' passed '+e.on).join(' · ')}">Eiken ${s.e.map(e=>e.g).join(' · ')}</span>`;
+  if(s.aim)h+=`<span class="ek aim" title="Aiming for Grade ${s.aim.g}: test ${s.aim.on}">→ ${s.aim.g}</span>`;
+  if(s.p.length)h+=`<span class="pvb" title="${s.p.map(p=>p.d+' '+p.t+' · '+p.w).join(', ')}">${s.p.map(p=>p.d).join(' ')}</span>`;
+  return h;
+}
+function row(s){
+  const tag=s.st==='paused'?'<span class="tag">Paused</span>':s.st==='trial'?'<span class="tag o">Trial</span>':s.st==='left'?'<span class="tag">Left</span>':'';
+  const note=s.note||(s.att?`Here ${hereCount(s)} of the last ${s.att.length} lessons`:'');
+  return `<div class="r${st.sel===s.id?' sel':''}${s.st==='paused'||s.st==='left'?' off':''}" data-id="${s.id}">
+    <button class="ck${st.ck.has(s.id)?' on':''}" data-ck="${s.id}" title="Select">${st.ck.has(s.id)?'✓':''}</button>
+    <div class="nm"><b>${s.n}${tag}</b><small>${s.k}${s.s!==s.n.split(' ')[0]?' · '+s.s:''}</small></div>
+    <div class="c2"><div class="chips">${s.m.map(chip).join('')}</div><div class="note">${note}</div></div>
+    ${week(s)}<div class="bd">${badges(s)}</div>
+    <div class="att" title="${s.att?hereCount(s)+' of the last '+s.att.length+' lessons':'No lessons yet'}">${[...s.att].map(x=>`<i class="${x==='1'?'':'x'}"></i>`).join('')}</div></div>`;
+}
+function passes(s){
+  const q=st.q.trim().toLowerCase();
+  if(q&&!(s.n+' '+s.k+' '+s.s+' '+(s.note||'')).toLowerCase().includes(q))return false;
+  if(st.c&&!s.m.some(mm=>mm.c===st.c))return false;
+  if(st.d&&!s.m.some(mm=>mm.d[st.d])&&!s.p.some(p=>p.d===st.d))return false;
+  if(st.s&&s.sch!==st.s&&!s.m.some(mm=>C[mm.c].sch===st.s))return false;
+  if(st.e==='any'&&!s.e.length)return false;
+  if(st.e==='aim'&&!s.aim)return false;
+  if(st.e==='none'&&(s.e.length||s.aim))return false;
+  if(st.e&&!['any','aim','none'].includes(st.e)&&!s.e.some(e=>e.g===st.e))return false;
+  if(st.p&&!s.p.length)return false;
+  if(st.t===''&&s.st==='left')return false;
+  if(st.t&&st.t!=='all'&&s.st!==st.t)return false;
+  return true;
+}
+function renderList(){
+  const list=S.filter(passes).sort((a,b)=>a.n.localeCompare(b.n)), groups=[];
+  if(st.g==='class'){
+    Object.keys(C).forEach(c=>{
+      const g=list.filter(s=>{const mains=s.m.filter(anyMain);return (mains.length?mains:s.m).some(mm=>mm.c===c)});
+      if(g.length)groups.push({c,t:C[c].n,sub:C[c].days.join(' + ')+' · '+C[c].sch,g});
+    });
+  }else if(st.g==='day'){
+    DAYS.forEach(d=>{
+      const g=list.filter(s=>s.m.some(mm=>mm.d[d])||s.p.some(p=>p.d===d));
+      const cs=Object.keys(C).filter(c=>C[c].days.includes(d));
+      if(g.length)groups.push({c:cs[0],t:d,sub:(cs.map(c=>C[c].n).join(', ')||'no class')+(g.some(s=>s.p.some(p=>p.d===d))?' · private lessons in the evening':''),g});
+    });
+  }else if(list.length)groups.push({t:'Everyone',sub:'A–Z',g:list});
+  $('#rows').innerHTML=groups.map(G=>`<div class="gh" ${G.c?`style="${col(G.c)}"`:''}><b>${G.t}</b><small>${G.sub} · ${G.g.length} ${G.g.length===1?'child':'children'}</small></div>`+G.g.map(row).join('')).join('')
+    ||'<div class="empty"><b>No one matches.</b><br>Try fewer filters, or search by reading (はな).</div>';
+  const on=st.q||st.c||st.d||st.s||st.e||st.p||st.t;
+  $('#count').innerHTML=`<b>${list.length}</b> of ${S.length} students`;
+  $('#clear').hidden=!on;
+  [['fc','c'],['fd','d'],['fs','s'],['fe','e'],['ft','t']].forEach(([id,k])=>$('#'+id).classList.toggle('set',!!st[k]));
+  $('#fp').classList.toggle('on',st.p);
+  const n=st.ck.size, b=$('#bulk'); b.hidden=!n;
+  b.innerHTML=`<b>${n} selected</b><button data-b="move">Move to class ▾</button><button data-b="eiken">Add Eiken result ▾</button><button data-b="export">Export</button><button class="x" data-b="clear">Clear ✕</button>`;
+  const cur=S.filter(s=>s.st!=='left');
+  $('#sum').textContent=`${cur.length} children · ${Object.keys(C).length} classes · ${cur.filter(s=>s.p.length).length} with private lessons · ${cur.filter(s=>s.st==='trial').length} trial`;
+}
+
+/* ---------- detail */
+function lessons(s){ // the child's last 8 lesson days before today (Mon 14 Dec 2026)
+  const out=[];
+  for(let i=1;i<90&&out.length<8;i++){
+    const d=new Date(Date.UTC(2026,11,14-i)), iso=d.toISOString().slice(0,10), w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
+    const mm=s.m.find(x=>x.d[w]&&(!x.kind||(iso>=x.from&&iso<=x.to)));
+    if(mm)out.push({iso,w,c:mm.c});
+  }
+  return out.reverse();
+}
+function detail(){
+  const s=by(st.sel), box=$('#detail');
+  if(!s){box.innerHTML='<div class="empty">Click a student to see everything about them.</div>';return}
+  const first=s.n.split(' ')[0], twins=S.filter(x=>x!==s&&x.n.split(' ')[0]===first&&x.st!=='left');
+  const ls=lessons(s), att=s.att.slice(-ls.length).padStart(ls.length,'1');
+  const strip=ls.length?ls.map((l,i)=>`<div class="${att[i]==='1'?'':'x'}" style="${col(l.c)}" title="${C[l.c].n}"><b>${att[i]==='1'?'✓':'–'}</b>${l.w}<br>${fdate(l.iso)}</div>`).join(''):'';
+  box.innerHTML=`
+  <div class="dh"><div><span class="cap">Student</span><h2>${s.n}</h2><div class="rd">${s.k} · ${s.yr} · ${s.sch}</div></div>
+    <div class="ah"><span class="cap">${ls.length?`Here ${[...att].filter(x=>x==='1').length} of the last ${ls.length} lessons`:'No lessons yet'}</span><div class="astrip">${strip}</div>
+    ${ls.length?'':'<div class="hint">The trial lesson is on Wed 16 Dec.</div>'}</div></div>
+  <div class="db">
+   <div class="sec"><div class="g three">
+     <div class="fld"><label>Name</label><input class="in" id="dn" value="${s.n}"></div>
+     <div class="fld"><label>Reading (kana)</label><input class="in" value="${s.k}"></div>
+     <div class="fld"><label>Short name · tabs &amp; Register</label><input class="in" value="${s.s}"></div></div>
+     ${twins.length?`<div class="hint w"><b>Two children called ${first}.</b> ${twins.map(t=>t.n+' ('+t.m.map(x=>C[x.c].n).join(', ')+')').join(', ')} shares the name, so the Register and tabs show <b>${s.s}</b> and <b>${twins[0].s}</b>.</div>`
+       :''}
+   </div>
+   <div class="sec"><div class="g four">
+     <div class="fld"><label>School</label><select class="in"><option${s.sch==='Uehonmachi'?' selected':''}>Uehonmachi</option><option${s.sch==='Horie'?' selected':''}>Horie</option></select></div>
+     <div class="fld"><label>Status</label><select class="in" id="dst">${['active','trial','paused','left'].map(x=>`<option${s.st===x?' selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div>
+     <div class="fld"><label>School year</label><input class="in" value="${s.yr}"></div>
+     <div class="fld"><label>Birthday</label><input class="in" value="${s.bd}"></div>
+     <div class="fld"><label>Joined</label><input class="in" value="${s.jn}"></div></div>
+     ${s.st==='paused'?'<div class="hint"><b>Paused</b>: off every Register until the return date, kept in the class.</div>':s.st==='left'?'<div class="hint"><b>Left</b>: kept for the records, hidden from lists and Registers.</div>':''}
+   </div>
+   <div class="sec"><div class="sh"><h3>Classes</h3><small>Click a day: comes → ★ main day → off</small></div>
+     <div class="card">${s.m.map((mm,i)=>`<div class="mr${mm.kind?' tmp':''}" style="${col(mm.c)}"><b title="${C[mm.c].time}">${C[mm.c].n}<small>${C[mm.c].sch}</small></b>
+       ${C[mm.c].days.map(d=>`<button class="dp ${mm.d[d]===2?'m':mm.d[d]?'a':''}" data-mi="${i}" data-day="${d}">${mm.d[d]===2?'★ ':''}${d}</button>`).join('')}
+       <button class="mb${isMain(mm)?' on':''}" data-main="${i}">${isMain(mm)?'★ Main class':'Main class'}</button>
+       <span class="when">${mm.kind==='trial'?`<b>Trial</b> · ${fdate(mm.from)}`:mm.kind?`<b>${mm.label[0].toUpperCase()+mm.label.slice(1)}</b> · ${span(mm)}`:mm.to?`until ${fdate(mm.to)}`:'every week'}</span>
+       <button class="x" data-rm="${i}" title="Take out of this class">✕</button></div>`).join('')||'<div class="mr" style="--c:var(--line2)"><span class="hint">In no class yet.</span></div>'}</div>
+     <div class="adds"><button class="add" data-add="class">+ Add to a class</button><button class="add" data-add="temp">+ Trial or joining for a while…</button></div>
+     ${s.m.length>1||s.m.some(mm=>!isMain(mm)&&anyMain(mm))||!s.m.some(anyMain)?`<div class="hint">${!s.m.some(anyMain)?'No main class or day: '+first+' is listed on the Register for the days above, and grouped under each class.':s.m.filter(isMain).length>1?first+' has two main classes and is on both Registers every week.':s.m.some(mm=>mm.kind)?`On the ${C[s.m.find(mm=>mm.kind).c].n} Register as “visiting” for those dates only, then drops off by itself.`:'The ★ is on one day, not the whole class: the other day is extra.'}</div>`:''}
+   </div>
+   <div class="sec"><div class="sh"><h3>Private lessons</h3><small>Evenings, one to one. Data only for now.</small><button class="lnk" data-add="priv">+ Add a private lesson</button></div>
+     ${s.p.length?`<div class="card">${s.p.map(p=>`<div class="pr"><select class="in">${DAYS.map(d=>`<option${d===p.d?' selected':''}>${d}</option>`).join('')}</select><input class="in" value="${p.t}"><select class="in"><option${p.w==='Ms Hart'?' selected':''}>Ms Hart</option><option${p.w==='Mr Cole'?' selected':''}>Mr Cole</option></select><input class="in" value="${p.note}"><button class="x">✕</button></div>`).join('')}</div>`:''}
+   </div>
+   <div class="sec"><div class="sh"><h3>Eiken</h3><small>Every grade passed, and the one being aimed for</small></div>
+     <div class="ekr">${s.e.map(e=>`<span class="ekp"><b>Grade ${e.g}</b>passed ${e.on}</span>`).join('')}
+       ${s.aim?`<span class="ekp aim"><b>→ Grade ${s.aim.g}</b>test ${s.aim.on} · ${s.aim.left}</span>`:''}
+       <button class="add" data-add="eiken">+ Add a result</button>${s.aim?'':'<button class="add" data-add="aim">+ Aiming for…</button>'}</div>
+   </div>
+   <div class="sec" style="margin-bottom:0"><div class="sh"><h3>Contact notes</h3><small>Pick-up, family, things to pass on</small><button class="lnk">Register notes (3)</button></div>
+     <textarea class="in" placeholder="Nothing yet">${s.contact||''}</textarea>
+   </div>
+  </div>`;
+}
+
+/* ---------- classes */
+function classes(){
+  $('#cgrid').innerHTML=Object.keys(C).map(c=>{
+    const k=C[c], mem=S.filter(s=>s.st!=='left'&&s.m.some(mm=>mm.c===c)).map(s=>({s,mm:s.m.find(mm=>mm.c===c)}));
+    const reg=mem.filter(x=>!x.mm.kind).sort((a,b)=>Object.keys(b.mm.d).length-Object.keys(a.mm.d).length||k.days.indexOf(Object.keys(a.mm.d)[0])-k.days.indexOf(Object.keys(b.mm.d)[0])||a.s.n.localeCompare(b.s.n));
+    const vis=mem.filter(x=>x.mm.kind), act=reg.filter(x=>x.s.st==='active'), paused=reg.length-act.length;
+    const both=act.filter(x=>k.days.every(d=>x.mm.d[d])).length;
+    const r=x=>{const home=x.s.m.find(o=>o!==x.mm&&anyMain(o));
+      return `<div class="mrow${x.s.st==='paused'?' off':''}" draggable="true" data-id="${x.s.id}" data-from="${c}"><i class="grip"></i>
+      <button class="who" data-open="${x.s.id}">${x.s.n}<small>${x.s.st==='paused'?'paused':x.mm.kind==='trial'?'trial · '+fdate(x.mm.from):x.mm.kind?span(x.mm)+(home?' · '+C[home.c].n:''):home?'also '+C[home.c].n:x.s.p.length?'private '+x.s.p[0].d:''}</small></button>
+      ${k.days.map(d=>`<button class="cell ${!x.mm.d[d]?'':x.mm.kind?'t':x.mm.d[d]===2?'m':'a'}" data-cell="${x.s.id}" data-c="${c}" data-day="${d}" title="${d}: click to change">${x.mm.d[d]===2?'★':''}</button>`).join('')}</div>`};
+    return `<section class="col cc" data-drop="${c}" style="${col(c)};--n:${k.days.length}">
+      <div class="cch"><h2>${k.n}<small>${k.age}</small></h2>
+        <dl class="meta"><dt>Days</dt><dd>${k.days.join(' + ')} · ${k.time}</dd><dt>Where</dt><dd>${k.sch} · ${k.room}</dd><dt>Teacher</dt><dd>${k.t}</dd>
+        <dt>Template</dt><dd><span class="uchip"><i></i>${k.n} · ${k.days.join(' + ')}</span></dd></dl></div>
+      <div class="cnt">${k.days.map(d=>`<b>${act.filter(x=>x.mm.d[d]).length}</b><span>${d}</span>`).join('')}${k.days.length>1?`<b>${both}</b><span>on both days</span>`:''}${vis.length?`<span>+ ${vis.length} visiting</span>`:''}${paused?`<span>· ${paused} paused</span>`:''}</div>
+      <div class="mx"><div class="mh"><span></span><span>${reg.length} in the class</span>${k.days.map(d=>`<span>${d}</span>`).join('')}</div>
+        ${reg.map(r).join('')}${vis.length?'<div class="vh">Visiting or on trial</div>'+vis.map(r).join(''):''}</div>
+      <div class="cf"><button class="add" data-addto="${c}">+ Add student</button><span>or drag a child here</span></div></section>`}).join('');
+  const pv=S.flatMap(s=>s.p.map(p=>({s,p}))).sort((a,b)=>DAYS.indexOf(a.p.d)-DAYS.indexOf(b.p.d)||a.p.t.localeCompare(b.p.t));
+  $('#priv').innerHTML=`<h3>Private lessons</h3><small>evenings, one to one · data only for now</small>`+pv.map(x=>`<span class="pchip"><b>${x.p.d} ${x.p.t}</b>${x.s.n} · ${x.p.w}</span>`).join('')+'';
+}
+function render(){renderList();detail();classes()}
+
+/* ---------- events */
+function closePop(){$$('.pop').forEach(p=>p.remove())}
+function pop(anchor,html,up){closePop();const p=document.createElement('div');p.className='pop';p.innerHTML=html;anchor.parentElement.appendChild(p);
+  p.style.left=anchor.offsetLeft+'px';if(up)p.style.bottom=(anchor.parentElement.offsetHeight-anchor.offsetTop+6)+'px';else p.style.top=(anchor.offsetTop+anchor.offsetHeight+6)+'px';return p}
+const classBtns=()=>Object.keys(C).map(c=>`<button data-pc="${c}" style="${col(c)}"><i></i>${C[c].n} <span style="color:var(--mut);font-weight:700">${C[c].days.join(' + ')}</span></button>`).join('');
+function setMode(mo){document.body.classList.toggle('cls',mo==='cls');$$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mo));$('#h1').textContent=mo==='cls'?'Classes':'Students';closePop()}
+
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.m);history.replaceState(null,'',b.dataset.m==='cls'?'#classes':'#')}};
+$('#q').oninput=e=>{st.q=e.target.value;renderList()};
+[['fc','c'],['fd','d'],['fs','s'],['fe','e'],['ft','t']].forEach(([id,k])=>$('#'+id).onchange=e=>{st[k]=e.target.value;renderList()});
+$('#fp').onclick=()=>{st.p=!st.p;renderList()};
+$('#clear').onclick=()=>{Object.assign(st,{q:'',c:'',d:'',s:'',e:'',p:false,t:''});$('#q').value='';$$('.tools select').forEach(s=>s.value='');renderList()};
+$('#grp').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.g;$$('#grp button').forEach(x=>x.classList.toggle('on',x===b));renderList()};
+$('#rows').onclick=e=>{
+  const ck=e.target.closest('[data-ck]');
+  if(ck){st.ck.has(ck.dataset.ck)?st.ck.delete(ck.dataset.ck):st.ck.add(ck.dataset.ck);renderList();return}
+  const r=e.target.closest('.r');if(r){st.sel=r.dataset.id;renderList();detail()}
+};
+$('#bulk').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const k=b.dataset.b, n=st.ck.size;
+  if(k==='clear'){st.ck.clear();renderList()}
+  else if(k==='export')toast(`${n} students exported to students.csv (names, classes, days, Eiken)`);
+  else if(k==='move')pop(b,'<h4>Move main class to</h4>'+classBtns(),true).onclick=ev=>{const t=ev.target.closest('[data-pc]');if(!t)return;
+    st.ck.forEach(id=>{const s=by(id), mm=s.m.find(anyMain)||s.m[0];mm.c=t.dataset.pc;mm.d=Object.fromEntries(C[mm.c].days.map(d=>[d,2]))});
+    toast(`${n} moved to ${C[t.dataset.pc].n} from the next lesson`);closePop();render()};
+  else if(k==='eiken')pop(b,'<h4>Passed in January 2027</h4>'+['5','4','3','Pre-2','2'].map(g=>`<button data-g="${g}">Grade ${g}</button>`).join(''),true).onclick=ev=>{const t=ev.target.closest('[data-g]');if(!t)return;
+    st.ck.forEach(id=>{const s=by(id);if(!s.e.some(x=>x.g===t.dataset.g))s.e.push({g:t.dataset.g,on:'Jan 2027'});if(s.aim&&s.aim.g===t.dataset.g)delete s.aim});
+    toast(`Grade ${t.dataset.g} added for ${n} students`);closePop();render()};
+};
+$('#detail').addEventListener('click',e=>{
+  const s=by(st.sel), t=e.target;if(!s)return;
+  if(t.dataset.day&&t.dataset.mi){const mm=s.m[+t.dataset.mi], d=t.dataset.day, v=mm.d[d]||0;if(v===2)delete mm.d[d];else mm.d[d]=mm.kind?(v?0:1):v+1;if(!mm.d[d])delete mm.d[d];render()}
+  else if(t.dataset.main){const mm=s.m[+t.dataset.main], on=isMain(mm);C[mm.c].days.forEach(d=>{if(on)mm.d[d]=1;else mm.d[d]=2});delete mm.kind;render()}
+  else if(t.dataset.rm){s.m.splice(+t.dataset.rm,1);render()}
+  else if(t.dataset.add==='class'||t.dataset.add==='temp'){const temp=t.dataset.add==='temp';
+    pop(t,`<h4>${temp?'Joining for a while (4 Jan – 29 Jan)':'Add to'}</h4>`+classBtns()).onclick=ev=>{const b=ev.target.closest('[data-pc]');if(!b)return;const c=b.dataset.pc;
+      if(s.m.some(mm=>mm.c===c)){toast(`${s.s} is already in ${C[c].n}: change the days there`);closePop();return}
+      s.m.push(m(c,Object.fromEntries(C[c].days.map(d=>[d,1])),temp?{kind:'temp',label:'for January',from:'2027-01-04',to:'2027-01-29'}:{}));closePop();render()}}
+  else if(t.dataset.add==='priv'){s.p.push({d:'Mon',t:'6:30 pm',w:'Ms Hart',note:''});render()}
+  else if(t.dataset.add==='eiken'){const nx={'':'5','5':'4','4':'3','3':'Pre-2','Pre-2':'2','2':'Pre-1'}[s.e.length?s.e[s.e.length-1].g:''];s.e.push({g:nx,on:'Jan 2027'});if(s.aim&&s.aim.g===nx)delete s.aim;render()}
+  else if(t.dataset.add==='aim'){s.aim={g:{'':'5','5':'4','4':'3','3':'Pre-2','Pre-2':'2'}[s.e.length?s.e[s.e.length-1].g:'']||'2',on:'Sun 24 Jan 2027',left:'41 days'};render()}
+});
+$('#detail').addEventListener('input',e=>{const s=by(st.sel);if(e.target.id==='dn'){s.n=e.target.value;renderList()}});
+$('#detail').addEventListener('change',e=>{const s=by(st.sel);if(e.target.id==='dst'){s.st=e.target.value.toLowerCase();render()}});
+$('#cgrid').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.open){st.sel=t.dataset.open;Object.assign(st,{q:'',c:'',d:'',s:'',e:'',p:false,t:by(st.sel).st==='left'?'all':''});render();setMode('stu');const r=$('.r.sel');if(r)r.scrollIntoView({block:'center'})}
+  else if(t.dataset.cell){const mm=by(t.dataset.cell).m.find(x=>x.c===t.dataset.c), d=t.dataset.day, v=mm.d[d]||0;if(v===2||(mm.kind&&v))delete mm.d[d];else mm.d[d]=v+1;
+    if(!Object.keys(mm.d).length){mm.d[d]=1;toast('A child in a class comes on at least one day. To take them out, open the student.')}render()}
+  else if(t.dataset.addto){const c=t.dataset.addto;const p=pop(t,'<input placeholder="Type a name"><div></div>',true);const fill=q=>{p.lastChild.innerHTML=S.filter(s=>s.st!=='left'&&!s.m.some(mm=>mm.c===c)&&s.n.toLowerCase().includes(q.toLowerCase())).slice(0,6).map(s=>`<button data-pid="${s.id}">${s.n} <span style="color:var(--mut);font-weight:700">${s.m.map(mm=>C[mm.c].n).join(', ')}</span></button>`).join('')||'<h4>No one found</h4>'};
+    fill('');p.firstChild.oninput=ev=>fill(ev.target.value);p.firstChild.focus();
+    p.onclick=ev=>{const b=ev.target.closest('[data-pid]');if(!b)return;ev.stopPropagation();const s=by(b.dataset.pid);s.m.push(m(c,Object.fromEntries(C[c].days.map(d=>[d,1]))));toast(`${s.n} added to ${C[c].n} (${C[c].days.join(' + ')}), not as a main class`);closePop();render()}}
+});
+let drag=null;
+$('#cgrid').addEventListener('dragstart',e=>{const r=e.target.closest('.mrow');if(r){drag={id:r.dataset.id,from:r.dataset.from};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',r.dataset.id)}});
+$('#cgrid').addEventListener('dragover',e=>{const c=e.target.closest('[data-drop]');$$('.cc').forEach(x=>x.classList.toggle('over',x===c&&drag&&c.dataset.drop!==drag.from));if(c&&drag)e.preventDefault()});
+$('#cgrid').addEventListener('dragend',()=>{$$('.cc').forEach(x=>x.classList.remove('over'));drag=null});
+$('#cgrid').addEventListener('drop',e=>{const c=e.target.closest('[data-drop]');if(!c||!drag)return;e.preventDefault();const to=c.dataset.drop, s=by(drag.id);
+  if(to===drag.from)return;
+  if(s.m.some(mm=>mm.c===to)){toast(`${s.n} is already in ${C[to].n}`);return}
+  const mm=s.m.find(x=>x.c===drag.from), main=anyMain(mm);mm.c=to;mm.d=Object.fromEntries(C[to].days.map(d=>[d,main?2:1]));
+  toast(`${s.n} moved from ${C[drag.from].n} to ${C[to].n} (${C[to].days.join(' + ')})`);drag=null;render()});
+document.addEventListener('click',e=>{if(!e.target.closest('.pop')&&!e.target.closest('[data-b],[data-add],[data-addto]'))closePop()});
+
+$('#fc').innerHTML+=Object.keys(C).map(c=>`<option value="${c}">${C[c].n}</option>`).join('');
+render();
+if(location.hash==='#classes')setMode('cls');
+</script>
+</body>
+</html>
