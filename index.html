@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson Planner · 16 redesign ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1d2433; --muted: #5d6676; --line: #e3e0d8; --bg: #f7f5f0; --card: #fff;
+          --tweak: #3b7f6b; --rework: #c27a1e; --overhaul: #8a4fb8; --project: #2f6fb3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 Inter, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { max-width: 1240px; margin: 0 auto; padding: 48px 24px 8px; }
+  h1 { font: 600 40px/1.1 Fraunces, Georgia, serif; margin: 0 0 10px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); max-width: 760px; margin: 0 0 22px; font-size: 16px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { font: 500 14px Inter, sans-serif; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .filters .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 18px 24px 64px; }
+  section h2 { font: 600 22px Fraunces, Georgia, serif; margin: 30px 0 4px; }
+  section > p { color: var(--muted); margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(29, 36, 51, .10); }
+  .shot { display: block; aspect-ratio: 1366 / 768; background: #eee center / cover no-repeat; border-bottom: 1px solid var(--line); }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .num { font-weight: 600; color: var(--ink); }
+  .band { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .card h3 { margin: 0; font: 600 19px Fraunces, Georgia, serif; }
+  .pitch { margin: 0; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .card ul li { margin: 2px 0; }
+  .open { margin-top: auto; align-self: flex-start; font-weight: 600; color: var(--project); text-decoration: none; padding-top: 4px; }
+  .open:hover { text-decoration: underline; }
+  footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 13px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lesson Planner: 16 redesign ideas</h1>
+  <p class="lede">Mock-ups of a desktop planner for primary English lessons, from small tweaks to total overhauls. Each one shows the same sample lesson (Tue 15 Dec, the Sunflowers class), so they are easy to compare. Click a picture to open the full mock-up. These are pictures only: nothing in them is wired up.</p>
+  <div class="filters" role="group" aria-label="Show">
+    <button data-f="all" aria-pressed="true">All 16</button>
+    <button data-f="tweak" aria-pressed="false"><span class="dot" style="background:var(--tweak)"></span>Slight tweaks</button>
+    <button data-f="rework" aria-pressed="false"><span class="dot" style="background:var(--rework)"></span>Reworks</button>
+    <button data-f="overhaul" aria-pressed="false"><span class="dot" style="background:var(--overhaul)"></span>Total overhauls</button>
+  </div>
+</header>
+<main id="main"></main>
+<footer>All names, classes and books are made up. Mock-ups made 9 Dec 2026.</footer>
+<script>
+const DESIGNS = [
+ {
+  "num": "01",
+  "name": "Words first",
+  "band": "tweak",
+  "pitch": "Today's screen as it is, with only the words and states fixed.",
+  "points": [
+   "Every toolbar button labelled; \"Make lesson file\" and \"Ready to teach\"",
+   "One save chip with three states; Word, Print and Delete in a \"…\" menu",
+   "Readable labels; one clear \"plan changed since\" message instead of a box plus a toast"
+  ],
+  "dir": "01-words-first"
+ },
+ {
+  "num": "02",
+  "name": "Lesson header",
+  "band": "tweak",
+  "pitch": "A fixed header names the open lesson in the biggest type, where it stands and the one thing to do next.",
+  "points": [
+   "\"Tue 15 Dec · Sunflowers · Week 30\" is the heading and the class/date switcher",
+   "Plan → Lesson file → Ready to teach tracker with one main button",
+   "Date, Week, Teacher and Name boxes leave the form"
+  ],
+  "dir": "02-lesson-header"
+ },
+ {
+  "num": "03",
+  "name": "Lesson file panel",
+  "band": "tweak",
+  "pitch": "The right column becomes the place where the lesson file is made, opened and put in order.",
+  "points": [
+   "Make again / Open lesson file / Ready to teach in one panel",
+   "The 11 tabs as a numbered, draggable one-line list, numbered as on the projector",
+   "One \"+ Add tab\" menu instead of nine add buttons"
+  ],
+  "dir": "03-lesson-file-panel"
+ },
+ {
+  "num": "04",
+  "name": "Calm colour",
+  "band": "tweak",
+  "pitch": "The same three columns with one colour system and softer type, so colour means one thing at a time.",
+  "points": [
+   "Class = thin bar, status = a dot with 4 states",
+   "No dashed borders or robot icons; neutral period cards with one accent",
+   "One-line textbook page and homework rows on a warm paper palette"
+  ],
+  "dir": "04-calm-colour"
+ },
+ {
+  "num": "05",
+  "name": "This week",
+  "band": "rework",
+  "pitch": "The design review's direction built as written: the lesson title is the switcher, a \"This week\" rail, and a sticky \"Lesson file\" panel with the next step.",
+  "points": [
+   "48 px top bar with the lesson title as the biggest text; one save chip, step Undo, \"…\" menu",
+   "\"This week\" rail: Today pinned, one status dot per lesson, no robots or dashed cards",
+   "Sticky panel: steps, \"plan changed since\", one main button, the 11 tabs as numbered rows"
+  ],
+  "dir": "05-this-week-rail"
+ },
+ {
+  "num": "06",
+  "name": "Plan + preview",
+  "band": "rework",
+  "pitch": "Split screen: the plan on the left, a live miniature of the projector on the right, so you see what the class will see while you type.",
+  "points": [
+   "The right half shows the tab being edited, with its exercises and CD player",
+   "A filmstrip of all 11 tabs replaces the tab list; click to switch",
+   "One-line page rows; only the selected one opens for editing"
+  ],
+  "dir": "06-plan-and-preview"
+ },
+ {
+  "num": "07",
+  "name": "Timeline",
+  "band": "rework",
+  "pitch": "The lesson as a time ruler from 4:30 to 6:20: periods sized by their minutes, every page, song and worksheet where it is used.",
+  "points": [
+   "One screen, no scrolling; each step paired with its projector tab number",
+   "Tab order follows the time order: no separate list to keep in step",
+   "Facts in a slim card; an inspector and an \"Add to the timeline\" palette on the right"
+  ],
+  "dir": "07-timeline"
+ },
+ {
+  "num": "08",
+  "name": "Week board",
+  "band": "rework",
+  "pitch": "Home is a board of this week, one card per lesson with its progress; the open lesson slides in as a large drawer.",
+  "points": [
+   "Each card: class, status, Plan / Lesson file / Ready progress, the next action",
+   "The drawer: three-step strip, read-first sections with an Edit link",
+   "One-line homework rows with column headers"
+  ],
+  "dir": "08-week-board"
+ },
+ {
+  "num": "09",
+  "name": "Slide sorter",
+  "band": "overhaul",
+  "pitch": "Planning is building the projector deck: the 11 tabs are slides you reorder, the selected one shown large as the class will see it.",
+  "points": [
+   "Tab strip of slide thumbnails grouped by period, \"+\" between slides",
+   "Notes beside the slide: exercises, CD tracks, teacher notes, \"Last week … Continue\"",
+   "Plan facts fold into a side sheet; a bottom bar shows Plan → Lesson file → Ready"
+  ],
+  "dir": "09-slide-sorter"
+ },
+ {
+  "num": "10",
+  "name": "Planner book",
+  "band": "overhaul",
+  "pitch": "A warm paper teacher's planner: the lesson is a two-page spread, facts and the timed day on the left, projector order and homework on the right.",
+  "points": [
+   "Ribbon bookmarks for Tue–Sat instead of the plan list",
+   "Periods as a 4:30 / 5:30 / 6:10 timeline",
+   "Three stamps at the foot: plan saved, lesson file made, ready to teach"
+  ],
+  "dir": "10-planner-book"
+ },
+ {
+  "num": "11",
+  "name": "Focus",
+  "band": "overhaul",
+  "pitch": "A quiet dark single column you drive from the keyboard: the plan as an outline, everything else in a Ctrl+K command palette.",
+  "points": [
+   "No toolbar: \"Add page…\", \"Make lesson file\", \"Go to Thu Acorns\" in the palette",
+   "The whole plan as one outline",
+   "One three-part status line instead of 14 state words"
+  ],
+  "dir": "11-focus-dark"
+ },
+ {
+  "num": "12",
+  "name": "Step by step",
+  "band": "overhaul",
+  "pitch": "A guided flow, one question per screen with a seven-step rail, shown on \"Which textbook pages will you teach?\"",
+  "points": [
+   "The step rail is the flow, each step with its own state",
+   "Book View promoted to the main screen: covers and a page grid to tick",
+   "\"Your pages\" list with CD tracks and one big Next button"
+  ],
+  "dir": "12-step-by-step"
+ },
+ {
+  "num": "13",
+  "name": "Calendar home",
+  "band": "overhaul",
+  "pitch": "The app opens on the month: every lesson a chip with one of four states; click a day for its summary and \"Open plan\".",
+  "points": [
+   "Home answers \"what is left this week\" before any form shows",
+   "Four states only; class colour a thin bar; a Today marker",
+   "Closed days, party day and winter school shown plainly"
+  ],
+  "dir": "13-calendar-home"
+ },
+ {
+  "num": "14",
+  "name": "Classroom bright",
+  "band": "rework",
+  "pitch": "The planner in a bright, rounded classroom style with drawn sticker icons, kept calm with a cream background.",
+  "points": [
+   "Each period its own colour and sticker; a strip at the top jumps between them",
+   "Vocabulary and spelling words as word chips",
+   "\"This week\" rail and a \"Lesson file\" panel with one main button"
+  ],
+  "dir": "14-classroom-bright"
+ },
+ {
+  "num": "15",
+  "name": "Projector stage",
+  "band": "tweak",
+  "pitch": "The projector on a textbook tab: slim title, tabs in two even rows, big exercise rows with ▶ per track, one player bar.",
+  "points": [
+   "Readable from the back of the room",
+   "One player bar instead of the browser widget plus Replay/Prev/Next",
+   "\"Next: 4 SK1 SB p.43\" under the exercise list"
+  ],
+  "dir": "15-projector-stage"
+ },
+ {
+  "num": "16",
+  "name": "Register",
+  "band": "rework",
+  "pitch": "The projector Register as one big tile per child: Tap when here, outlined marks, one score picker, a one-click private note.",
+  "points": [
+   "Marks locked until the child is here",
+   "The spelling score is one \"4 / 6\" button that opens a 0–6 pad",
+   "A labelled Note button; the note opens small inside the tile"
+  ],
+  "dir": "16-projector-register"
+ }
+];
+const BANDS = [
+  { key: 'tweak', title: 'Slight tweaks', note: 'Today’s screens, kept recognisable, with one thing fixed at a time.' },
+  { key: 'rework', title: 'Reworks', note: 'The same fields and job, in a new layout.' },
+  { key: 'overhaul', title: 'Total overhauls', note: 'The whole planner rethought.' }
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const main = document.getElementById('main');
+BANDS.forEach(b => {
+  const items = DESIGNS.filter(d => d.band === b.key);
+  if (!items.length) return;
+  const sec = document.createElement('section');
+  sec.dataset.band = b.key;
+  sec.innerHTML = `<h2>${b.title} <span style="color:var(--muted);font-size:16px">(${items.length})</span></h2><p>${b.note}</p><div class="grid">` +
+    items.map(d => `<article class="card">
+      <a class="shot" href="${d.dir}/index.html" style="background-image:url('${d.dir}/shot.png')" aria-label="Open ${esc(d.name)}"></a>
+      <div class="body">
+        <div class="meta"><span class="num">${d.num}</span><span class="band" style="background:var(--${d.band})">${b.title.replace(/s$/, '')}</span></div>
+        <h3>${esc(d.name)}</h3>
+        <p class="pitch">${esc(d.pitch)}</p>
+        <ul>${d.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        <a class="open" href="${d.dir}/index.html">Open mock-up →</a>
+      </div></article>`).join('') + '</div>';
+  main.appendChild(sec);
+});
+document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  document.querySelectorAll('section[data-band]').forEach(s => { s.hidden = btn.dataset.f !== 'all' && s.dataset.band !== btn.dataset.f; });
+}));
+</script>
+</body>
+</html>

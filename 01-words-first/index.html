@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 01 · Words first</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Nunito Sans",Segoe UI,sans-serif;font-size:13px;color:#1f2733;background:#eef1f5;display:grid;grid-template-rows:30px 46px 1fr;overflow:hidden;min-width:1240px}
+button,input,select,textarea{font:inherit;color:inherit}
+.badge{position:fixed;top:4px;right:6px;z-index:50;font-size:11px;font-weight:700;background:#1f2733;color:#fff;padding:3px 9px;border-radius:11px;text-decoration:none;letter-spacing:.02em}
+.badge span{opacity:.65;font-weight:600}
+
+/* tab strip */
+.strip{display:flex;align-items:flex-end;gap:2px;padding:0 10px;background:#dfe4ec;border-bottom:1px solid #c9d0db}
+.strip a{padding:5px 16px 6px;border-radius:7px 7px 0 0;font-weight:700;color:#4a5566;text-decoration:none}
+.strip a.on{background:#fff;color:#1f2733;border:1px solid #c9d0db;border-bottom-color:#fff;margin-bottom:-1px}
+
+/* toolbar */
+.bar{display:flex;align-items:center;gap:6px;padding:0 10px;background:#fff;border-bottom:1px solid #d5dbe4;position:relative}
+.bar .sp{flex:1}
+.fld{display:flex;align-items:center;gap:5px;min-width:0}
+.fld label{font-size:11.5px;font-weight:700;color:#3f4a5a}
+.sel{height:30px;border:1px solid #b8c1ce;border-radius:6px;background:#fff;padding:0 24px 0 9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;line-height:28px;min-width:0}
+.sel:after{content:"";position:absolute;right:9px;top:11px;border:4px solid transparent;border-top:5px solid #4a5566}
+.btn{height:30px;border:1px solid #b8c1ce;border-radius:6px;background:#f7f9fb;padding:0 10px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#eef2f7}
+.btn svg{width:14px;height:14px;flex:none}
+.btn.pri{background:#2f62b5;border-color:#27529a;color:#fff}
+.btn.pri:hover{background:#27529a}
+.sepv{width:1px;height:22px;background:#d5dbe4;margin:0 3px}
+.chip{height:26px;border-radius:13px;padding:0 11px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid;white-space:nowrap;width:158px;justify-content:center}
+.chip.saved{background:#e9f6ee;border-color:#9fd0b1;color:#1d6b3c}
+.chip.saving{background:#f1f3f6;border-color:#c5ccd7;color:#4a5566}
+.chip.unsaved{background:#fff4dc;border-color:#e0b352;color:#7a4d00}
+.chip u{text-underline-offset:2px}
+.ready{height:30px;border:1px solid #b8c1ce;border-radius:6px;background:#fff;padding:0 10px 0 8px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ready i{width:15px;height:15px;border:1.5px solid #6b7686;border-radius:3px;background:#fff}
+.menu{position:absolute;right:10px;top:41px;width:212px;background:#fff;border:1px solid #b8c1ce;border-radius:8px;box-shadow:0 8px 24px rgba(31,39,51,.18);padding:5px;z-index:20}
+.menu a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:5px;font-weight:600;color:#1f2733;text-decoration:none}
+.menu a:hover{background:#eef2f7}
+.menu a svg{width:15px;height:15px;color:#4a5566}
+.menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.menu a.del{color:#b3261e}.menu a.del svg{color:#b3261e}
+.menu small{margin-left:auto;color:#5d6878;font-weight:600}
+
+/* main */
+.main{display:grid;grid-template-columns:152px minmax(0,1fr) 268px;gap:10px;padding:10px;min-height:0}
+.col{min-height:0;overflow:hidden}
+.left{overflow-y:auto;padding-right:2px}
+h6{margin:6px 2px 5px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#3f4a5a;font-weight:800}
+.hide{display:flex;align-items:center;gap:5px;font-size:12px;color:#3f4a5a;margin:0 2px 8px}
+.hide i{width:12px;height:12px;border:1.5px solid #6b7686;border-radius:2px;background:#fff}
+.pc{border:1px solid;border-left-width:5px;border-radius:7px;padding:5px 7px 6px;margin-bottom:5px;line-height:1.3;cursor:pointer}
+.pc b{display:block;font-size:13px}
+.pc span{display:block;font-size:11.5px;font-weight:600}
+.pc em{display:block;font-style:normal;font-size:11.5px;color:#2c3644}
+.pc.auto{border-style:dashed;border-left-style:solid}
+.sun{background:#fdf4d3;border-color:#d7a514}
+.roc{background:#dfe9fb;border-color:#4f7fd1}
+.aco{background:#fbe1e8;border-color:#d4628a}
+.sat{background:#ece2f8;border-color:#8a5cc4}
+.pc.on{box-shadow:0 0 0 2px #1f2733;border-color:#1f2733 #1f2733 #1f2733 #d7a514}
+.pc.none{background:#fff;border-color:#b8c1ce;border-left-color:#4f7fd1}
+.pc.past{opacity:.72}
+
+.card{background:#fff;border:1px solid #d5dbe4;border-radius:9px;padding:10px 12px 12px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:800}
+.mid{overflow-y:auto;padding-right:2px}
+.row{display:grid;gap:8px 10px;margin-bottom:8px}
+.f label{display:block;font-size:12px;font-weight:700;color:#3f4a5a;margin-bottom:2px}
+.f label small{font-weight:600;color:#566172}
+.in{border:1px solid #b8c1ce;border-radius:6px;padding:5px 8px;background:#fff;min-height:29px;line-height:1.35}
+.in.ta{min-height:46px}
+.plain{padding:5px 0;font-weight:600}
+.lnk{background:none;border:0;padding:0;color:#2456a8;font-weight:700;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.per{border-left:5px solid #5aa04a}
+.per.p2{border-left-color:#4f7fd1}
+.per h3{display:flex;justify-content:space-between}
+.per h3 span{font-size:12.5px;font-weight:700;color:#3f4a5a}
+.note{background:#eef4fd;border:1px solid #c3d5f2;border-radius:6px;padding:6px 9px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+
+.right .card h3{display:flex;justify-content:space-between;align-items:baseline}
+.right .card h3 small{font-size:11.5px;font-weight:600;color:#566172}
+.sum{font-size:12px;color:#3f4a5a;margin:-4px 0 8px}
+.ck{display:flex;gap:9px;padding:5px 0;font-weight:700}
+.ck svg{width:14px;height:14px;color:#1d6b3c;margin-top:2px;flex:none}
+.ck small{display:block;font-weight:600;color:#566172;font-size:11.5px}
+.file{background:#fff8e6;border:1px solid #e0b352;border-radius:8px;padding:9px 11px;margin-bottom:10px}
+.file b{display:block;font-size:13.5px;margin-bottom:2px}
+.file p{margin:0 0 8px;color:#5a3d00;line-height:1.4}
+.file .btn{height:28px}
+.ok{color:#1d6b3c;font-weight:700}
+body{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1345px){.bar .btn svg{display:none}.chip{width:146px}.bar{gap:5px}.main{grid-template-columns:148px minmax(0,1fr) 250px}}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 01 · Words first <span>· All designs</span></a>
+
+<div class="strip"><a class="on" href="#">Planner</a><a href="#">Worksheet Bank</a></div>
+
+<div class="bar">
+  <div class="fld"><label>Class</label><div class="sel" style="width:118px">Sunflowers</div></div>
+  <div class="fld" style="flex:0 1 232px"><label>Plan</label><div class="sel" style="flex:1">Tue 15 Dec · Week 30</div></div>
+  <button class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>New plan</button>
+  <div class="sepv"></div>
+  <button class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Calendar</button>
+  <button class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.700 4.500 4.500M11 3.200a2.400 2.400 0 010 4.600M12.300 9.800c1.400.6 2.200 2 2.200 4.200"/></svg>Classes</button>
+  <button class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 13l4-5 3 2.500L14 4"/></svg>Progress</button>
+  <div class="sp"></div>
+  <button id="chip" class="chip saved" title="Mock-up: click to see the other two states"></button>
+  <button class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M3 6.500h6.500a3.500 3.500 0 010 7H6M3 6.500L6 3.500M3 6.500l3 3"/></svg>Undo</button>
+  <div class="sepv"></div>
+  <button class="btn pri">Make lesson file</button>
+  <span class="ready"><i></i>Ready to teach</span>
+  <button class="btn" id="more" title="More" style="padding:0 9px;font-size:16px;letter-spacing:1px">···</button>
+  <div class="menu" id="menu">
+    <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M4 1.500h5.500L13 5v9.500H4zM9.500 1.500V5H13M6 8.500l1 3.500 1-2.500 1 2.500 1-3.500"/></svg>Save as Word</a>
+    <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M4.500 5.500v-4h7v4M4.500 11.500h-2v-6h11v6h-2M4.500 9.500h7v5h-7z"/></svg>Print plan</a>
+    <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M2.500 8a5.500 5.500 0 105.500-5.500A6 6 0 003.500 4.500M3.500 1.500v3h3M8 5v3.500l2 1.500"/></svg>Go back to last save<small>20:30</small></a>
+    <hr>
+    <a href="#" class="del"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M2.500 4h11M6 4V2.500h4V4M4 4l.7 10h6.600L12 4M6.700 6.500v5M9.300 6.500v5"/></svg>Delete plan</a>
+    <hr>
+    <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M6.500 2.500h-4v11h4M10 5l3 3-3 3M13 8H6"/></svg>Quit</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="col left">
+    <h6>Plans</h6>
+    <div class="hide"><i></i>Hide starting points</div>
+    <h6>This week</h6>
+    <div class="pc sun on"><b>Tue 15 Dec</b><span>Sunflowers · Wk 30</span><em>File made · plan changed</em></div>
+    <div class="pc roc auto"><b>Wed 16 Dec</b><span>Rockets · Wk 30</span><em>Starting point · not edited</em></div>
+    <div class="pc aco"><b>Thu 17 Dec</b><span>Acorns · Wk 30</span><em>In progress</em></div>
+    <div class="pc none"><b>Fri 18 Dec</b><span>Rockets · Wk 30</span><em>Not started</em></div>
+    <div class="pc sat"><b>Sat 19 Dec</b><span>Saturday Stars · Wk 30</span><em>Ready to teach</em></div>
+    <h6 style="margin-top:10px">Next week</h6>
+    <div class="pc sun auto"><b>Tue 22 Dec</b><span>Sunflowers · Wk 31</span><em>Starting point · not edited</em></div>
+    <h6 style="margin-top:10px">Earlier</h6>
+    <div class="pc sat past"><b>Sat 12 Dec</b><span>Saturday Stars · Wk 29</span><em>Ready to teach</em></div>
+    <div class="pc roc past"><b>Fri 11 Dec</b><span>Rockets · Wk 29</span><em>Ready to teach</em></div>
+    <div class="pc aco past"><b>Thu 10 Dec</b><span>Acorns · Wk 29</span><em>File made</em></div>
+  </div>
+
+  <div class="col mid">
+    <div class="card">
+      <h3>Lesson</h3>
+      <div class="row" style="grid-template-columns:150px 70px 150px 1fr">
+        <div class="f"><label>Date</label><div class="in">Tue 15 Dec 2026</div></div>
+        <div class="f"><label>Week</label><div class="in">30</div></div>
+        <div class="f"><label>Teacher</label><div class="in">Ms Hart</div></div>
+        <div class="f"><label>Monthly topics</label><div class="in">Winter, Day &amp; Night</div></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <div class="f"><label>Name <small>· follows the date, class and teacher</small></label><div class="in">Wk30-2026-12-15-Tue-Sunflowers-Hart</div></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+        <div class="f"><label>Target language</label><div class="in">Saying goodbye; short u words</div></div>
+        <div class="f"><label>Key phrase</label><div class="in">I'm going now. / Bye-bye! / See you tomorrow.</div></div>
+        <div class="f"><label>Key vocabulary</label><div class="in">bus, nut, sun, cup</div></div>
+        <div class="f"><label>Flashcards</label><div class="in">Short u cards, winter cards</div></div>
+        <div class="f"><label>Spelling words: last week</label><div class="in">hot, mop, pot, dog, box</div></div>
+        <div class="f"><label style="display:flex;justify-content:space-between">Spelling words: this week <button class="lnk">Suggest other words</button></label><div class="in">bus, nut, sun, cup, bug, run</div></div>
+      </div>
+      <div class="f" style="display:flex;gap:10px;align-items:baseline"><label style="margin:0">Textbooks <small>· from the Period 2 pages</small></label><span class="plain" style="padding:0">Sky Kids 1 SB + WB, Phonics Path 1 SB + WB</span></div>
+    </div>
+
+    <div class="card per">
+      <h3>Period 1 · Circle Time <span>4:30–5:20 (50 mins)</span></h3>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+        <div class="f"><label>Goal</label><div class="in">Say goodbye politely and read short u words</div></div>
+        <div class="f"><label>Today's topic</label><div class="in">Winter</div></div>
+        <div class="f"><label>Warm-up</label><div class="in">Hello Song + Months Song</div></div>
+        <div class="f"><label>Review</label><div class="in">Silent flashcards</div></div>
+      </div>
+      <div class="f"><label style="display:flex;justify-content:space-between">Activity <button class="lnk">Add a game from the bank</button></label><div class="in ta">Snowball throw (paper snowballs at picture cards)</div></div>
+    </div>
+
+    <div class="card per p2">
+      <h3>Period 2 · Textbook Time <span>5:30–6:10 (40 mins)</span></h3>
+      <div class="note"><b>Last week</b> Sky Kids 1 SB p.40–41, WB p.37 · Phonics Path 1 SB p.23 <button class="lnk" style="margin-left:auto">Continue from the next page</button></div>
+    </div>
+  </div>
+
+  <div class="col right">
+    <div class="card">
+      <h3>This lesson <small>click to jump</small></h3>
+      <p class="sum">5 pages · 11 tabs · 13 of 13 boxes filled</p>
+      <div class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M2.500 8.500l3.500 3.500 7.500-8"/></svg><div>Lesson details</div></div>
+      <div class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M2.500 8.500l3.500 3.500 7.500-8"/></svg><div>Period 1 · Circle Time</div></div>
+      <div class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M2.500 8.500l3.500 3.500 7.500-8"/></svg><div>Period 2 · Textbook Time<small>5 pages · 11 tabs</small></div></div>
+      <div class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M2.500 8.500l3.500 3.500 7.500-8"/></svg><div>Wrap Up</div></div>
+      <div class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200"><path d="M2.500 8.500l3.500 3.500 7.500-8"/></svg><div>Home Time<small>2 homework items</small></div></div>
+    </div>
+    <div class="file">
+      <b>Lesson file made at 20:41</b>
+      <p>The plan has changed since then. Make the lesson file again before class.</p>
+      <button class="btn">Open lesson file</button>
+    </div>
+    <div class="card">
+      <h3>Files the lesson needs</h3>
+      <div class="ok">All 20 files found</div>
+      <button class="lnk" style="margin-top:6px">Show the list</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var states=[["saved","<svg viewBox='0 0 16 16' width='13' height='13' fill='none' stroke='currentColor' stroke-width='2.400'><path d='M2.500 8.500l3.500 3.500 7.500-8'/></svg>Saved 20:30"],["saving","Saving…"],["unsaved","Not saved · <u>Save now</u>"]],si=0,chip=document.getElementById("chip");
+function show(){chip.className="chip "+states[si][0];chip.innerHTML=states[si][1]}
+chip.onclick=function(){si=(si+1)%3;show()};show();
+var menu=document.getElementById("menu");
+document.getElementById("more").onclick=function(){menu.style.display=menu.style.display=="none"?"":"none"};
+</script>
+</body>
+</html>

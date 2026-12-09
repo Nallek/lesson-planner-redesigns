@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 04 · Calm colour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+:root{--bg:#f4f1ea;--sf:#fffdf9;--line:#e3ddd0;--line2:#d5cebf;--ink:#2b2931;--mut:#655f6b;--ac:#3f6f61;--acs:#e6efe9;
+--sun:#e0ac2b;--roc:#5d86cf;--aco:#c57a4e;--sat:#9773c4}
+body{font-family:"DM Sans",Segoe UI,sans-serif;font-size:13px;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:52px 1fr;overflow:hidden;min-width:1240px}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:15px;right:12px;z-index:50;font-size:11px;font-weight:600;background:var(--ink);color:#fff;padding:3px 10px;border-radius:11px;text-decoration:none}
+.badge span{opacity:.65;font-weight:500}
+
+.bar{display:flex;align-items:center;gap:4px;padding:0 232px 0 16px;background:var(--sf);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:2px;margin-right:14px}
+.nav a{white-space:nowrap;padding:6px 11px;border-radius:7px;font-weight:600;color:var(--mut);text-decoration:none}
+.nav a.on{background:var(--acs);color:var(--ac)}
+.sel{height:32px;line-height:30px;border:1px solid var(--line2);border-radius:8px;padding:0 28px 0 11px;font-weight:600;position:relative;white-space:nowrap;background:var(--sf);display:flex;align-items:center;gap:8px;margin-right:4px}
+.sel:after{content:"";position:absolute;right:11px;top:13px;border:4px solid transparent;border-top:5px solid var(--mut)}
+.sel i{width:3px;height:16px;border-radius:2px;background:var(--sun)}
+.tb{height:32px;border:0;background:none;border-radius:8px;padding:0 10px;font-weight:600;color:#3d3a44;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tb:hover{background:#efebe2}
+.tb svg{width:14px;height:14px;color:var(--mut)}
+.sp{flex:1}
+.save{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#3d3a44;padding:0 10px;height:32px;border-radius:8px;border:0;background:none;width:146px}
+.save:before{content:"";width:8px;height:8px;border-radius:50%;background:#3d8f64}
+.save.saving:before{background:#b3adb8}
+.save.unsaved{background:#fbefd2;color:#6b4a00}
+.save.unsaved:before{background:#d59a2a}
+
+.main{display:grid;grid-template-columns:184px minmax(0,1fr) 282px;gap:14px;padding:14px 16px;min-height:0}
+.col{min-height:0;overflow:hidden}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:12px}
+h6{margin:0;padding:11px 14px 5px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+
+/* status dot: one shape language, four states */
+.d{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;vertical-align:-1px}
+.d.none{box-shadow:inset 0 0 0 1.5px #aaa4ae}
+.d.prog{background:conic-gradient(#d59a2a 0 50%,transparent 0);box-shadow:inset 0 0 0 1.5px #d59a2a}
+.d.file{background:#4b79b8}
+.d.ready{background:#3d8f64 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M3 6.300l2 2 4-4.300'/%3E%3C/svg%3E")}
+
+.wk{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 0;margin:0 0 0 0;position:relative;cursor:pointer;line-height:1.25}
+.wk:before{content:"";width:3px;align-self:stretch;border-radius:0 2px 2px 0;background:var(--c);margin-right:2px}
+.wk div{flex:1;min-width:0}
+.wk b{display:block;font-weight:600}
+.wk span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk.on{background:var(--acs)}
+.wk.on b{color:#24483e}
+.wk.soft b{font-weight:500;color:#4c4852}
+.wk.past{opacity:.6}
+.today{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ac);margin-left:6px}
+.legend{border-top:1px solid var(--line);margin-top:8px;padding:9px 14px 11px;display:grid;grid-template-columns:1fr 1fr;gap:5px 4px;font-size:11px;color:var(--mut)}
+.legend span{display:flex;gap:6px;align-items:center;white-space:nowrap}
+
+.mid{overflow-y:auto;scrollbar-width:none;scroll-behavior:auto}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin-bottom:12px}
+.card h3{margin:0 0 11px;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.card h3 small{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.card h3 span{margin-left:auto;font-family:"DM Sans",sans-serif;font-size:12.5px;font-weight:500;color:var(--mut);letter-spacing:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin-bottom:9px}
+.f label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#47434d;margin-bottom:3px}
+.in{border:1px solid var(--line2);border-radius:7px;padding:6px 10px;min-height:31px;line-height:1.35;background:#fff}
+.lnk{background:none;border:0;padding:0;color:var(--ac);font-weight:600;font-size:12px}
+.last{display:flex;gap:8px;align-items:center;padding:0 0 10px;color:#47434d}
+.last b{font-weight:600;color:var(--ink)}
+.sub{font-size:12px;font-weight:600;color:#47434d;margin:2px 0 4px;display:flex;justify-content:space-between}
+.sub span{font-weight:400;color:var(--mut)}
+.pg{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.pg>div{height:32px;display:flex;align-items:center;gap:9px;padding:0 8px 0 9px;border-top:1px solid #eee9de;white-space:nowrap}
+.pg>div:first-child{border-top:0}
+.pg>div:hover,.pg>div.hov{background:#f7f4ed}
+.grip{width:8px;height:14px;flex:none;background:radial-gradient(circle,#b9b2a6 1.100px,transparent 1.400px) 0 0/4px 4.670px;cursor:grab}
+.bk{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--mut);border:1px solid var(--line2);border-radius:4px;padding:0 4px;line-height:15px;width:26px;text-align:center}
+.pg b{font-weight:600}
+.pg .u{color:#47434d}
+.pg .m{margin-left:auto;color:var(--mut);font-size:12px}
+.pg .x{border:0;background:none;color:#8a8491;padding:0 5px;font-size:15px;letter-spacing:1px;border-radius:4px;height:22px}
+.acts{display:flex;gap:8px;margin-top:9px}
+.btn{height:32px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#f7f4ed}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.pri:hover{background:#345d51}
+.mk{font-size:11.5px;color:var(--mut);border:1px solid var(--line2);border-radius:10px;padding:1px 8px;margin-left:auto}
+
+.right{overflow-y:auto;scrollbar-width:none}
+.right .card{padding:14px 16px 16px}
+.right h3{font-size:17px}
+.stat{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:3px}
+.stat em{font-style:normal;font-weight:400;color:var(--mut)}
+.chg{color:#6b4a00;background:#fbefd2;border-radius:7px;padding:7px 10px;margin:9px 0 11px;line-height:1.4}
+.right .btn{width:100%;margin-bottom:7px;height:34px}
+.rdy{display:flex;gap:9px;align-items:center;padding:6px 2px 0;color:var(--mut)}
+.rdy i{width:15px;height:15px;border:1.5px solid #aaa4ae;border-radius:4px;flex:none}
+.sec{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid #eee9de;font-weight:500}
+.sec:first-of-type{border-top:0}
+.sec svg{width:12px;height:12px;color:#8a8491;flex:none;align-self:center}
+.sec small{margin-left:auto;color:var(--mut);font-size:12px}
+.sec.now{color:var(--ac);font-weight:700}
+body{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1345px){.bar .tb svg{display:none}.bar{padding-right:236px}.nav{margin-right:6px}.main{grid-template-columns:172px minmax(0,1fr) 264px}}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 04 · Calm colour <span>· All designs</span></a>
+
+<div class="bar">
+  <div class="nav"><a class="on" href="#">Planner</a><a href="#">Worksheet Bank</a></div>
+  <div class="sel"><i></i>Sunflowers</div>
+  <div class="sel">Tue 15 Dec · Week 30</div>
+  <button class="tb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>New plan</button>
+  <button class="tb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Calendar</button>
+  <button class="tb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5M11 3.2a2.4 2.4 0 010 4.6M12.3 9.8c1.4.6 2.2 2 2.2 4.2"/></svg>Classes</button>
+  <div class="sp"></div>
+  <button id="save" class="save" title="Mock-up: click to see the other two states"></button>
+  <button class="tb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6.5h6.5a3.5 3.5 0 010 7H6M3 6.5L6 3.5M3 6.5l3 3"/></svg>Undo</button>
+  <button class="tb" title="Save as Word, Print plan, Delete plan, Quit">More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+</div>
+
+<div class="main">
+  <div class="col">
+    <div class="panel">
+      <h6>This week</h6>
+      <div class="wk on" style="--c:var(--sun)"><div><b>Tue 15 <span class="today" style="display:inline">open</span></b><span>Sunflowers</span></div><i class="d file" title="File made"></i></div>
+      <div class="wk soft" style="--c:var(--roc)"><div><b>Wed 16</b><span>Rockets · not edited</span></div><i class="d none" title="Not started"></i></div>
+      <div class="wk" style="--c:var(--aco)"><div><b>Thu 17</b><span>Acorns</span></div><i class="d prog" title="In progress"></i></div>
+      <div class="wk soft" style="--c:var(--roc)"><div><b>Fri 18</b><span>Rockets</span></div><i class="d none" title="Not started"></i></div>
+      <div class="wk" style="--c:var(--sat)"><div><b>Sat 19</b><span>Saturday Stars</span></div><i class="d ready" title="Ready"></i></div>
+      <h6>Next week</h6>
+      <div class="wk soft" style="--c:var(--sun)"><div><b>Tue 22</b><span>Sunflowers · not edited</span></div><i class="d none"></i></div>
+      <div class="wk soft" style="--c:var(--roc)"><div><b>Wed 23</b><span>Rockets</span></div><i class="d none"></i></div>
+      <h6>Earlier</h6>
+      <div class="wk past" style="--c:var(--sat)"><div><b>Sat 12</b><span>Saturday Stars</span></div><i class="d ready"></i></div>
+      <div class="wk past" style="--c:var(--roc)"><div><b>Fri 11</b><span>Rockets</span></div><i class="d ready"></i></div>
+      <div class="wk past" style="--c:var(--aco)"><div><b>Thu 10</b><span>Acorns</span></div><i class="d file"></i></div>
+      <div class="legend">
+        <span><i class="d none"></i>Not started</span><span><i class="d prog"></i>In progress</span>
+        <span><i class="d file"></i>File made</span><span><i class="d ready"></i>Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col mid" id="mid">
+    <div class="card">
+      <h3>Lesson details <span>Tue 15 Dec 2026 · Week 30 · Ms Hart</span></h3>
+      <div class="row">
+        <div class="f"><label>Monthly topics</label><div class="in">Winter, Day &amp; Night</div></div>
+        <div class="f"><label>Target language</label><div class="in">Saying goodbye; short u words</div></div>
+        <div class="f"><label>Key phrase</label><div class="in">I'm going now. / Bye-bye! / See you tomorrow.</div></div>
+        <div class="f"><label>Key vocabulary</label><div class="in">bus, nut, sun, cup</div></div>
+        <div class="f"><label>Flashcards</label><div class="in">Short u cards, winter cards</div></div>
+        <div class="f"><label>Textbooks</label><div style="padding:6px 0;font-weight:600">Sky Kids 1 SB + WB · Phonics Path 1 SB + WB</div></div>
+        <div class="f"><label>Spelling words: last week</label><div class="in">hot, mop, pot, dog, box</div></div>
+        <div class="f"><label>Spelling words: this week <button class="lnk">Suggest other words</button></label><div class="in">bus, nut, sun, cup, bug, run</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="p1">
+      <h3><small>Period 1</small>Circle Time <span>4:30–5:20 · 50 mins</span></h3>
+      <div class="row">
+        <div class="f"><label>Goal</label><div class="in">Say goodbye politely and read short u words</div></div>
+        <div class="f"><label>Today's topic</label><div class="in">Winter</div></div>
+        <div class="f"><label>Warm-up</label><div class="in">Hello Song + Months Song</div></div>
+        <div class="f"><label>Review</label><div class="in">Silent flashcards</div></div>
+      </div>
+      <div class="f"><label>Activity <button class="lnk">Add a game from the bank</button></label><div class="in">Snowball throw (paper snowballs at picture cards)</div></div>
+    </div>
+
+    <div class="card">
+      <h3><small>Period 2</small>Textbook Time <span>5:30–6:10 · 40 mins</span></h3>
+      <div class="last"><b>Last week</b> Sky Kids 1 SB p.40–41, WB p.37 · Phonics Path 1 SB p.23 <button class="lnk" style="margin-left:auto">Continue from the next page</button></div>
+      <div class="sub">Textbook pages <span>tabs 3–7 in the lesson file · drag to reorder</span></div>
+      <div class="pg">
+        <div><i class="grip"></i><span class="bk">SB</span><b>Sky Kids 1 · p.42</b><span class="u">Unit 9 “Bye-bye!”</span><span class="m">3 exercises · CD 2-14, 2-15</span><button class="x">···</button></div>
+        <div class="hov"><i class="grip"></i><span class="bk">SB</span><b>Sky Kids 1 · p.43</b><span class="u">Unit 9 “Bye-bye!”</span><span class="m">2 exercises · CD 2-16</span><button class="x">···</button></div>
+        <div><i class="grip"></i><span class="bk">WB</span><b>Sky Kids 1 · p.38</b><span class="u">Unit 9 practice</span><span class="m">no CD</span><button class="x">···</button></div>
+        <div><i class="grip"></i><span class="bk">SB</span><b>Phonics Path 1 · p.24</b><span class="u">short u</span><span class="m">CD 31</span><button class="x">···</button></div>
+        <div><i class="grip"></i><span class="bk">WB</span><b>Phonics Path 1 · p.19</b><span class="u">short u practice</span><span class="m">no CD</span><button class="x">···</button></div>
+      </div>
+      <div class="acts"><button class="btn">+ Add pages</button><button class="btn">Book View</button><button class="btn" style="margin-left:auto">+ Add another tab</button></div>
+    </div>
+
+    <div class="card">
+      <h3><small>Wrap Up</small>Tidy and goodbye <span>6:10–6:20 · 10 mins</span></h3>
+      <div class="f"><label>What we do</label><div class="in">Goodbye chant with the key phrase, stickers, line up</div></div>
+    </div>
+
+    <div class="card">
+      <h3><small>Home Time</small>Homework</h3>
+      <div class="pg">
+        <div><i class="grip"></i><b>WB p.39</b><span class="u">finish the page</span><span class="mk">Marked as Done / Not done</span><button class="x">···</button></div>
+        <div><i class="grip"></i><b>Spelling test Friday</b><span class="u">bus, nut, sun, cup, bug, run</span><span class="mk">Score out of 6</span><button class="x">···</button></div>
+      </div>
+      <div class="acts"><button class="btn">+ Add homework</button></div>
+    </div>
+  </div>
+
+  <div class="col right">
+    <div class="card">
+      <h3>This lesson</h3>
+      <div class="stat"><i class="d file"></i>File made <em>at 20:41</em></div>
+      <div class="chg">The plan has changed since 20:41. Make the lesson file again before class.</div>
+      <button class="btn pri">Make lesson file again</button>
+      <button class="btn">Open lesson file</button>
+      <div class="rdy"><i></i>Ready to teach</div>
+    </div>
+    <div class="card">
+      <h3>Sections <span>click to jump</span></h3>
+      <div class="sec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.5l2.500 2.500L10 3"/></svg>Lesson details</div>
+      <div class="sec now"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.5l2.500 2.500L10 3"/></svg>Circle Time<small>4:30</small></div>
+      <div class="sec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.5l2.500 2.500L10 3"/></svg>Textbook Time<small>5 pages · 5:30</small></div>
+      <div class="sec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.5l2.500 2.500L10 3"/></svg>Wrap Up<small>6:10</small></div>
+      <div class="sec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6.5l2.500 2.500L10 3"/></svg>Home Time<small>2 items</small></div>
+      <div class="sec" style="color:var(--mut)"><span style="width:12px"></span>Lesson file<small>11 tabs · files found</small></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var states=[["","Saved 20:30"],["saving","Saving…"],["unsaved","Not saved · Save now"]],si=0,sv=document.getElementById("save");
+function show(){sv.className="save "+states[si][0];sv.textContent=states[si][1]}
+sv.onclick=function(){si=(si+1)%3;show()};show();
+/* open the mock-up scrolled to the periods, the part this concept restyles */
+function place(){var m=document.getElementById("mid");m.scrollTop=document.getElementById("p1").offsetTop-m.offsetTop-58}
+place();window.addEventListener("load",place);
+</script>
+</body>
+</html>

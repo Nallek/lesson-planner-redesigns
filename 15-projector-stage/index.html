@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 15 · Projector stage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d121d;--bar:#141b2a;--panel:#161e30;--raise:#1f2940;--line:#2b3753;--ink:#f3f6fc;--soft:#a9b4cb;--faint:#7381a0;--amber:#ffc53d;--amber-ink:#2a1d00;--blue:#5aa9ff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;overflow:hidden}
+body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:6px;right:8px;z-index:99;background:#fff;color:#141b2a;font:600 11px/1 Lexend,system-ui,sans-serif;padding:6px 10px;border-radius:999px;text-decoration:none}
+/* 1920x1080 design, scaled to the window */
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+
+.titleline{height:54px;flex:none;display:flex;align-items:center;gap:18px;padding:0 360px 0 24px;background:var(--bar)}
+.titleline b{font-size:26px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.titleline .sep{width:2px;height:24px;background:var(--line)}
+.titleline .per{font-size:22px;color:var(--soft);white-space:nowrap}
+.titleline .sp{flex:1}
+.tl-btn{display:flex;align-items:center;gap:9px;border:2px solid var(--line);background:transparent;border-radius:10px;height:40px;padding:0 16px;font-size:20px;font-weight:500;color:var(--soft);white-space:nowrap}
+.tl-btn svg{width:20px;height:20px}
+.clock{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.tabs{flex:none;background:var(--bar);padding:6px 16px 14px;display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--line)}
+.trow{display:flex;gap:8px}
+.tab{flex:1 1 0;min-width:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--raise);font-size:25px;font-weight:500;color:#dbe2f0;white-space:nowrap;overflow:hidden}
+.tab .no{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:#0d121d;color:var(--soft);font-size:21px;font-weight:600;display:grid;place-items:center}
+.tab .nm{overflow:hidden;text-overflow:ellipsis}
+.tab svg{flex:none;width:24px;height:24px;margin-left:auto;opacity:.7}
+.tab.done{color:var(--faint)}
+.tab.done .no{color:var(--faint)}
+.tab.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:700;box-shadow:0 6px 0 -2px rgba(255,197,61,.35)}
+.tab.on .no{background:var(--amber-ink);color:var(--amber)}
+.tab.on svg{opacity:1}
+
+.main{flex:1;min-height:0;display:flex}
+.spread{flex:1;min-width:0;display:grid;place-items:center;padding:20px 12px 20px 24px;position:relative}
+.spread svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+.zoomhint{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;background:rgba(13,18,29,.82);border-radius:8px;padding:5px 12px;font-size:17px;color:var(--soft)}
+
+.panel{width:508px;flex:none;padding:20px 24px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.pghead{padding:2px 4px 4px}
+.pghead .bk{font-size:22px;color:var(--soft)}
+.pghead h1{margin:2px 0 0;font-size:50px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.pghead h1 span{color:var(--amber)}
+.pghead .un{font-size:26px;color:#dbe2f0;margin-top:4px}
+.ex{display:flex;align-items:center;gap:16px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:112px}
+.ex .lt{flex:none;width:56px;height:56px;border-radius:14px;background:var(--raise);display:grid;place-items:center;font-size:30px;font-weight:700;color:var(--soft)}
+.ex .tx{flex:1;min-width:0}
+.ex .tx b{display:block;font-size:29px;font-weight:600;line-height:1.15}
+.ex .tx span{font-size:21px;color:var(--soft)}
+.play{flex:none;width:80px;height:80px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center;box-shadow:0 5px 0 #2468b8}
+.play svg{width:34px;height:34px}
+.ex.playing{border-color:var(--amber);background:#2a2412}
+.ex.playing .lt{background:var(--amber);color:var(--amber-ink)}
+.ex.playing .tx span{color:var(--amber)}
+.ex.playing .play{background:var(--amber);box-shadow:0 5px 0 #b98300}
+.ex.nocd .tx span{color:var(--faint)}
+.pencil{flex:none;width:80px;height:80px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center}
+.pencil svg{width:34px;height:34px}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:18px;margin-right:8px;vertical-align:-2px}
+.eq i{width:5px;background:var(--amber);border-radius:2px}
+.navs{margin-top:auto;display:flex;gap:10px}
+.navs button{flex:1;height:66px;border-radius:14px;border:2px solid var(--line);background:var(--raise);font-size:22px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.navs button.next{flex:1.5;background:#22304f;border-color:#3b5388;font-weight:600}
+.navs small{color:var(--soft);font-size:18px}
+
+.player{height:96px;flex:none;background:var(--bar);border-top:2px solid var(--line);display:flex;align-items:center;gap:26px;padding:0 28px}
+.pp{width:68px;height:68px;border-radius:50%;border:0;background:var(--amber);display:grid;place-items:center;flex:none}
+.pp svg{width:30px;height:30px}
+.now{flex:none;width:400px}
+.now b{display:block;font-size:27px;font-weight:600;line-height:1.15}
+.now span{font-size:20px;color:var(--soft)}
+.prog{flex:1;display:flex;align-items:center;gap:18px}
+.prog .t{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.prog .t.end{color:var(--soft)}
+.track{flex:1;height:12px;border-radius:6px;background:#2b3753;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;width:33%;border-radius:6px;background:var(--amber)}
+.track u{position:absolute;left:33%;top:50%;width:28px;height:28px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.pb{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:transparent;border-radius:12px;height:58px;padding:0 18px;font-size:21px;font-weight:500;white-space:nowrap}
+.pb svg{width:24px;height:24px}
+.vol{display:flex;align-items:center;gap:12px;flex:none}
+.vol svg{width:28px;height:28px}
+.vol .track{width:130px;flex:none;height:8px}
+.vol .track i{width:70%;background:#dbe2f0}
+.vol .track u{left:70%;width:20px;height:20px}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 15 · Projector stage</a>
+
+<div id="stage">
+  <div class="titleline">
+    <b>Tue 15 Dec · Sunflowers · Week 30</b>
+    <span class="sep"></span>
+    <span class="per">Period 2 · Textbook Time · 5:30–6:10</span>
+    <span class="sp"></span>
+    <span class="clock">5:34</span>
+    <button class="tl-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M7.500 8h5M7.500 11.500h5M7.500 15h3"/></svg>Register · 8 here</button>
+    <button class="tl-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500V3h4.500M17 7.500V3h-4.500M3 12.500V17h4.500M17 12.500V17h-4.500"/></svg>Full screen</button>
+  </div>
+
+  <div class="tabs">
+    <div class="trow">
+      <div class="tab done"><span class="no">1</span><span class="nm">Lesson Plan</span></div>
+      <div class="tab done"><span class="no">2</span><span class="nm">Hello Song</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4v11.200A3.500 3.500 0 1011 18V8l8-2v7.200A3.500 3.500 0 1021 16V2z"/></svg></div>
+      <div class="tab on"><span class="no">3</span><span class="nm">SK1 SB p.42</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M3 5c3-1.300 6-1.300 9 1v13c-3-2.300-6-2.300-9-1zM21 5c-3-1.300-6-1.300-9 1v13c3-2.300 6-2.300 9-1z"/></svg></div>
+      <div class="tab"><span class="no">4</span><span class="nm">SK1 SB p.43</span></div>
+      <div class="tab"><span class="no">5</span><span class="nm">SK1 WB p.38</span></div>
+      <div class="tab"><span class="no">6</span><span class="nm">PP1 SB p.24</span></div>
+    </div>
+    <div class="trow">
+      <div class="tab"><span class="no">7</span><span class="nm">PP1 WB p.19</span></div>
+      <div class="tab"><span class="no">8</span><span class="nm">Spelling: this week</span></div>
+      <div class="tab" style="flex-grow:1.25"><span class="no">9</span><span class="nm">Short u word search</span></div>
+      <div class="tab"><span class="no">10</span><span class="nm">Journal</span></div>
+      <div class="tab"><span class="no">11</span><span class="nm">Register</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="spread">
+      <!-- Placeholder textbook art: drawn for this mock-up, not a real book page -->
+      <svg viewBox="0 0 1340 730" preserveAspectRatio="xMidYMid meet" font-family="Lexend, Segoe UI, sans-serif">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".6" stop-color="#ffb37a"/><stop offset="1" stop-color="#ff9a76"/></linearGradient>
+          <linearGradient id="gut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <clipPath id="scene"><rect x="40" y="120" width="590" height="300" rx="18"/></clipPath>
+        </defs>
+        <rect x="0" y="0" width="1340" height="730" rx="14" fill="#fffaf0"/>
+        <rect x="0" y="0" width="1340" height="64" rx="14" fill="#2c8fd6"/><rect x="0" y="40" width="1340" height="24" fill="#2c8fd6"/>
+
+        <!-- left page: p.42 -->
+        <circle cx="76" cy="48" r="38" fill="#ffc53d" stroke="#fffaf0" stroke-width="6"/>
+        <text x="76" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#5c3d00">Unit</text>
+        <text x="76" y="68" text-anchor="middle" font-size="30" font-weight="700" fill="#5c3d00">9</text>
+        <text x="132" y="45" font-size="34" font-weight="700" fill="#fff">Bye-bye!</text>
+
+        <circle cx="58" cy="100" r="15" fill="#e8523f"/><text x="58" y="107" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">A</text>
+        <text x="84" y="108" font-size="23" font-weight="600" fill="#23304d">Listen and point.</text>
+        <g clip-path="url(#scene)">
+          <rect x="40" y="120" width="590" height="300" fill="url(#sky)"/>
+          <circle cx="470" cy="300" r="62" fill="#ffd84a" stroke="#f5a700" stroke-width="5"/>
+          <circle cx="450" cy="285" r="5" fill="#5c3d00"/><circle cx="490" cy="285" r="5" fill="#5c3d00"/>
+          <path d="M448 304c14 14 30 14 44 0" fill="none" stroke="#5c3d00" stroke-width="4" stroke-linecap="round"/>
+          <path d="M40 330c120-50 250-40 330 0s190 30 260-10v100H40z" fill="#7cc77a"/>
+          <path d="M40 372c150-30 320-24 590 6v42H40z" fill="#5fae62"/>
+          <rect x="40" y="384" width="590" height="36" fill="#8d95a6"/>
+          <path d="M60 402h60M160 402h60M260 402h60M360 402h60M460 402h60M560 402h60" stroke="#fff" stroke-width="4" stroke-dasharray="0" />
+          <!-- bus -->
+          <rect x="70" y="296" width="210" height="92" rx="14" fill="#ffc21a" stroke="#b97f00" stroke-width="4"/>
+          <rect x="86" y="310" width="40" height="34" rx="5" fill="#cfeaff"/><rect x="134" y="310" width="40" height="34" rx="5" fill="#cfeaff"/><rect x="182" y="310" width="40" height="34" rx="5" fill="#cfeaff"/><rect x="232" y="310" width="36" height="62" rx="5" fill="#9fd0f5"/>
+          <rect x="70" y="352" width="158" height="9" fill="#23304d"/>
+          <circle cx="118" cy="390" r="19" fill="#23304d"/><circle cx="118" cy="390" r="8" fill="#c8cedb"/>
+          <circle cx="232" cy="390" r="19" fill="#23304d"/><circle cx="232" cy="390" r="8" fill="#c8cedb"/>
+          <!-- two children waving -->
+          <g stroke-linecap="round">
+            <circle cx="352" cy="300" r="22" fill="#ffd9b8"/><path d="M330 296c4-24 40-24 44 0" fill="#5a3b22"/>
+            <rect x="334" y="324" width="36" height="52" rx="12" fill="#e8523f"/>
+            <path d="M370 334l26-30" stroke="#ffd9b8" stroke-width="10"/><path d="M342 376v22M362 376v22" stroke="#23304d" stroke-width="10"/>
+            <circle cx="562" cy="318" r="20" fill="#f3c9a0"/><path d="M542 316c2-26 38-26 40 0l-6-6h-28z" fill="#23304d"/>
+            <rect x="546" y="340" width="32" height="46" rx="11" fill="#2c8fd6"/>
+            <path d="M546 348l-24-26" stroke="#f3c9a0" stroke-width="9"/><path d="M554 386v18M570 386v18" stroke="#23304d" stroke-width="9"/>
+          </g>
+          <!-- speech bubbles -->
+          <path d="M300 146h150a16 16 0 0116 16v38a16 16 0 01-16 16h-66l-18 22 2-22h-68a16 16 0 01-16-16v-38a16 16 0 0116-16z" fill="#fff"/>
+          <text x="375" y="190" text-anchor="middle" font-size="24" font-weight="600" fill="#23304d">I’m going now.</text>
+          <path d="M498 176h106a14 14 0 0114 14v34a14 14 0 01-14 14h-26l4 22-24-22h-60a14 14 0 01-14-14v-34a14 14 0 0114-14z" fill="#fff"/>
+          <text x="551" y="216" text-anchor="middle" font-size="24" font-weight="600" fill="#23304d">Bye-bye!</text>
+        </g>
+        <rect x="40" y="120" width="590" height="300" rx="18" fill="none" stroke="#23304d" stroke-opacity=".15" stroke-width="3"/>
+
+        <circle cx="58" cy="458" r="15" fill="#e8523f"/><text x="58" y="465" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">B</text>
+        <text x="84" y="466" font-size="23" font-weight="600" fill="#23304d">Listen and say.</text>
+        <g font-size="24" font-weight="600" fill="#23304d" text-anchor="middle">
+          <g><rect x="40" y="482" width="134" height="112" rx="12" fill="#e3f1fd" stroke="#9ecbf0" stroke-width="3"/><rect x="72" y="508" width="70" height="34" rx="7" fill="#ffc21a"/><circle cx="88" cy="546" r="8" fill="#23304d"/><circle cx="126" cy="546" r="8" fill="#23304d"/><text x="107" y="584">bus</text></g>
+          <g><rect x="192" y="482" width="134" height="112" rx="12" fill="#fdebd2" stroke="#f1c891" stroke-width="3"/><ellipse cx="259" cy="528" rx="24" ry="28" fill="#b9773a"/><path d="M237 514c12-14 32-14 44 0z" fill="#7a4a1c"/><text x="259" y="584">nut</text></g>
+          <g><rect x="344" y="482" width="134" height="112" rx="12" fill="#fff3cd" stroke="#f1d67c" stroke-width="3"/><circle cx="411" cy="526" r="22" fill="#ffd84a" stroke="#f5a700" stroke-width="4"/><text x="411" y="584">sun</text></g>
+          <g><rect x="496" y="482" width="134" height="112" rx="12" fill="#e2f6ea" stroke="#a9dcbc" stroke-width="3"/><path d="M540 506h40v32a14 14 0 01-14 14h-12a14 14 0 01-14-14z" fill="#57c084"/><path d="M580 514c16 0 16 22 0 22" fill="none" stroke="#57c084" stroke-width="6"/><text x="563" y="584">cup</text></g>
+        </g>
+        <circle cx="58" cy="632" r="15" fill="#e8523f"/><text x="58" y="639" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">C</text>
+        <text x="84" y="640" font-size="23" font-weight="600" fill="#23304d">Look and match.</text>
+        <g stroke="#c9cfdb" stroke-width="8" stroke-linecap="round"><path d="M60 676h150M250 676h110M400 676h200"/></g>
+        <text x="40" y="716" font-size="18" font-weight="600" fill="#8d95a6">42</text>
+
+        <!-- right page: p.43 (the next tab, shown dimmed) -->
+        <g opacity=".42">
+          <circle cx="718" cy="100" r="15" fill="#e8523f"/><text x="718" y="107" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">D</text>
+          <text x="744" y="108" font-size="23" font-weight="600" fill="#23304d">Listen and circle.</text>
+          <g>
+            <rect x="700" y="126" width="285" height="150" rx="14" fill="#e3f1fd"/><rect x="1015" y="126" width="285" height="150" rx="14" fill="#fde6ec"/>
+            <rect x="700" y="292" width="285" height="150" rx="14" fill="#fff3cd"/><rect x="1015" y="292" width="285" height="150" rx="14" fill="#e2f6ea"/>
+            <circle cx="842" cy="200" r="40" fill="#9ecbf0"/><circle cx="1157" cy="200" r="40" fill="#f6b3c4"/><circle cx="842" cy="366" r="40" fill="#f1d67c"/><circle cx="1157" cy="366" r="40" fill="#a9dcbc"/>
+          </g>
+          <circle cx="718" cy="486" r="15" fill="#e8523f"/><text x="718" y="493" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">E</text>
+          <text x="744" y="494" font-size="23" font-weight="600" fill="#23304d">Look and write.</text>
+          <g stroke="#c9cfdb" stroke-width="8" stroke-linecap="round"><path d="M704 540h260M704 584h200M704 628h240M704 672h170M1020 540h270M1020 584h220M1020 628h250M1020 672h190"/></g>
+          <text x="1300" y="716" text-anchor="end" font-size="18" font-weight="600" fill="#8d95a6">43</text>
+        </g>
+        <rect x="640" y="64" width="60" height="666" fill="url(#gut)"/>
+        <g>
+          <rect x="1104" y="78" width="210" height="36" rx="18" fill="#141b2a"/>
+          <text x="1209" y="103" text-anchor="middle" font-size="18" font-weight="500" fill="#fff">p.43 is the next tab</text>
+        </g>
+      </svg>
+      <div class="zoomhint">Drag a box to zoom · Esc to fit</div>
+    </div>
+
+    <aside class="panel">
+      <div class="pghead">
+        <div class="bk">Sky Kids 1 · Student Book</div>
+        <h1>Page <span>42</span></h1>
+        <div class="un">Unit 9 · Bye-bye!</div>
+      </div>
+
+      <div class="ex playing">
+        <span class="lt">A</span>
+        <span class="tx"><b>Listen and point</b><span><span class="eq"><i style="height:8px"></i><i style="height:18px"></i><i style="height:12px"></i></span>Playing · CD 2, track 14</span></span>
+        <button class="play" aria-label="Pause"><svg viewBox="0 0 34 34"><rect x="8" y="6" width="7" height="22" rx="2" fill="#2a1d00"/><rect x="19" y="6" width="7" height="22" rx="2" fill="#2a1d00"/></svg></button>
+      </div>
+      <div class="ex">
+        <span class="lt">B</span>
+        <span class="tx"><b>Listen and say</b><span>CD 2, track 15 · 1:10</span></span>
+        <button class="play" aria-label="Play track 2-15"><svg viewBox="0 0 34 34"><path d="M11 6l17 11-17 11z" fill="#fff"/></svg></button>
+      </div>
+      <div class="ex nocd">
+        <span class="lt">C</span>
+        <span class="tx"><b>Look and match</b><span>No CD · pencils out</span></span>
+        <span class="pencil"><svg viewBox="0 0 34 34" fill="none" stroke="#7381a0" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"><path d="M6 28l2-8L22 6l6 6-14 14z"/><path d="M19 9l6 6"/></svg></span>
+      </div>
+
+      <div class="navs">
+        <button><span>‹</span> <small>2</small> Hello Song</button>
+        <button class="next">Next: <small>4</small> SK1 SB p.43 <span>›</span></button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="player">
+    <button class="pp" aria-label="Pause"><svg viewBox="0 0 30 30"><rect x="6" y="4" width="7" height="22" rx="2" fill="#2a1d00"/><rect x="17" y="4" width="7" height="22" rx="2" fill="#2a1d00"/></svg></button>
+    <div class="now"><b>CD 2 · Track 14</b><span>A · Listen and point</span></div>
+    <div class="prog">
+      <span class="t">0:18</span>
+      <div class="track"><i></i><u></u></div>
+      <span class="t end">0:55</span>
+    </div>
+    <button class="pb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 102.600-5.900M4 4v4.500h4.500"/></svg>From the start</button>
+    <button class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l10 7-10 7zM17 5h3v14h-3z"/></svg>Track 15</button>
+    <div class="vol">
+      <svg viewBox="0 0 28 28" fill="none" stroke="#dbe2f0" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v6h5l6 5V6l-6 5z" fill="#dbe2f0"/><path d="M19 10c2 2 2 6 0 8M22 7c4 4 4 10 0 14"/></svg>
+      <div class="track"><i></i><u></u></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// The lesson file is designed at 1920x1080 and scaled to whatever screen shows it.
+function fit(){
+  var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
+  st.style.transform='translate('+Math.max(0,(innerWidth-1920*s)/2)+'px,'+Math.max(0,(innerHeight-1080*s)/2)+'px) scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 07 · Timeline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --m:5.4px; /* one minute */
+  --bg:#f3f1ec; --ink:#1f2433; --ink2:#525a6b; --ink3:#8b92a1; --line:#e2ded5;
+  --p1:#e9781c; --p1bg:#fff4e6; --p1ln:#f6d9b6;
+  --p2:#2f63d8; --p2bg:#ecf2ff; --p2ln:#c9d8f8;
+  --p3:#22885a; --p3bg:#e8f6ee; --p3ln:#bfe2cf;
+  --navy:#1f2a44; --ok:#22885a; --warn:#a86400; --warnbg:#fff2d4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.35 Figtree,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;min-width:1280px}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:9px;right:10px;z-index:99;font-size:11px;font-weight:700;background:var(--navy);color:#fff;padding:5px 10px;border-radius:99px;text-decoration:none}
+.badge span{opacity:.6;font-weight:500;margin-left:6px}
+
+.top{height:44px;display:flex;align-items:center;gap:8px;padding:0 216px 0 14px}
+.seg{display:flex;background:#e6e2d9;border-radius:8px;padding:2px;font-weight:700;font-size:12px}
+.seg b,.seg span{padding:4px 10px;border-radius:6px;color:var(--ink2)}
+.seg b{background:#fff;color:var(--ink)}
+.tb{border:0;background:none;font-weight:600;color:var(--ink2);padding:5px 8px;border-radius:6px}
+.ttl{margin-left:14px;display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 8px;border-radius:8px}
+.ttl i{width:10px;height:10px;border-radius:50%;background:#f2b705}
+.ttl h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ttl h1 em{font-style:normal;color:var(--ink3);font-weight:600}
+.ttl svg{color:var(--ink3)}
+.sp{flex:1}
+.saved{font-weight:700;color:var(--ok);font-size:12px}
+.tb.ic{font-weight:800;letter-spacing:1px}
+
+/* facts */
+.facts{margin:0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 1.15fr 1.6fr .95fr 1.1fr 1.9fr;height:66px}
+.facts div{padding:9px 12px;border-left:1px solid #efece5;min-width:0}
+.facts div:first-child{border-left:0}
+.facts label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px;white-space:nowrap}
+.facts p{margin:0;font-weight:600;font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.facts p s{text-decoration:none;color:var(--ink3);font-weight:500}
+.facts p u{text-decoration:none;color:var(--p2)}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:12px;padding:10px 14px 0}
+
+/* timeline */
+.tl{position:relative;height:calc(var(--m)*110 + 6px);padding-left:50px}
+.ruler{position:absolute;left:0;top:0;width:50px;height:100%}
+.tick{position:absolute;left:0;right:0;font-size:11px;font-weight:700;color:var(--ink2);transform:translateY(-7px);font-variant-numeric:tabular-nums}
+.tick.s{color:var(--ink3);font-weight:500}
+.tick:after{content:"";position:absolute;right:2px;top:7px;width:7px;height:1.5px;background:#c9c4b8}
+.lane{position:relative;height:100%}
+.blk{position:absolute;left:0;right:0;border-radius:11px;border:1px solid;display:grid;grid-template-columns:172px minmax(0,1fr);overflow:hidden}
+.blk.p1{background:var(--p1bg);border-color:var(--p1ln);--c:var(--p1)}
+.blk.p2{background:var(--p2bg);border-color:var(--p2ln);--c:var(--p2)}
+.blk.p3{background:var(--p3bg);border-color:var(--p3ln);--c:var(--p3)}
+.blk:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.blk:after{content:"";position:absolute;left:50%;bottom:2px;width:26px;height:3px;border-radius:2px;background:var(--c);opacity:.35;margin-left:-13px}
+.info{padding:10px 10px 8px 16px;border-right:1px dashed rgba(0,0,0,.1);display:flex;flex-direction:column;gap:2px}
+.info small{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.info h2{margin:0;font-size:16px;font-weight:800;line-height:1.1}
+.info time{font-weight:600;color:var(--ink2);font-size:12px}
+.info time b{background:#fff;border-radius:5px;padding:0 5px;margin-left:4px;font-weight:700;color:var(--c)}
+.info dl{margin:8px 0 0;font-size:12px}
+.info dt{font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.info dd{margin:0;font-weight:500;line-height:1.3}
+.info a{color:var(--c);font-weight:700;text-decoration:none;font-size:12px}
+.items{display:flex;flex-direction:column;padding:5px 6px 7px 8px;gap:3px;min-width:0}
+.it{flex:1;min-height:0;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;background:rgba(255,255,255,.82);border-radius:7px;padding:0 6px 0 9px;border:1px solid transparent}
+.it.tall{flex:1.7}
+.it .k{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.it .v{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .v em{font-style:normal;font-weight:400;color:var(--ink2)}
+.it .v small{display:block;font-weight:400;color:var(--ink2);font-size:12px;white-space:normal}
+.it.sel{background:#fff;border-color:var(--c);box-shadow:0 0 0 3px rgba(47,99,216,.16)}
+.it.add{background:none;border:1px dashed rgba(0,0,0,.16);color:var(--ink3);font-weight:600;flex:.55;display:flex}
+.pj{display:flex;gap:4px;align-items:center}
+.tab{display:flex;align-items:center;gap:5px;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px 2px 3px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.tab b{background:#ffd34d;color:var(--navy);border-radius:4px;min-width:17px;text-align:center;font-size:10.5px;font-weight:800;padding:0 3px}
+.tab.new{box-shadow:0 0 0 2px #ffb938}
+.cd{font-size:11px;font-weight:700;color:var(--p2);background:#fff;border:1px solid var(--p2ln);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.none{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.gap{position:absolute;left:0;right:0;border-radius:9px;background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(0,0,0,.045) 7px 14px);display:flex;align-items:center;justify-content:center;color:var(--ink3);font-weight:600;font-size:12px;gap:8px}
+.hw{display:flex;gap:6px;align-items:center;min-width:0}
+.hwc{background:#fff;border:1px solid var(--p3ln);border-radius:7px;padding:3px 8px;font-weight:600;white-space:nowrap}
+.hwc small{font-weight:500;color:var(--ink3)}
+.wrapitems{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:6px 8px;font-size:12px}
+.wrapitems .k{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--p3)}
+
+/* inspector */
+.side{display:flex;flex-direction:column;gap:10px;height:calc(var(--m)*110 + 6px)}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.box h3{margin:0 0 8px;font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+.box h3 small{font-weight:500;color:var(--ink3);font-size:11px}
+.steps{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:8px}
+.steps span{display:flex;align-items:center;gap:4px}
+.steps i{font-style:normal;width:17px;height:17px;border-radius:50%;border:1.5px solid #c9c4b8;display:grid;place-items:center;font-size:10px}
+.steps .d{color:var(--ok)}.steps .d i{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps .w{color:var(--warn)}.steps .w i{background:var(--warnbg);border-color:#d9a53a}
+.steps s{flex:1;height:1.5px;background:#ddd8cd}
+.stale{background:var(--warnbg);border-radius:8px;padding:6px 9px;color:#6b4300;font-size:12px;margin-bottom:8px}
+.stale b{display:block}
+.go{width:100%;border:0;background:var(--navy);color:#fff;font-weight:700;border-radius:8px;padding:8px}
+.two{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--ink3)}
+.two a{color:var(--p2);font-weight:700;text-decoration:none}
+.two u{text-decoration:none;display:inline-block;width:13px;height:13px;border:1.5px solid #c9c4b8;border-radius:4px;vertical-align:-2px;margin-right:5px;background:#f6f4ef}
+.sel-h{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.sel-h .tab{font-size:12.5px;padding:3px 9px 3px 4px}
+.sel-h>span:last-child{color:var(--ink3);font-size:11.5px;margin-left:auto}
+.fr{display:grid;grid-template-columns:1fr 58px;gap:6px;margin-bottom:7px}
+.fl label{display:block;font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.inp{border:1px solid #d3cfc5;border-radius:7px;padding:5px 8px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exs div{display:grid;grid-template-columns:14px 1fr auto;gap:7px;align-items:center;padding:4px 0;border-top:1px solid #f0ede6;font-size:12.5px}
+.exs u{text-decoration:none;width:13px;height:13px;border-radius:4px;background:var(--p2);color:#fff;font-size:9px;display:grid;place-items:center;font-weight:800}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts button{flex:1;border:1px solid #d3cfc5;background:#fff;border-radius:7px;padding:5px 4px;font-weight:700;color:var(--ink2);font-size:12px;white-space:nowrap}
+.addbox{flex:1;min-height:0;display:flex;flex-direction:column}
+.addg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.addg span{border:1px dashed #cfcabd;border-radius:7px;padding:5px 8px;font-weight:600;color:var(--ink2);font-size:12px}
+.tip{margin-top:auto;padding-top:8px;font-size:11.5px;color:var(--ink3);line-height:1.4}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html">Mock-up 07 · Timeline<span>All designs</span></a>
+
+<div class="top">
+  <div class="seg"><b>Planner</b><span>Bank</span></div>
+  <button class="tb">Calendar</button><button class="tb">Classes</button>
+  <button class="ttl"><i></i><h1>Tue 15 Dec · Sunflowers <em>· Week 30</em></h1><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button class="tb">‹ Tue 8</button><button class="tb">Tue 22 ›</button>
+  <div class="sp"></div>
+  <span class="saved">✓ Saved 20:30</span><button class="tb">Undo</button><button class="tb ic" title="Save as Word, Print plan, Delete plan, Quit">•••</button>
+</div>
+
+<div class="facts">
+  <div><label>Monthly topics</label><p>Winter, Day &amp; Night</p></div>
+  <div><label>Target language</label><p>Saying goodbye; short u words</p></div>
+  <div><label>Key phrase</label><p>"I'm going now. / Bye-bye! / See you tomorrow."</p></div>
+  <div><label>Key vocabulary</label><p>bus, nut, sun, cup</p></div>
+  <div><label>Flashcards</label><p>Short u cards, winter cards</p></div>
+  <div><label>Spelling words</label><p><s>Last week: hot, mop, pot, dog, box</s><br>This week: <u>bus, nut, sun, cup, bug, run</u></p></div>
+</div>
+
+<div class="work">
+  <div class="tl">
+    <div class="ruler">
+      <div class="tick" style="top:0">4:30</div>
+      <div class="tick s" style="top:calc(var(--m)*10)">4:40</div>
+      <div class="tick s" style="top:calc(var(--m)*20)">4:50</div>
+      <div class="tick s" style="top:calc(var(--m)*30)">5:00</div>
+      <div class="tick s" style="top:calc(var(--m)*40)">5:10</div>
+      <div class="tick" style="top:calc(var(--m)*50)">5:20</div>
+      <div class="tick" style="top:calc(var(--m)*60)">5:30</div>
+      <div class="tick s" style="top:calc(var(--m)*70)">5:40</div>
+      <div class="tick s" style="top:calc(var(--m)*80)">5:50</div>
+      <div class="tick s" style="top:calc(var(--m)*90)">6:00</div>
+      <div class="tick" style="top:calc(var(--m)*100)">6:10</div>
+      <div class="tick" style="top:calc(var(--m)*110)">6:20</div>
+    </div>
+    <div class="lane">
+
+      <section class="blk p1" style="top:0;height:calc(var(--m)*50 - 3px)">
+        <div class="info">
+          <small>Period 1</small><h2>Circle Time</h2><time>4:30–5:20<b>50 min</b></time>
+          <dl><dt>Goal</dt><dd>Say goodbye politely and read short u words</dd><dt>Today's topic</dt><dd>Winter</dd></dl>
+        </div>
+        <div class="items">
+          <div class="it"><span class="k">Warm-up</span><span class="v">Hello Song + Months Song</span><span class="pj"><span class="tab"><b>1</b>Lesson Plan</span><span class="tab"><b>2</b>Hello Song · video</span></span></div>
+          <div class="it"><span class="k">Review</span><span class="v">Silent flashcards <em>· short u cards, winter cards</em></span><span class="none">nothing on the projector</span></div>
+          <div class="it tall"><span class="k">Activity</span><span class="v">Snowball throw<small>Paper snowballs at picture cards</small></span><span class="none">nothing on the projector</span></div>
+          <div class="it add">+ Extra time: add a game from the bank</div>
+        </div>
+      </section>
+
+      <div class="gap" style="top:calc(var(--m)*50);height:calc(var(--m)*10 - 3px)">Break · 10 min</div>
+
+      <section class="blk p2" style="top:calc(var(--m)*60);height:calc(var(--m)*40 - 3px)">
+        <div class="info">
+          <small>Period 2</small><h2>Textbook Time</h2><time>5:30–6:10<b>40 min</b></time>
+          <dl><dt>Books</dt><dd>Sky Kids 1 · Phonics Path 1</dd><dt>Last week</dt><dd>SK1 SB p.40–41, WB p.37 · PP1 p.23</dd></dl>
+          <a href="#" style="margin-top:auto">+ Next pages · Book View</a>
+        </div>
+        <div class="items">
+          <div class="it sel"><span class="k">Page</span><span class="v">Sky Kids 1 SB p.42 <em>· Unit 9 "Bye-bye!" · 3 exercises</em></span><span class="pj"><span class="cd">CD 2-14</span><span class="cd">CD 2-15</span><span class="tab"><b>3</b>SK1 SB p.42</span></span></div>
+          <div class="it"><span class="k">Page</span><span class="v">Sky Kids 1 SB p.43 <em>· 2 exercises</em></span><span class="pj"><span class="cd">CD 2-16</span><span class="tab new"><b>4</b>SK1 SB p.43</span></span></div>
+          <div class="it"><span class="k">Page</span><span class="v">Sky Kids 1 WB p.38</span><span class="pj"><span class="tab"><b>5</b>SK1 WB p.38</span></span></div>
+          <div class="it"><span class="k">Page</span><span class="v">Phonics Path 1 SB p.24 <em>· short u</em></span><span class="pj"><span class="cd">CD 31</span><span class="tab"><b>6</b>PP1 SB p.24</span></span></div>
+          <div class="it"><span class="k">Page</span><span class="v">Phonics Path 1 WB p.19</span><span class="pj"><span class="tab"><b>7</b>PP1 WB p.19</span></span></div>
+          <div class="it"><span class="k">Spelling</span><span class="v">This week's words <em>· bus, nut, sun, cup, bug, run</em></span><span class="pj"><span class="tab"><b>8</b>Spelling: this week</span></span></div>
+          <div class="it"><span class="k">Worksheet</span><span class="v">Short u word search</span><span class="pj"><span class="tab"><b>9</b>Short u word search</span></span></div>
+        </div>
+      </section>
+
+      <section class="blk p3" style="top:calc(var(--m)*100);height:calc(var(--m)*10 + 4px)">
+        <div class="info" style="padding-top:7px"><small>Wrap Up · Home Time</small><time style="margin-top:2px">6:10–6:20<b>10 min</b></time></div>
+        <div class="wrapitems">
+          <span class="k">Homework</span>
+          <div class="hw"><span class="hwc">WB p.39 <small>· done / not done</small></span><span class="hwc">Spelling test Friday <small>· score out of 6</small></span><span class="none">+ Add</span>
+            <span class="pj" style="margin-left:auto"><span class="tab"><b>10</b>Journal</span><span class="tab"><b>11</b>Register</span></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="box">
+      <h3>Lesson file <small>11 tabs, in timeline order</small></h3>
+      <div class="steps"><span class="d"><i>✓</i>Plan</span><s></s><span class="w"><i>2</i>Lesson file</span><s></s><span><i>3</i>Ready</span></div>
+      <div class="stale"><b>Plan changed since the file was made</b>Made 20:41 · tab 4 (SB p.43) is not in it yet</div>
+      <button class="go">Make lesson file again</button>
+      <div class="two"><span><u></u>Ready to teach</span><a href="#">Open 20:41 file</a></div>
+    </div>
+
+    <div class="box">
+      <div class="sel-h"><span class="tab"><b>3</b>SK1 SB p.42</span><span>selected · about 5:30</span></div>
+      <div class="fr">
+        <div class="fl"><label>Book</label><div class="inp">Sky Kids 1 · Student Book</div></div>
+        <div class="fl"><label>Page</label><div class="inp">42</div></div>
+      </div>
+      <div class="fl"><label>Exercises and CD tracks</label></div>
+      <div class="exs">
+        <div><u>✓</u><span>1 · Listen and say</span><span class="cd">CD 2-14</span></div>
+        <div><u>✓</u><span>2 · Listen and point</span><span class="cd">CD 2-15</span></div>
+        <div><u>✓</u><span>3 · Say goodbye to a friend</span><span class="none">no track</span></div>
+      </div>
+      <div class="acts"><button>+ Next page</button><button>Book View</button><button>Remove</button></div>
+    </div>
+
+    <div class="box addbox">
+      <h3>Add to the timeline <small>drag onto a period</small></h3>
+      <div class="addg"><span>Textbook pages</span><span>Song or video</span><span>Worksheet</span><span>Web page</span><span>Note</span><span>Small talk</span></div>
+      <div class="tip">Drag a row up or down to change when it happens; the projector tabs renumber to match. Drag the bottom edge of a period to change its minutes.</div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

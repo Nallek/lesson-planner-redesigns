@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 13 · Calendar home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#1f2530; --soft:#5d6675; --faint:#8b93a1; --line:#e3ddd0; --line2:#d3ccbc;
+  --accent:#1f4e79; --accent-soft:#e4edf6; --today:#d6452b;
+  --ready:#1f7a4d; --ready-soft:#e2f2e8; --warn:#8a5a00; --warn-soft:#fdf1d3;
+  --sun:#e2a400; --aco:#4c9a5f; --roc:#3d74c9; --sta:#8c5cc4; --win:#2f8f9d;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:13px;overflow:hidden;display:flex;flex-direction:column;min-width:1200px}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:6px;right:8px;z-index:99;background:#1f2530;color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.92}
+.badge:hover{opacity:1}
+
+/* top bar */
+.top{height:50px;flex:none;display:flex;align-items:center;gap:6px;padding:0 250px 0 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:600 16px Fraunces,Georgia,serif;margin-right:18px}
+.brand svg{width:24px;height:24px}
+.nav{display:flex;gap:2px;height:100%}
+.nav a{display:flex;align-items:center;padding:0 14px;font-weight:600;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.nav a:hover{color:var(--ink)}
+.top .sp{flex:1}
+.chipsave{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.chipsave i{width:7px;height:7px;border-radius:50%;background:var(--ready);display:inline-block}
+
+/* month header */
+.mhead{flex:none;display:flex;align-items:center;gap:14px;padding:12px 16px 10px}
+.mhead h1{font:600 28px/1 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.mhead h1 span{color:var(--faint);font-weight:500}
+.navbtn{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--card)}
+.navbtn button{border:0;background:none;padding:6px 10px;font-size:14px;line-height:1}
+.navbtn button+button{border-left:1px solid var(--line2)}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:6px 12px;font-weight:600}
+.btn.today{color:var(--today);border-color:#eab9af}
+.legend{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--soft);font-size:12px}
+.legend b{font-weight:600;color:var(--ink)}
+.legend .it{display:flex;align-items:center;gap:6px}
+
+/* status glyph: three steps */
+.st{display:inline-flex;gap:2px;vertical-align:middle}
+.st i{width:9px;height:9px;border-radius:2px;border:1.5px solid #9aa2ae;background:transparent;display:block}
+.st.s1 i:nth-child(1){background:#5d6675;border-color:#5d6675}
+.st.s2 i:nth-child(-n+2){background:var(--accent);border-color:var(--accent)}
+.st.s3 i{background:var(--ready);border-color:var(--ready)}
+.st.s0 i{border-style:dashed}
+
+/* layout */
+.work{flex:1;display:flex;min-height:0;padding:0 16px 14px;gap:14px}
+.cal{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.grid{display:grid;grid-template-columns:52px 52px repeat(5,minmax(0,1fr))}
+.dow{flex:none;border-bottom:1px solid var(--line);background:#faf7f0}
+.dow div{padding:7px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.dow div.cl{color:var(--faint);text-align:center;padding:7px 0}
+.dow div small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint);margin-left:4px}
+.weeks{flex:1;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-height:0}
+.week{border-bottom:1px solid var(--line);position:relative}
+.week:last-child{border-bottom:0}
+.week.now{background:#fbf6e6}
+.day{border-left:1px solid var(--line);padding:5px 7px 6px;position:relative;min-width:0;display:flex;flex-direction:column;gap:4px}
+.day:first-child{border-left:0}
+.day.closed{background:repeating-linear-gradient(135deg,#f1ede3 0 6px,#ebe6da 6px 12px);padding:5px 0;align-items:center}
+.day.closed .n{color:var(--faint)}
+.day.out .n{color:#b9bfc9}
+.n{font:600 13px/20px Inter,sans-serif;color:var(--soft);display:flex;align-items:center;gap:6px;height:20px;white-space:nowrap}
+.n .wk{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:auto;letter-spacing:.02em}
+.n .tag{font-size:10px;font-weight:700;border-radius:4px;padding:0 6px;line-height:16px;letter-spacing:.02em}
+.tag.party{background:#fbe3ec;color:#a02459}
+.tag.sel{background:var(--accent);color:#fff}
+.todaydot{width:24px;height:24px;border-radius:50%;background:var(--today);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.todaylbl{font-size:9.5px;font-weight:800;color:var(--today);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+.closedlbl{writing-mode:vertical-rl;font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* lesson chip */
+.chip{flex:1;min-height:0;max-height:76px;border-radius:8px;padding:6px 8px 6px 12px;position:relative;border:1.5px solid var(--line2);background:#fff;display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:pointer;text-align:left;overflow:hidden}
+.chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.chip .r1{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.chip .cls{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.chip .tm{font-size:11px;color:var(--faint);margin-left:auto}
+.chip .r2{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.chip .r3{font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.s0{border-style:dashed;background:transparent}
+.chip.s0 .r2{color:var(--soft)}
+.chip.s1{background:#fff}
+.chip.s2{background:var(--accent-soft);border-color:#b9cde2}
+.chip.s2 .r2{color:var(--accent)}
+.chip.s3{background:var(--ready-soft);border-color:#b4d9c3}
+.chip.s3 .r2{color:var(--ready)}
+.chip.sel{box-shadow:0 0 0 3px rgba(31,78,121,.28);border-color:var(--accent)}
+.chip:hover{border-color:var(--accent)}
+.past .chip{opacity:.5}
+.past .n{color:var(--faint)}
+.sun{--c:var(--sun)}.aco{--c:var(--aco)}.roc{--c:var(--roc)}.sta{--c:var(--sta)}.win{--c:var(--win)}
+.warnline{color:var(--warn)!important;font-weight:600}
+.day.winter{background:#eef7f8}
+.day.holiday{background:repeating-linear-gradient(135deg,#f1ede3 0 6px,#ebe6da 6px 12px)}
+.band{font-size:10px;font-weight:700;color:#1d6c78;letter-spacing:.04em;text-transform:uppercase}
+.hol{font-size:11.5px;color:var(--faint);margin-top:6px}
+
+/* side sheet */
+.sheet{width:0;flex:none;overflow:hidden;transition:width .22s ease}
+.open .sheet{width:404px}
+.sheet .in{width:404px;height:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(40,34,20,.10);display:flex;flex-direction:column;overflow:hidden}
+.sh{padding:14px 18px 12px;border-bottom:1px solid var(--line);position:relative;border-top:5px solid var(--sun)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.sh h2{font:600 23px/1.15 Fraunces,Georgia,serif;margin:3px 0 2px}
+.sh p{margin:0;color:var(--soft)}
+.x{position:absolute;right:12px;top:12px;border:0;background:none;font-size:20px;line-height:1;width:28px;height:28px;border-radius:6px;color:var(--soft)}
+.x:hover{background:#efeadd}
+.sb{flex:1;overflow:auto;padding:10px 18px 2px}
+.steps3{display:flex;align-items:flex-start;gap:0;margin-bottom:9px}
+.steps3 .s{flex:1;position:relative;padding-top:24px;font-size:11.5px;line-height:1.3}
+.steps3 .s b{display:block;font-size:12.5px}
+.steps3 .s span{color:var(--soft)}
+.steps3 .s::before{content:"✓";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--ready);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps3 .s::after{content:"";position:absolute;top:8px;left:24px;right:6px;height:2px;background:var(--line2)}
+.steps3 .s:last-child::after{display:none}
+.steps3 .s.warn::before{content:"!";background:#d08a00}
+.steps3 .s.todo::before{content:"";background:#fff;border:2px solid var(--line2)}
+.note{background:var(--warn-soft);border:1px solid #efd693;color:#6b4700;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.4;margin-bottom:10px}
+.acts{display:flex;gap:8px;margin-bottom:10px}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13.5px;flex:1}
+.ghost{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:9px 12px;font-weight:600}
+h3{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+dl{margin:0 0 9px;display:grid;grid-template-columns:104px 1fr;row-gap:4px;font-size:12.5px;line-height:1.4}
+dt{color:var(--soft)}dd{margin:0}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:0 0 6px;position:relative}
+.tl time{font-weight:700;font-size:12px;color:var(--soft);padding-top:1px}
+.tl b{font-size:13px}
+.tl p{margin:1px 0 0;color:var(--soft);font-size:12px;line-height:1.4}
+.tl .d{padding-left:12px;border-left:3px solid var(--line2)}
+.sf{border-top:1px solid var(--line);padding:9px 18px;font-size:12px;color:var(--soft);display:flex;gap:8px;align-items:center;background:#faf7f0}
+.sf a{color:var(--accent);font-weight:600;margin-left:auto;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body class="open">
+<a class="badge" href="../index.html" title="All designs">Mock-up 13 · Calendar home</a>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="17" rx="3.5" fill="#1f4e79"/><rect x="2.5" y="4" width="19" height="5" rx="2.5" fill="#d6452b"/><path d="M7.5 15l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Lesson Planner
+  </div>
+  <nav class="nav">
+    <a class="on" href="#">Calendar</a>
+    <a href="#">Planner</a>
+    <a href="#">Worksheet Bank</a>
+    <a href="#">Classes &amp; students</a>
+  </nav>
+  <div class="sp"></div>
+  <div class="chipsave"><i></i>Everything saved · 20:30</div>
+</header>
+
+<div class="mhead">
+  <h1>December <span>2026</span></h1>
+  <div class="navbtn"><button aria-label="Previous month">‹</button><button aria-label="Next month">›</button></div>
+  <button class="btn today">Today · Mon 14</button>
+  <div class="legend">
+    <span class="it"><span class="st s0"><i></i><i></i><i></i></span>Not started</span>
+    <span class="it"><span class="st s1"><i></i><i></i><i></i></span>In progress</span>
+    <span class="it"><span class="st s2"><i></i><i></i><i></i></span>File made</span>
+    <span class="it"><span class="st s3"><i></i><i></i><i></i></span><b>Ready to teach</b></span>
+    <span style="color:var(--faint)">Past days are dimmed</span>
+  </div>
+</div>
+
+<div class="work">
+  <section class="cal">
+    <div class="grid dow">
+      <div class="cl">Sun</div><div class="cl">Mon</div>
+      <div>Tue <small>Sunflowers</small></div><div>Wed <small>Rockets</small></div><div>Thu <small>Acorns</small></div><div>Fri <small>Rockets</small></div><div>Sat <small>Saturday Stars</small></div>
+    </div>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <aside class="sheet" id="sheet" aria-label="Lesson summary">
+    <div class="in">
+      <div class="sh">
+        <button class="x" id="close" aria-label="Close">×</button>
+        <div class="eyebrow">Tomorrow · Week 30</div>
+        <h2>Tue 15 Dec · Sunflowers</h2>
+        <p>4:30–6:20 · ages 7–8 · 8 children</p>
+      </div>
+      <div class="sb">
+        <div class="steps3">
+          <div class="s"><b>Plan</b><span>saved 20:30</span></div>
+          <div class="s warn"><b>Lesson file</b><span>made 20:41, now out of date</span></div>
+          <div class="s todo"><b>Ready to teach</b><span>not yet</span></div>
+        </div>
+        <div class="note">The plan changed after the lesson file was made. Make the file again before you teach.</div>
+        <div class="acts">
+          <button class="primary">Open plan</button>
+          <button class="ghost">Make lesson file again</button>
+        </div>
+
+        <h3>Summary</h3>
+        <dl>
+          <dt>Monthly topics</dt><dd>Winter, Day &amp; Night</dd>
+          <dt>Target language</dt><dd>Saying goodbye; short u words</dd>
+          <dt>Key phrase</dt><dd>“I’m going now. / Bye-bye! / See you tomorrow.”</dd>
+          <dt>Vocabulary</dt><dd>bus, nut, sun, cup</dd>
+          <dt>Spelling</dt><dd>bus, nut, sun, cup, bug, run</dd>
+        </dl>
+
+        <h3>Steps</h3>
+        <ul class="tl">
+          <li><time>4:30</time><div class="d" style="border-color:var(--sun)"><b>Circle Time</b><p>Hello Song + Months Song · Silent flashcards · Snowball throw</p></div></li>
+          <li><time>5:30</time><div class="d" style="border-color:var(--roc)"><b>Textbook Time</b><p>Sky Kids 1 SB p.42, p.43, WB p.38 · Phonics Path 1 SB p.24, WB p.19</p></div></li>
+          <li><time>6:10</time><div class="d" style="border-color:var(--aco)"><b>Wrap Up &amp; Home Time</b><p>Homework: WB p.39 · Spelling test Friday</p></div></li>
+        </ul>
+      </div>
+      <div class="sf">Lesson file: 11 tabs, Lesson Plan to Register <a href="#">Open lesson file ↗</a></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// Fictional sample month. s: 0 not started, 1 in progress, 2 file made, 3 ready to teach.
+const ST=['Not started','In progress','File made','Ready to teach'];
+const CLS={2:['Sunflowers','sun','4:30'],3:['Rockets','roc','5:00'],4:['Acorns','aco','3:30'],5:['Rockets','roc','5:00'],6:['Saturday Stars','sta','']};
+const days=[]; // Sun 29 Nov .. Sat 2 Jan
+for(let i=0;i<35;i++){const d=new Date(2026,10,29+i);days.push(d)}
+const special={
+  4:{s:2},15:{s:2,sel:1,sub:'Plan changed since',warn:1},
+  16:{s:0,sub:'Starting point ready'},17:{s:1,sub:'Draft · saved Sun 21:10'},18:{s:0,sub:'No plan yet'},
+  19:{s:3,tag:'Party day',sub:'Christmas party · 10:00'},
+  22:{s:0,sub:'Starting point ready'}
+};
+const winter={23:'Day 1',24:'Day 2',25:'Day 3',26:'Day 4',29:'Day 5',30:'Day 6'};
+const wkNo={1:28,8:29,15:30,22:31};
+const weeks=document.getElementById('weeks');
+for(let w=0;w<5;w++){
+  const row=document.createElement('div');row.className='week grid'+(w===2?' now':'');
+  for(let c=0;c<7;c++){
+    const d=days[w*7+c],n=d.getDate(),dec=d.getMonth()===11,cell=document.createElement('div');
+    const past=dec&&n<14;
+    cell.className='day'+(dec?'':' out')+(past?' past':'');
+    if(c<2){
+      cell.classList.add('closed');
+      if(dec&&n===14) cell.innerHTML='<div class="todaydot">14</div><div class="todaylbl">Today</div><div class="closedlbl">closed</div>';
+      else cell.innerHTML='<div class="n">'+n+'</div>'+(w===0?'<div class="closedlbl">closed</div>':'');
+    }else if(!dec&&d.getMonth()===0 || (dec&&n===31)){
+      cell.classList.add('holiday');
+      cell.innerHTML='<div class="n">'+(n===1?'1 Jan':n)+'</div><div class="hol">'+(n===31?'New Year holiday':'')+'</div>';
+    }else if(dec&&winter[n]){
+      cell.classList.add('winter');
+      const s=n===23?1:0;
+      cell.innerHTML='<div class="n">'+n+(n===23?' <span class="band">First day</span>':'')+'</div>'+
+        '<button class="chip win s'+s+'"><span class="r1"><span class="cls">Winter school</span><span class="tm">10:00</span></span>'+
+        '<span class="r2"><span class="st s'+s+'"><i></i><i></i><i></i></span>'+ST[s]+'</span>'+
+        '<span class="r3">'+winter[n]+(n===23?' · Draft':'')+'</span></button>';
+    }else{
+      const k=CLS[c],sp=(dec&&special[n])||{},s=sp.s!==undefined?sp.s:(past?3:0);
+      cell.dataset.day=dec?n:'';
+      cell.innerHTML='<div class="n">'+(dec&&n===1?'1 Dec':n)+
+        (sp.tag?' <span class="tag party">'+sp.tag+'</span>':'')+
+        (c===2&&wkNo[n]&&dec?'<span class="wk">Week '+wkNo[n]+'</span>':'')+'</div>'+
+        '<button class="chip '+k[1]+' s'+s+(sp.sel?' sel':'')+'"><span class="r1"><span class="cls">'+k[0]+'</span><span class="tm">'+k[2]+'</span></span>'+
+        '<span class="r2"><span class="st s'+s+'"><i></i><i></i><i></i></span>'+ST[s]+'</span>'+
+        (past?'':'<span class="r3'+(sp.warn?' warnline':'')+'">'+(sp.sub||'')+'</span>')+'</button>';
+    }
+    row.appendChild(cell);
+  }
+  weeks.appendChild(row);
+}
+const body=document.body,chip15=document.querySelector('[data-day="15"] .chip');
+chip15.addEventListener('click',()=>{body.classList.toggle('open');chip15.classList.toggle('sel',body.classList.contains('open'))});
+document.getElementById('close').addEventListener('click',()=>{body.classList.remove('open');chip15.classList.remove('sel')});
+</script>
+</body>
+</html>

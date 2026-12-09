@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 14 · Classroom bright</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ea; --card:#ffffff; --ink:#23304d; --soft:#5f6b85; --faint:#97a0b5; --line:#efe3c8; --field:#eadfc6;
+  --sun:#ffc93c; --sun-d:#b77a00; --sun-s:#fff3cd;
+  --sky:#4aa8f0; --sky-d:#1565b0; --sky-s:#e3f1fd;
+  --leaf:#57c084; --leaf-d:#1b7a48; --leaf-s:#e2f6ea;
+  --berry:#f47b9b; --berry-d:#b52f57; --berry-s:#fde6ec;
+  --grape:#8a6fe0;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-weight:600;color:var(--ink);background:var(--bg);font-size:14px;overflow:hidden;display:flex;flex-direction:column;min-width:1240px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,.bal{font-family:"Baloo 2",Nunito,sans-serif}
+.badge{position:fixed;top:6px;right:8px;z-index:99;background:#23304d;color:#fff;font:700 11px/1 Nunito,system-ui,sans-serif;padding:6px 10px;border-radius:999px;text-decoration:none}
+
+.stk{display:inline-grid;place-items:center;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(35,48,77,.16),0 0 0 2px rgba(35,48,77,.06);transform:rotate(-7deg);flex:none}
+.stk svg{display:block}
+.stk.r{transform:rotate(6deg)}
+
+/* top */
+.top{height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:0 250px 0 16px;background:#fff;border-bottom:3px solid var(--line)}
+.seg{display:flex;background:#f6eeda;border-radius:999px;padding:4px}
+.seg a{white-space:nowrap;padding:6px 16px;border-radius:999px;font-weight:800;color:var(--soft);text-decoration:none;font-size:14px}
+.seg a.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(35,48,77,.12)}
+.title{display:flex;align-items:center;gap:12px;margin-left:10px;border:0;background:none;padding:4px 10px;border-radius:14px}
+.title:hover{background:#fbf3df}
+.title h1{font-size:28px;font-weight:800;line-height:1;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.title h1 em{font-style:normal;color:var(--sun-d)}
+.pill{background:var(--sun-s);color:#7a5200;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.caret{font-size:13px;color:var(--faint)}
+.sp{flex:1}
+.saved{display:flex;align-items:center;gap:7px;background:var(--leaf-s);color:var(--leaf-d);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+.tbtn{border:2px solid var(--field);background:#fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;white-space:nowrap}
+
+.work{flex:1;display:flex;min-height:0}
+
+/* left rail */
+.rail{width:200px;flex:none;padding:14px 10px 12px 14px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.rail h2{font-size:17px;font-weight:800;margin:0 0 1px 4px;line-height:1.1}
+.rail h2.n2{margin-top:8px;color:var(--soft);font-size:14px}
+.dayc{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:7px 9px;text-align:left}
+.dayc .d{border-radius:12px;background:var(--c);color:#fff;text-align:center;padding:3px 0 2px;line-height:1.05}
+.dayc .d small{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.dayc .d b{font:800 19px/1 "Baloo 2",sans-serif}
+.dayc .c{font-weight:800;font-size:13.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dayc .s{font-size:11.5px;color:var(--soft);font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;border:2px solid #a9b1c4;flex:none}
+.dot.p{background:linear-gradient(90deg,#a9b1c4 50%,transparent 50%)}
+.dot.f{background:#f0a400;border-color:#f0a400}
+.dot.ok{background:var(--leaf);border-color:var(--leaf)}
+.dayc.on{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.dayc.lite{background:transparent;border-style:dashed}
+.rail .links{margin-top:auto;display:flex;gap:6px}
+.rail .links button{flex:1;border:2px solid var(--field);background:#fff;border-radius:12px;padding:7px 4px;font-weight:800;font-size:12.5px}
+
+/* centre */
+.main{flex:1;min-width:0;overflow:auto;padding:14px 8px 30px 6px}
+.strip{display:grid;grid-template-columns:5fr 4fr 2.4fr 2.6fr;gap:8px;margin-bottom:12px}
+.per{display:flex;align-items:center;gap:9px;border:0;border-radius:18px;padding:8px 12px;background:var(--s);text-align:left;border-bottom:4px solid var(--b);min-width:0}
+.per b{display:block;font:800 16px/1.1 "Baloo 2",sans-serif;color:var(--d);white-space:nowrap}
+.per span{font-size:12px;color:var(--soft);font-weight:700;white-space:nowrap}
+.p1{--s:var(--sun-s);--b:var(--sun);--d:#7a5200}
+.p2{--s:var(--sky-s);--b:var(--sky);--d:var(--sky-d)}
+.p3{--s:var(--leaf-s);--b:var(--leaf);--d:var(--leaf-d)}
+.p4{--s:var(--berry-s);--b:var(--berry);--d:var(--berry-d)}
+
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;margin-bottom:14px;overflow:hidden}
+.card>header{display:flex;align-items:center;gap:11px;padding:9px 16px}
+.card>header h2{margin:0;font-size:21px;font-weight:800;line-height:1.1}
+.card>header .when{margin-left:auto;font-weight:800;font-size:13.5px;background:#fff;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.card.c1>header{background:var(--sun-s);color:#7a5200}
+.card.c2>header{background:var(--sky-s);color:var(--sky-d)}
+.card.c3>header{background:var(--leaf-s);color:var(--leaf-d)}
+.card.c4>header{background:var(--berry-s);color:var(--berry-d)}
+.card.c1{border-color:#f5dc92}.card.c2{border-color:#b9dbf8}.card.c3{border-color:#b6e3c9}.card.c4{border-color:#f7c3d0}
+.body{padding:12px 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.f{min-width:0}
+.f.w{grid-column:1/-1}
+.f label{display:block;font-size:12px;font-weight:800;color:var(--soft);margin:0 0 3px 4px}
+.f label small{font-weight:700;color:var(--faint)}
+.in{border:2px solid var(--field);border-radius:12px;padding:7px 11px;background:#fffdf8;font-weight:700;font-size:14px;line-height:1.35;min-height:37px}
+.in.big{font:700 17px/1.3 "Baloo 2",sans-serif}
+.words{display:flex;flex-wrap:wrap;gap:5px;border:2px solid var(--field);border-radius:12px;padding:5px 7px;background:#fffdf8;min-height:37px;align-items:center}
+.w1{background:var(--sky-s);color:var(--sky-d);border-radius:999px;padding:1px 11px;font:700 15px/1.45 "Baloo 2",sans-serif}
+.w1.old{background:#f1ede2;color:var(--soft)}
+.w1.y{background:var(--sun-s);color:#7a5200}
+.link{border:0;background:none;color:var(--sky-d);font-weight:800;font-size:12px;margin-left:auto;padding:0 4px;white-space:nowrap}
+.lastweek{display:flex;align-items:center;gap:10px;background:#f4f0ff;border-radius:14px;padding:7px 12px;font-size:13px;margin:0 16px 12px}
+.lastweek b{font-weight:800}
+.lastweek button{margin-left:auto;border:0;background:var(--grape);color:#fff;border-radius:999px;padding:4px 13px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.rows{padding:10px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;border:2px solid var(--field);border-radius:12px;padding:6px 10px;background:#fffdf8;font-size:13.5px}
+.row .num{width:24px;height:24px;border-radius:50%;background:var(--sky);color:#fff;font:800 13px/24px "Baloo 2",sans-serif;text-align:center;flex:none}
+.row .meta{color:var(--soft);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.row .more{color:var(--faint);font-weight:800;letter-spacing:1px}
+.mark{background:var(--berry-s);color:var(--berry-d);border-radius:999px;padding:1px 10px;font-weight:800;font-size:12px;white-space:nowrap}
+
+/* right panel */
+.side{width:322px;flex:none;padding:14px 16px 12px 8px;display:flex;flex-direction:column;min-height:0}
+.panel{background:#fff;border:2px solid var(--line);border-radius:22px;display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.panel>header{padding:11px 14px 4px;display:flex;align-items:center;gap:9px}
+.panel>header h2{margin:0;font-size:20px;font-weight:800}
+.steps{padding:4px 14px 0;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;padding:3px 0;position:relative}
+.step i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 "Baloo 2",sans-serif;font-style:normal;background:var(--leaf);color:#fff}
+.step.warn i{background:var(--sun);color:#5c3d00}
+.step.todo i{background:#fff;border:2px dashed #b9c0d0;color:var(--faint)}
+.step b{font-weight:800;font-size:14px;display:block;line-height:1.25;padding-top:3px}
+.step span{font-size:12px;color:var(--soft);line-height:1.3;display:block}
+.step.warn span{color:#7a5200}
+.cta{margin:9px 14px 4px;border:0;border-radius:16px;background:var(--sky-d);color:#fff;font:800 17px/1 "Baloo 2",sans-serif;padding:12px;box-shadow:0 4px 0 #0c467c;display:flex;align-items:center;justify-content:center;gap:8px}
+.sub{display:flex;gap:6px;margin:8px 14px 0;font-size:12.5px}
+.sub button{flex:1;border:2px solid var(--field);background:#fff;border-radius:12px;padding:5px 4px;font-weight:800;font-size:12.5px}
+.sub button[disabled]{color:var(--faint);border-style:dashed;cursor:default}
+.tabsh{display:flex;align-items:baseline;gap:8px;padding:10px 14px 3px}
+.tabsh h3{white-space:nowrap;margin:0;font-size:15px;font-weight:800}
+.tabsh small{color:var(--faint);font-weight:700;font-size:11.5px}
+.tabs{list-style:none;margin:0;padding:0 8px;flex:1;min-height:0;overflow:hidden}
+.tabs li{display:flex;align-items:center;gap:8px;height:25px;padding:0 6px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
+.tabs li:nth-child(odd){background:#fffaf0}
+.tabs .k{width:19px;height:19px;border-radius:6px;font:800 11.5px/19px "Baloo 2",sans-serif;text-align:center;color:#fff;flex:none;background:var(--k,#97a0b5)}
+.tabs .t{overflow:hidden;text-overflow:ellipsis}
+.tabs .m{margin-left:auto;font-size:11px;color:var(--faint);font-weight:700}
+.add{margin:5px 14px 11px;display:flex;gap:6px}
+.add button{flex:1;border:2px dashed #cbbf9f;background:#fffdf8;border-radius:12px;padding:5px;font-weight:800;font-size:12.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 14 · Classroom bright</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 32 32"><g stroke="#f09a00" stroke-width="3" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g><circle cx="16" cy="16" r="7.5" fill="#ffc93c" stroke="#f09a00" stroke-width="2"/><circle cx="13.4" cy="15" r="1.1" fill="#5c3d00"/><circle cx="18.6" cy="15" r="1.1" fill="#5c3d00"/><path d="M13 18.2c1.8 1.7 4.2 1.7 6 0" stroke="#5c3d00" stroke-width="1.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 32 32"><path d="M4 8c4-2 8-2 12 1v16c-4-3-8-3-12-1z" fill="#4aa8f0" stroke="#1565b0" stroke-width="2" stroke-linejoin="round"/><path d="M28 8c-4-2-8-2-12 1v16c4-3 8-3 12-1z" fill="#9ed0f8" stroke="#1565b0" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 12.5c2-.7 3.6-.6 5.3.2M7.5 16.5c2-.7 3.6-.6 5.3.2M19.2 12.7c1.7-.8 3.3-.9 5.3-.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 3.5l3.7 8 8.8 1-6.5 6 1.8 8.7L16 22.8l-7.8 4.4L10 18.5l-6.5-6 8.8-1z" fill="#57c084" stroke="#1b7a48" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 32 32"><path d="M4 16L16 5l12 11" fill="none" stroke="#b52f57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15.5V27h17V15.500L16 8z" fill="#f47b9b" stroke="#b52f57" stroke-width="2" stroke-linejoin="round"/><rect x="13.5" y="19" width="5" height="8" rx="1.2" fill="#fff" stroke="#b52f57" stroke-width="1.6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="17" rx="3" fill="#8a6fe0" stroke="#4d36a6" stroke-width="2"/><path d="M13.500 11v7l6-3.500z" fill="#fff"/><path d="M11 27h10M16 23v4" stroke="#4d36a6" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s9-8.300 9-15a9 9 0 10-18 0c0 6.700 9 15 9 15z" fill="#ff7a59" stroke="#b23a1d" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="13" r="3.400" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <span class="stk" style="width:40px;height:40px"><svg width="30" height="30"><use href="#i-sun"/></svg></span>
+  <div class="seg"><a class="on" href="#">Planner</a><a href="#">Worksheet Bank</a></div>
+  <button class="title" title="Change class or date">
+    <h1>Tue 15 Dec · <em>Sunflowers</em></h1>
+    <span class="pill">Week 30 · 4:30–6:20</span>
+    <span class="caret">▼</span>
+  </button>
+  <div class="sp"></div>
+  <span class="saved"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.500 7.500l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved 20:30</span>
+  <button class="tbtn">↶ Undo</button>
+  <button class="tbtn" aria-label="More">•••</button>
+</header>
+
+<div class="work">
+  <nav class="rail">
+    <h2>This week</h2>
+    <button class="dayc on" style="--c:#e9a400"><span class="d"><small>Tue</small><b>15</b></span><span><span class="c">Sunflowers</span><span class="s"><i class="dot f"></i>File out of date</span></span></button>
+    <button class="dayc lite" style="--c:#4aa8f0"><span class="d"><small>Wed</small><b>16</b></span><span><span class="c">Rockets</span><span class="s"><i class="dot"></i>Starting point</span></span></button>
+    <button class="dayc" style="--c:#57c084"><span class="d"><small>Thu</small><b>17</b></span><span><span class="c">Acorns</span><span class="s"><i class="dot p"></i>In progress</span></span></button>
+    <button class="dayc lite" style="--c:#4aa8f0"><span class="d"><small>Fri</small><b>18</b></span><span><span class="c">Rockets</span><span class="s"><i class="dot"></i>Not started</span></span></button>
+    <button class="dayc" style="--c:#8a6fe0"><span class="d"><small>Sat</small><b>19</b></span><span><span class="c">Saturday Stars</span><span class="s"><i class="dot ok"></i>Ready to teach</span></span></button>
+    <h2 class="n2">Next week</h2>
+    <button class="dayc lite" style="--c:#e9a400"><span class="d"><small>Tue</small><b>22</b></span><span><span class="c">Sunflowers</span><span class="s"><i class="dot"></i>Starting point</span></span></button>
+    <button class="dayc lite" style="--c:#2f9aa8"><span class="d"><small>Wed</small><b>23</b></span><span><span class="c">Winter school</span><span class="s"><i class="dot"></i>Not started</span></span></button>
+    <div class="links"><button>Calendar</button><button>Classes</button></div>
+  </nav>
+
+  <main class="main">
+    <div class="strip">
+      <button class="per p1"><span class="stk" style="width:38px;height:38px"><svg width="28" height="28"><use href="#i-sun"/></svg></span><span><b>1 · Circle Time</b><span>4:30–5:20 · 4 of 4 filled</span></span></button>
+      <button class="per p2"><span class="stk r" style="width:38px;height:38px"><svg width="26" height="26"><use href="#i-book"/></svg></span><span><b>2 · Textbook Time</b><span>5:30–6:10 · 5 pages</span></span></button>
+      <button class="per p3"><span class="stk" style="width:38px;height:38px"><svg width="26" height="26"><use href="#i-star"/></svg></span><span><b>Wrap Up</b><span>6:10–6:20</span></span></button>
+      <button class="per p4"><span class="stk r" style="width:38px;height:38px"><svg width="26" height="26"><use href="#i-home"/></svg></span><span><b>Home Time</b><span>2 homework</span></span></button>
+    </div>
+
+    <section class="card">
+      <header><span class="stk r" style="width:34px;height:34px"><svg width="24" height="24"><use href="#i-pin"/></svg></span><h2>This lesson</h2><span class="when" style="background:#f6eeda;color:var(--soft)">Monthly topics: Winter, Day &amp; Night</span></header>
+      <div class="body" style="padding-top:2px">
+        <div class="f"><label>Target language</label><div class="in">Saying goodbye; short u words</div></div>
+        <div class="f"><label>Key phrase</label><div class="in big">I’m going now. / Bye-bye! / See you tomorrow.</div></div>
+        <div class="f"><label>Key vocabulary</label><div class="words"><span class="w1 y">bus</span><span class="w1 y">nut</span><span class="w1 y">sun</span><span class="w1 y">cup</span></div></div>
+        <div class="f"><label>Flashcards</label><div class="in">short u cards, winter cards</div></div>
+        <div class="f"><label>Spelling words <small>· last week</small></label><div class="words"><span class="w1 old">hot</span><span class="w1 old">mop</span><span class="w1 old">pot</span><span class="w1 old">dog</span><span class="w1 old">box</span></div></div>
+        <div class="f"><label style="display:flex">Spelling words <small style="margin-left:4px">· this week</small><button class="link">Suggest other words</button></label><div class="words"><span class="w1">bus</span><span class="w1">nut</span><span class="w1">sun</span><span class="w1">cup</span><span class="w1">bug</span><span class="w1">run</span></div></div>
+      </div>
+    </section>
+
+    <section class="card c1">
+      <header><span class="stk" style="width:36px;height:36px"><svg width="27" height="27"><use href="#i-sun"/></svg></span><h2>Period 1 · Circle Time</h2><span class="when">4:30–5:20 · 50 min</span></header>
+      <div class="body">
+        <div class="f w"><label>Goal</label><div class="in big">Say goodbye politely and read short u words</div></div>
+        <div class="f"><label>Warm-up</label><div class="in">Hello Song + Months Song</div></div>
+        <div class="f"><label>Review</label><div class="in">Silent flashcards</div></div>
+        <div class="f w"><label>Activity</label><div class="in">Snowball throw (paper snowballs at picture cards)</div></div>
+        <div class="f w"><label>Extra time <small>· if there is any</small></label><div class="in" style="color:var(--faint)">Add a game from the bank…</div></div>
+      </div>
+    </section>
+
+    <section class="card c2">
+      <header><span class="stk r" style="width:36px;height:36px"><svg width="26" height="26"><use href="#i-book"/></svg></span><h2>Period 2 · Textbook Time</h2><span class="when">5:30–6:10 · 40 min</span></header>
+      <div class="lastweek" style="margin-top:12px"><span><b>Last week:</b> Sky Kids 1 SB p.40–41, WB p.37 · Phonics Path 1 SB p.23</span><button>+ Next pages</button></div>
+      <div class="rows" style="padding-top:0">
+        <div class="row"><span class="num">3</span><b>Sky Kids 1 · SB p.42</b> Unit 9 “Bye-bye!”<span class="meta">3 exercises · CD 2-14, 2-15</span><span class="more">•••</span></div>
+        <div class="row"><span class="num">4</span><b>Sky Kids 1 · SB p.43</b><span class="meta">2 exercises · CD 2-16</span><span class="more">•••</span></div>
+        <div class="row"><span class="num">5</span><b>Sky Kids 1 · WB p.38</b><span class="meta">no CD</span><span class="more">•••</span></div>
+        <div class="row"><span class="num">6</span><b>Phonics Path 1 · SB p.24</b> short u<span class="meta">track 31</span><span class="more">•••</span></div>
+        <div class="row"><span class="num">7</span><b>Phonics Path 1 · WB p.19</b><span class="meta">no CD</span><span class="more">•••</span></div>
+      </div>
+    </section>
+
+    <section class="card c3">
+      <header><span class="stk" style="width:36px;height:36px"><svg width="26" height="26"><use href="#i-star"/></svg></span><h2>Wrap Up</h2><span class="when">6:10–6:20 · 10 min</span></header>
+      <div class="body"><div class="f w"><label>What we do</label><div class="in">Stars for the day, pack bags, goodbye line: “I’m going now. Bye-bye!”</div></div></div>
+    </section>
+
+    <section class="card c4">
+      <header><span class="stk r" style="width:36px;height:36px"><svg width="26" height="26"><use href="#i-home"/></svg></span><h2>Home Time</h2><span class="when">Homework</span></header>
+      <div class="rows">
+        <div class="row"><b>WB p.39</b> Finish the page<span class="meta"><span class="mark">Marked: Done / Not done</span></span><span class="more">•••</span></div>
+        <div class="row"><b>Spelling test Friday</b> Practise this week’s six words<span class="meta"><span class="mark">Marked: score out of 6</span></span><span class="more">•••</span></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <div class="panel">
+      <header><span class="stk" style="width:34px;height:34px"><svg width="24" height="24"><use href="#i-file"/></svg></span><h2>Lesson file</h2></header>
+      <div class="steps">
+        <div class="step"><i>✓</i><div><b>Plan</b><span>Saved 20:30</span></div></div>
+        <div class="step warn"><i>2</i><div><b>Make lesson file</b><span>Made 20:41, but the plan changed since</span></div></div>
+        <div class="step todo"><i>3</i><div><b>Ready to teach</b><span>Not yet</span></div></div>
+      </div>
+      <button class="cta"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M15 9a6 6 0 11-2-4.500M15 2.500v3.500h-3.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Make lesson file again</button>
+      <div class="sub"><button>Open the 20:41 file</button><button disabled>Ready to teach</button></div>
+
+      <div class="tabsh"><h3>Projector tabs</h3><small>drag to reorder</small></div>
+      <ol class="tabs">
+        <li><span class="k">1</span><span class="t">Lesson Plan</span></li>
+        <li><span class="k" style="--k:#f47b9b">2</span><span class="t">Hello Song</span><span class="m">video · offline</span></li>
+        <li><span class="k" style="--k:#4aa8f0">3</span><span class="t">SK1 SB p.42</span><span class="m">2 tracks</span></li>
+        <li><span class="k" style="--k:#4aa8f0">4</span><span class="t">SK1 SB p.43</span><span class="m">1 track</span></li>
+        <li><span class="k" style="--k:#4aa8f0">5</span><span class="t">SK1 WB p.38</span></li>
+        <li><span class="k" style="--k:#4aa8f0">6</span><span class="t">PP1 SB p.24</span><span class="m">1 track</span></li>
+        <li><span class="k" style="--k:#4aa8f0">7</span><span class="t">PP1 WB p.19</span></li>
+        <li><span class="k" style="--k:#e9a400">8</span><span class="t">Spelling: this week</span></li>
+        <li><span class="k" style="--k:#57c084">9</span><span class="t">Short u word search</span><span class="m">worksheet</span></li>
+        <li><span class="k" style="--k:#8a6fe0">10</span><span class="t">Journal</span></li>
+        <li><span class="k" style="--k:#8a6fe0">11</span><span class="t">Register</span><span class="m">8 children</span></li>
+      </ol>
+      <div class="add"><button>+ Add tab</button><button>Book View</button></div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

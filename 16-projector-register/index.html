@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 16 · Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee1;--bar:#fffdf7;--tile:#ffffff;--ink:#1c2433;--soft:#566078;--faint:#8a93a6;--line:#d8cfb9;--edge:#39445c;
+  --here:#14804a;--here-s:#e3f5ea;--no:#c2410c;--no-s:#ffeadd;--pick:#1d4ed8;--pick-s:#e6edff;--note:#6d28d9}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;overflow:hidden}
+body{font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:6px;right:8px;z-index:99;background:#1c2433;color:#fff;font:700 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;padding:6px 10px;border-radius:999px;text-decoration:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+
+.titleline{height:54px;flex:none;display:flex;align-items:center;gap:18px;padding:0 360px 0 24px;background:var(--bar)}
+.titleline b{font-size:27px;white-space:nowrap}
+.titleline .sep{width:2px;height:24px;background:var(--line)}
+.titleline .per{font-size:23px;color:var(--soft);white-space:nowrap}
+.titleline .sp{flex:1}
+.clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tl-btn{border:2px solid var(--line);background:#fff;border-radius:10px;height:40px;padding:0 16px;font-size:20px;color:var(--soft);white-space:nowrap}
+
+.tabs{flex:none;background:var(--bar);padding:4px 16px 12px;display:flex;flex-direction:column;gap:8px;border-bottom:3px solid var(--line)}
+.trow{display:flex;gap:8px}
+.tab{flex:1 1 0;min-width:0;height:50px;display:flex;align-items:center;gap:11px;padding:0 14px;border-radius:11px;border:2px solid var(--line);background:#fff;font-size:24px;color:var(--soft);white-space:nowrap;overflow:hidden}
+.tab .no{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:8px;background:#efe8d6;color:var(--soft);font-size:20px;font-weight:700;display:grid;place-items:center}
+.tab .nm{overflow:hidden;text-overflow:ellipsis}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.tab.on .no{background:#ffc53d;color:#2a1d00}
+
+.head{flex:none;height:84px;display:flex;align-items:center;gap:22px;padding:0 24px}
+.head h1{font-size:44px;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.count{display:flex;gap:10px;font-size:26px;font-weight:700}
+.count span{border-radius:999px;padding:5px 18px;white-space:nowrap}
+.count .h{background:var(--here);color:#fff}
+.count .n{background:#fff;border:3px dashed var(--edge);color:var(--edge);padding:2px 16px}
+.head .sp{flex:1}
+.hwkey{font-size:23px;color:var(--soft);white-space:nowrap}
+.hwkey b{color:var(--ink)}
+.edit{border:2px solid var(--line);background:#fff;border-radius:10px;height:44px;padding:0 16px;font-size:20px;color:var(--soft);white-space:nowrap}
+
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:18px;padding:0 24px 22px}
+.kid{background:var(--tile);border:3px solid var(--line);border-radius:22px;padding:16px 18px 16px;display:flex;flex-direction:column;gap:12px;position:relative;min-height:0}
+.kid.here{border-color:#8fcfa8}
+.r1{display:flex;align-items:center;gap:12px;height:56px}
+.r1 .nm{font-size:50px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.notebtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:2.500px solid var(--edge);background:#fff;font-size:21px;font-weight:700;color:var(--edge);position:relative}
+.notebtn svg{width:20px;height:20px}
+.notebtn.has::after{content:"";position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--note);border:3px solid #fff}
+.notebtn.open{background:var(--note);border-color:var(--note);color:#fff}
+
+.herebtn{height:96px;border-radius:18px;border:4px dashed var(--edge);background:#fbf8ef;font-size:36px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:16px}
+.herebtn svg{width:40px;height:40px}
+.here .herebtn{border:4px solid var(--here);background:var(--here);color:#fff}
+.herebtn small{font-size:24px;font-weight:400;opacity:.9}
+
+.hw{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;height:62px}
+.hw .lb{font-size:23px;font-weight:700;line-height:1.1;color:var(--ink)}
+.hw .lb small{display:block;font-size:17px;font-weight:400;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;height:100%}
+.mk{border:3px solid var(--edge);background:#fff;border-radius:14px;font-size:25px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;height:100%;white-space:nowrap}
+.mk.on.yes{background:var(--here);border-color:var(--here);color:#fff}
+.mk.on.nope{background:var(--no);border-color:var(--no);color:#fff}
+.mk.pick{justify-content:space-between;padding:0 18px}
+.mk.pick .v{font-size:30px}
+.mk.pick .v small{font-size:22px;font-weight:400;color:var(--soft)}
+.mk.pick.set{background:var(--pick-s);border-color:var(--pick);color:#132f8a}
+.mk.pick.set .v small{color:#3b55a8}
+.mk.pick.opened{box-shadow:0 0 0 5px rgba(29,78,216,.25)}
+.mk .car{font-size:18px;opacity:.7}
+.kid:not(.here) .hw{opacity:.38}
+.kid:not(.here) .mk{border-style:dashed;cursor:default}
+.later{position:absolute;left:18px;right:18px;bottom:66px;text-align:center;font-size:21px;color:var(--soft);pointer-events:none;display:none}
+
+/* score picker: one popover, one child at a time */
+.pop{position:absolute;z-index:20;left:18px;right:18px;bottom:94px;background:#fff;border:4px solid var(--pick);border-radius:22px;padding:12px 16px 16px;box-shadow:0 22px 50px rgba(20,28,50,.35);display:none}
+.pop.show{display:block}
+.pop::before{content:"";position:absolute;bottom:-15px;right:120px;width:22px;height:22px;background:#fff;border-left:4px solid var(--pick);border-top:4px solid var(--pick);transform:rotate(225deg)}
+.pop h3{margin:0 0 10px;font-size:24px;white-space:nowrap}
+.pop h3 span{font-weight:400;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.nums button{height:70px;border-radius:16px;border:3px solid var(--edge);background:#fff;font-size:44px;font-weight:700}
+.nums button.cur{background:var(--pick);border-color:var(--pick);color:#fff}
+.nums button.clr{font-size:22px;border-style:dashed;color:var(--soft)}
+
+/* private note: one click, small type, hides itself */
+.priv{display:none;flex:1;min-height:0;border:3px solid var(--note);border-radius:16px;background:#f6f1ff;padding:10px 14px;flex-direction:column;gap:6px}
+.kid.noteopen .priv{display:flex}
+.kid.noteopen .hw{display:none}
+.priv .ph{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--note)}
+.priv .ph span{font-weight:400;color:#6b5a96}
+.priv .ph button{margin-left:auto;border:2px solid var(--note);background:#fff;color:var(--note);border-radius:8px;font-size:17px;font-weight:700;padding:2px 12px}
+.priv .tx{flex:1;background:#fff;border:1.500px solid #cdbdf0;border-radius:10px;padding:8px 10px;font-size:19px;line-height:1.35;color:#2b2540}
+.priv .tx i{display:inline-block;width:2px;height:20px;background:var(--note);vertical-align:-4px;margin-left:2px}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html" title="All designs">Mock-up 16 · Register</a>
+
+<div id="stage">
+  <div class="titleline">
+    <b>Tue 15 Dec · Sunflowers · Week 30</b>
+    <span class="sep"></span>
+    <span class="per">Before the lesson · starts 4:30</span>
+    <span class="sp"></span>
+    <span class="clock">4:31</span>
+    <button class="tl-btn">Full screen</button>
+  </div>
+
+  <div class="tabs">
+    <div class="trow">
+      <div class="tab"><span class="no">1</span><span class="nm">Lesson Plan</span></div>
+      <div class="tab"><span class="no">2</span><span class="nm">Hello Song</span></div>
+      <div class="tab"><span class="no">3</span><span class="nm">SK1 SB p.42</span></div>
+      <div class="tab"><span class="no">4</span><span class="nm">SK1 SB p.43</span></div>
+      <div class="tab"><span class="no">5</span><span class="nm">SK1 WB p.38</span></div>
+      <div class="tab"><span class="no">6</span><span class="nm">PP1 SB p.24</span></div>
+    </div>
+    <div class="trow">
+      <div class="tab"><span class="no">7</span><span class="nm">PP1 WB p.19</span></div>
+      <div class="tab"><span class="no">8</span><span class="nm">Spelling: this week</span></div>
+      <div class="tab" style="flex-grow:1.25"><span class="no">9</span><span class="nm">Short u word search</span></div>
+      <div class="tab"><span class="no">10</span><span class="nm">Journal</span></div>
+      <div class="tab on"><span class="no">11</span><span class="nm">Register</span></div>
+    </div>
+  </div>
+
+  <div class="head">
+    <h1>Who is here today?</h1>
+    <div class="count"><span class="h" id="nh">5 here</span><span class="n" id="nn">3 not yet</span></div>
+    <span class="sp"></span>
+    <span class="hwkey">Homework from last week: <b>WB p.39</b> and <b>Spelling test</b> (out of 6)</span>
+    <button class="edit">Edit list</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+// Fictional children. wb: 1 done, 0 not done, null unmarked. sp: score out of 6 or null.
+var kids=[
+ {n:'Mia',t:'4:24',wb:1,sp:6},
+ {n:'Leo',t:'4:26',wb:1,sp:4,pick:1},
+ {n:'Hana',t:'4:27',wb:0,sp:5,has:1},
+ {n:'Sora',t:'4:29',wb:1,sp:null},
+ {n:'Ethan',t:'4:31',wb:null,sp:null},
+ {n:'Yui'},{n:'Noah'},
+ {n:'Emma',has:1,open:1,note:'Mum emailed: dentist today, arriving about 5:00. Send WB p.39 home again.'}
+];
+var lock='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.500" rx="2"/><path d="M6.500 9V6.500a3.500 3.500 0 017 0V9"/></svg>';
+var tick='<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21l8 8 16-18"/></svg>';
+var g=document.getElementById('grid');
+kids.forEach(function(k){
+  var here=!!k.t,el=document.createElement('div');
+  el.className='kid'+(here?' here':'')+(k.open?' noteopen':'');
+  el.innerHTML=
+   '<div class="r1"><span class="nm">'+k.n+'</span><button class="notebtn'+(k.has?' has':'')+(k.open?' open':'')+'" title="Private note">'+lock+'Note</button></div>'+
+   '<button class="herebtn" data-t="'+(k.t||'4:31')+'">'+(here?tick+'Here <small>'+k.t+'</small>':'Tap when here')+'</button>'+
+   '<div class="hw"><span class="lb">WB p.39</span><span class="two">'+
+     '<button class="mk yes'+(k.wb===1?' on':'')+'">'+(k.wb===1?'✓ ':'')+'Done</button>'+
+     '<button class="mk nope'+(k.wb===0?' on':'')+'">Not done</button></span></div>'+
+   '<div class="hw"><span class="lb">Spelling test<small>score out of 6</small></span>'+
+     '<button class="mk pick'+(k.sp!=null?' set':'')+(k.pick?' opened':'')+'"><span class="v">'+(k.sp!=null?k.sp+' <small>/ 6</small>':'<small>Tap to score</small>')+'</span><span class="car">▼</span></button></div>'+
+   '<div class="priv"><div class="ph">'+lock.replace('<svg','<svg width="18" height="18"')+'Private note <span>· hides after 20 s</span><button>Hide</button></div>'+
+     '<div class="tx">'+(k.note||'')+'<i></i></div></div>'+
+   '<div class="pop'+(k.pick?' show':'')+'"><h3>'+k.n+' <span>· Spelling test out of 6</span></h3><div class="nums">'+
+     [0,1,2,3,4,5,6].map(function(v){return '<button class="'+(k.sp===v?'cur':'')+'">'+v+'</button>'}).join('')+'<button class="clr">No score</button></div></div>';
+  g.appendChild(el);
+});
+function count(){var h=g.querySelectorAll('.kid.here').length;document.getElementById('nh').textContent=h+' here';var n=document.getElementById('nn');n.textContent=(8-h)+' not yet';n.style.display=h===8?'none':''}
+g.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var kid=b.closest('.kid');
+  if(b.classList.contains('herebtn')){var on=kid.classList.toggle('here');b.innerHTML=on?tick+'Here <small>'+b.dataset.t+'</small>':'Tap when here';count()}
+  else if(b.classList.contains('notebtn')||b.textContent==='Hide'){var o=kid.classList.toggle('noteopen');kid.querySelector('.notebtn').classList.toggle('open',o)}
+  else if(!kid.classList.contains('here'))return;
+  else if(b.classList.contains('pick')){var p=kid.querySelector('.pop'),s=!p.classList.contains('show');g.querySelectorAll('.pop').forEach(function(x){x.classList.remove('show')});g.querySelectorAll('.pick').forEach(function(x){x.classList.remove('opened')});p.classList.toggle('show',s);b.classList.toggle('opened',s)}
+  else if(b.closest('.nums')){var pk=kid.querySelector('.pick'),v=b.classList.contains('clr')?null:b.textContent;kid.querySelectorAll('.nums button').forEach(function(x){x.classList.toggle('cur',x===b&&v!==null)});pk.classList.toggle('set',v!==null);pk.classList.remove('opened');pk.querySelector('.v').innerHTML=v!==null?v+' <small>/ 6</small>':'<small>Tap to score</small>';kid.querySelector('.pop').classList.remove('show')}
+  else if(b.classList.contains('yes')||b.classList.contains('nope')){var was=b.classList.contains('on');kid.querySelectorAll('.two .mk').forEach(function(x){x.classList.remove('on')});b.classList.toggle('on',!was);kid.querySelector('.yes').textContent=(kid.querySelector('.yes').classList.contains('on')?'✓ ':'')+'Done'}
+});
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');
+  st.style.transform='translate('+Math.max(0,(innerWidth-1920*s)/2)+'px,'+Math.max(0,(innerHeight-1080*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

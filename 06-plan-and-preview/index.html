@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 06 · Plan + preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfaf7; --card:#fff; --line:#e6e2d9; --ink:#22262b; --ink2:#555c66; --ink3:#8a8f97;
+  --teal:#0e7c7b; --teal-soft:#dff3f1; --teal-ink:#0a5f5e;
+  --stage:#14181f; --stage2:#1d232d; --stage3:#2a3340; --glow:#49d3c6;
+  --warn:#b26a00; --warn-soft:#fff1d6; --ok:#1f8a4c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.4 "DM Sans",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);overflow:hidden;min-width:1280px}
+button{font:inherit;color:inherit;cursor:pointer}
+.badge{position:fixed;top:9px;right:10px;z-index:99;font-size:11px;font-weight:600;background:#fff;color:#14181f;padding:5px 10px;border-radius:99px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.badge span{opacity:.55;font-weight:500;margin-left:6px}
+
+.app{display:grid;grid-template-columns:540px minmax(0,1fr);height:100%}
+
+/* ---------- left: the plan ---------- */
+.plan{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.phead{padding:10px 16px 0;background:#fff;border-bottom:1px solid var(--line)}
+.prow{display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:#f0eee8;border-radius:7px;padding:2px;font-size:12px;font-weight:600}
+.seg b,.seg span{padding:3px 9px;border-radius:5px;color:var(--ink2)}
+.seg b{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.mini{border:0;background:none;color:var(--ink2);font-weight:500;padding:4px 6px;border-radius:6px;font-size:12px}
+.saved{margin-left:auto;font-size:12px;color:var(--ok);font-weight:600;display:flex;gap:5px;align-items:center}
+.more{border:0;background:none;font-weight:700;color:var(--ink2);padding:2px 6px;letter-spacing:1px}
+.lt{display:flex;align-items:baseline;gap:8px;margin:9px 0 8px}
+.lt h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.lt h1:before{content:"";width:5px;height:20px;border-radius:3px;background:#f2b705}
+.lt h1 svg{color:var(--ink3)}
+.lt span{color:var(--ink3);font-size:12.5px}
+.jump{display:flex;gap:2px;font-size:12px;font-weight:600;color:var(--ink3)}
+.jump span{padding:6px 9px;border-bottom:2px solid transparent}
+.jump .on{color:var(--teal-ink);border-color:var(--teal)}
+
+.pbody{flex:1;overflow:auto;padding:12px 16px 30px}
+.sum{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer}
+.sum b{font-weight:700;font-size:12.5px}
+.sum b small{display:block;font-weight:500;color:var(--ink3);font-size:11px}
+.sum p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.45}
+.sum p u{text-decoration:none;color:var(--teal-ink);font-weight:600;border-bottom:1px dotted var(--teal)}
+.sum i{font-style:normal;color:var(--teal);font-weight:600;font-size:12px}
+
+.card{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;overflow:hidden}
+.card>header{display:flex;align-items:baseline;gap:8px;padding:10px 12px 6px}
+.card>header h3{margin:0;font-size:14px}
+.card>header small{color:var(--ink3);font-size:12px}
+.card>header time{margin-left:auto;font-weight:600;color:var(--ink2);font-size:12.5px}
+.lastw{margin:0 12px 8px;padding:6px 10px;background:#f6f4ee;border-radius:7px;font-size:12px;color:var(--ink2);display:flex;gap:8px}
+.lastw b{color:var(--ink)}
+.lastw a{margin-left:auto;color:var(--teal-ink);font-weight:600;text-decoration:none;white-space:nowrap}
+
+.pg{border-top:1px solid #f0ede6;cursor:pointer;position:relative}
+.pg .line{display:grid;grid-template-columns:10px 20px 1fr auto 18px;gap:7px;align-items:center;height:34px;padding:0 12px}
+.grip{width:6px;height:12px;opacity:.35;background:radial-gradient(circle,#667 1px,transparent 1.3px) 0 0/3px 4px}
+.n{font-size:11px;font-weight:700;color:var(--ink3);text-align:right}
+.pg .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg .t em{font-style:normal;font-weight:400;color:var(--ink3)}
+.pg .m{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.pg .x{color:#b9bcc2;font-size:15px;text-align:center}
+.pg .newtag{background:var(--warn-soft);color:var(--warn);font-weight:600;border-radius:4px;padding:1px 6px}
+.pg.sel{background:linear-gradient(90deg,var(--teal-soft),#f4fbfa)}
+.pg.sel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+.pg.sel:after{content:"";position:absolute;right:-9px;top:10px;border:7px solid transparent;border-left-color:var(--teal);border-right:0;display:none}
+.pg.sel .n{color:var(--teal-ink)}
+.pg .edit{display:none;padding:2px 12px 12px 49px}
+.pg.sel .edit{display:block}
+.er{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px}
+.fld{display:flex;flex-direction:column;gap:2px}
+.fld label{font-size:11px;font-weight:600;color:var(--ink2)}
+.box{border:1px solid #cfd6d6;background:#fff;border-radius:7px;padding:5px 9px;min-height:29px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.box svg{color:var(--ink3);margin-left:auto}
+.btn{border:1px solid #cfd6d6;background:#fff;border-radius:7px;padding:5px 9px;font-weight:600;color:var(--ink2);height:29px;white-space:nowrap}
+.ex{border:1px solid #d5e6e4;border-radius:8px;background:#fff}
+.ex div{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:5px 9px;border-top:1px solid #edf3f2;font-size:12.5px}
+.ex div:first-child{border-top:0}
+.ex u{text-decoration:none;width:14px;height:14px;border-radius:4px;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700}
+.ex .cd{font-size:11.5px;font-weight:600;color:var(--teal-ink);background:var(--teal-soft);border-radius:99px;padding:1px 8px}
+.ex .cd.no{background:#f1f0ec;color:var(--ink3);font-weight:500}
+.addrow{display:flex;gap:6px;padding:8px 12px 10px;border-top:1px solid #f0ede6}
+.dash{border:1px dashed #c8c4b8;background:none;border-radius:7px;padding:5px 10px;font-weight:600;color:var(--ink2);font-size:12px}
+
+/* ---------- right: the projector ---------- */
+.proj{background:var(--stage);color:#e8edf2;display:flex;flex-direction:column;align-items:center;padding:0 16px 12px;min-width:0}
+.jhead{width:100%;height:50px;display:flex;align-items:center;gap:10px;padding-right:196px}
+.live{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 3px rgba(73,211,198,.22)}
+.jhead small{color:#93a0b0;font-size:12px}
+.stagewrap{width:100%;max-width:calc((100vh - 306px)*16/9);container-type:inline-size}
+.stage{aspect-ratio:16/9;background:#f7f4ec;color:#22262b;border-radius:1.2cqw;overflow:hidden;font-size:1.62cqw;display:flex;flex-direction:column;box-shadow:0 0 0 1px #000,0 12px 40px rgba(0,0,0,.5);font-family:"DM Sans",sans-serif}
+.sline{display:flex;align-items:center;gap:.5em;background:#24303f;color:#fff;padding:.35em .8em;font-size:.72em}
+.sline b{font-weight:600;margin-right:.6em;white-space:nowrap}
+.sline span{padding:.2em .55em;border-radius:.4em;background:rgba(255,255,255,.1);white-space:nowrap;color:#c9d3df}
+.sline span.on{background:#ffd34d;color:#24303f;font-weight:700}
+.sbody{flex:1;min-height:0;display:flex}
+.fun{font-family:"Baloo 2","DM Sans",sans-serif}
+
+/* page tab */
+.tp{flex:1.25;padding:1.1em 1.2em;display:flex}
+.sheet{flex:1;background:#fff;border-radius:.5em;box-shadow:0 .1em .6em rgba(0,0,0,.18);padding:.9em 1.1em;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.55em}
+.sheet .u{font-size:.62em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0732b}
+.sheet h5{margin:0;font-size:1.5em;line-height:1;color:#274c8f}
+.sheet .sun{position:absolute;right:1em;top:.8em;width:3.4em;height:3.4em;border-radius:50%;background:#ffcf3d;box-shadow:0 0 0 .45em rgba(255,207,61,.3)}
+.sheet .sun:before,.sheet .sun:after{content:"";position:absolute;top:1.15em;width:.4em;height:.4em;border-radius:50%;background:#5a3b00}
+.sheet .sun:before{left:.95em}.sheet .sun:after{right:.95em}
+.sheet .smile{position:absolute;right:2em;top:2.7em;width:1.4em;height:.7em;border:.16em solid #5a3b00;border-top:0;border-radius:0 0 1.4em 1.4em}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin-top:.3em}
+.pics i{aspect-ratio:1;border-radius:.45em;display:grid;place-items:center;font-style:normal;font-size:.7em;font-weight:700;color:#fff}
+.txt{display:flex;flex-direction:column;gap:.38em}
+.txt s{height:.42em;border-radius:.2em;background:#dfe3ea;text-decoration:none}
+.exn{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#274c8f;color:#fff;font-size:.7em;font-weight:700;margin-right:.5em}
+.rowx{display:flex;align-items:center;font-size:.72em;font-weight:600;color:#3b4250}
+.pno{position:absolute;bottom:.5em;left:1.1em;font-size:.65em;font-weight:700;color:#9aa1ab}
+.side{flex:1;padding:1.1em 1.2em 1.1em 0;display:flex;flex-direction:column;gap:.7em}
+.side h6{margin:0;font-size:.62em;letter-spacing:.08em;text-transform:uppercase;color:#8a8f97}
+.exl div{display:flex;align-items:center;gap:.6em;background:#fff;border-radius:.5em;padding:.5em .7em;margin-top:.4em;font-size:.82em;font-weight:600;box-shadow:0 .05em .2em rgba(0,0,0,.1)}
+.exl div.play{outline:.14em solid #0e7c7b}
+.exl em{margin-left:auto;font-style:normal;font-size:.8em;color:#0a5f5e;background:#dff3f1;border-radius:9em;padding:.1em .6em;white-space:nowrap}
+.cdp{margin-top:auto;background:#24303f;color:#fff;border-radius:.7em;padding:.7em .8em;display:flex;align-items:center;gap:.7em}
+.cdp .pb{width:2.3em;height:2.3em;border-radius:50%;background:#ffd34d;flex:none;position:relative}
+.cdp .pb:after{content:"";position:absolute;left:.9em;top:.65em;border:.5em solid transparent;border-left:.75em solid #24303f;border-right:0}
+.cdp b{font-size:.8em;display:block}
+.cdp small{font-size:.62em;color:#aab6c5}
+.cdp .pr{height:.3em;background:rgba(255,255,255,.2);border-radius:.2em;margin-top:.35em;width:9em}
+.cdp .pr i{display:block;width:35%;height:100%;background:#ffd34d;border-radius:.2em}
+
+/* other tabs */
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;padding:1em 2em;text-align:center}
+.center h5{margin:0;font-size:1.9em;color:#274c8f;line-height:1.1}
+.center p{margin:0;font-size:.8em;color:#59616d}
+.video{width:62%;aspect-ratio:16/9;border-radius:.8em;background:linear-gradient(135deg,#ff9a56,#ff5d8f);position:relative}
+.video:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border:1.3em solid transparent;border-left:2em solid #fff;border-right:0}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:76%}
+.words b{background:#fff;border-radius:.5em;padding:.45em 0;font-size:1.5em;box-shadow:0 .08em .3em rgba(0,0,0,.14);color:#274c8f}
+.ws{display:grid;grid-template-columns:repeat(8,1.55em);gap:.14em;font-size:.8em;font-weight:700}
+.ws span{aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:.2em;color:#59616d}
+.ws span.h{background:#ffe48a;color:#22262b}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;width:100%;text-align:left;font-size:.72em}
+.cols div{background:#fff;border-radius:.6em;padding:.7em .8em;box-shadow:0 .05em .25em rgba(0,0,0,.12)}
+.cols b{display:block;color:#274c8f;margin-bottom:.25em}
+.kids{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em;width:92%}
+.kids div{background:#fff;border-radius:.6em;padding:.55em .4em;box-shadow:0 .05em .25em rgba(0,0,0,.12)}
+.kids b{display:block;font-size:1em}
+.kids small{font-size:.6em;color:#8a8f97}
+
+/* state + filmstrip */
+.under{width:100%;display:flex;align-items:center;gap:12px;margin:20px 0 14px;white-space:nowrap}
+.stagewrap{margin-top:12px}
+@media(max-width:1340px){.steps s{width:8px}.under{gap:8px}.make{padding:7px 10px}}
+.hint{width:100%;margin-top:12px;font-size:11.5px;color:#6f7b8a}
+.steps{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#7f8b9a}
+.steps b{display:flex;align-items:center;gap:5px;font-weight:600}
+.steps b i{font-style:normal;width:17px;height:17px;border-radius:50%;border:1.5px solid #56616f;display:grid;place-items:center;font-size:10px}
+.steps .d{color:#7fe0a5}.steps .d i{background:#2a9d5c;border-color:#2a9d5c;color:#fff}
+.steps .w{color:#ffcf6b}.steps .w i{border-color:#ffcf6b}
+.steps s{width:16px;height:1.5px;background:#3a4553;text-decoration:none}
+.stale{font-size:12px;color:#ffcf6b}
+.make{margin-left:auto;border:0;background:var(--glow);color:#06282a;font-weight:700;border-radius:8px;padding:7px 14px}
+.open{border:1px solid #3a4553;background:none;color:#cfd8e3;font-weight:600;border-radius:8px;padding:6px 11px}
+.film{width:100%;display:grid;grid-template-columns:repeat(11,minmax(0,1fr)) auto;gap:6px;align-items:start}
+.th{cursor:pointer;min-width:0}
+.th .pic{aspect-ratio:4/3;border-radius:6px;background:var(--stage2);border:1.5px solid var(--stage3);display:grid;place-items:center;position:relative}
+.th .pic svg{width:52%;height:62%}
+.th .pic em{position:absolute;left:4px;top:2px;font-style:normal;font-size:10px;font-weight:700;color:#93a0b0}
+.th .pic u{position:absolute;right:-3px;top:-4px;text-decoration:none;font-size:9px;font-weight:700;background:#ffcf6b;color:#3a2a00;border-radius:99px;padding:0 5px}
+.th span{display:block;font-size:10.5px;color:#93a0b0;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.th.sel .pic{border-color:var(--glow);box-shadow:0 0 0 2px rgba(73,211,198,.3);background:#233040}
+.th.sel span,.th.sel .pic em{color:var(--glow);font-weight:600}
+.addt{aspect-ratio:10/10;height:auto;width:34px;border:1.5px dashed #3f4b5a;border-radius:6px;background:none;color:#93a0b0;font-size:16px}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html">Mock-up 06 · Plan + preview<span>All designs</span></a>
+
+<div class="app">
+  <section class="plan">
+    <div class="phead">
+      <div class="prow">
+        <div class="seg"><b>Planner</b><span>Bank</span></div>
+        <button class="mini">Calendar</button><button class="mini">Classes</button>
+        <div class="saved">✓ Saved 20:30</div><button class="more" title="Undo, Save as Word, Print, Delete, Quit">•••</button>
+      </div>
+      <div class="lt">
+        <h1>Tue 15 Dec · Sunflowers <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></h1>
+        <span>Week 30 · 4:30–6:20 · Ms Hart</span>
+      </div>
+      <div class="jump"><span>Facts</span><span>Circle Time</span><span class="on">Textbook Time</span><span>Wrap Up</span><span>Home Time</span></div>
+    </div>
+
+    <div class="pbody">
+      <div class="sum" data-tab="8">
+        <b>Lesson facts</b>
+        <p>Winter, Day &amp; Night · saying goodbye; short u words · "I'm going now. / Bye-bye! / See you tomorrow." · <u>spelling: bus, nut, sun, cup, bug, run</u></p><i>Edit</i>
+      </div>
+      <div class="sum" data-tab="2">
+        <b>Circle Time<small>4:30–5:20</small></b>
+        <p><u>Hello Song</u> + Months Song · silent flashcards · Snowball throw (paper snowballs at picture cards)</p><i>Edit</i>
+      </div>
+
+      <div class="card">
+        <header><h3>Textbook Time</h3><small>5 pages · each page is a tab</small><time>5:30–6:10</time></header>
+        <div class="lastw"><span><b>Last week</b> Sky Kids 1 SB p.40–41, WB p.37 · Phonics Path 1 SB p.23</span><a href="#">+ Next pages</a></div>
+
+        <div class="pg sel" data-tab="3">
+          <div class="line"><i class="grip"></i><span class="n">3</span><span class="t">Sky Kids 1 SB p.42 <em>· Unit 9 "Bye-bye!"</em></span><span class="m">3 exercises · 2 tracks</span><span class="x">×</span></div>
+          <div class="edit">
+            <div class="er">
+              <div class="fld"><label>Book</label><div class="box" style="width:178px">Sky Kids 1 · Student Book <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div>
+              <div class="fld"><label>Page</label><div class="box" style="width:54px">42</div></div>
+              <button class="btn">+ Next page</button><button class="btn">Book View</button>
+            </div>
+            <div class="fld"><label>Exercises on the projector</label></div>
+            <div class="ex">
+              <div><u>✓</u><span>1 · Listen and say</span><span class="cd">CD 2-14</span></div>
+              <div><u>✓</u><span>2 · Listen and point</span><span class="cd">CD 2-15</span></div>
+              <div><u>✓</u><span>3 · Say goodbye to a friend</span><span class="cd no">no track</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pg" data-tab="4"><div class="line"><i class="grip"></i><span class="n">4</span><span class="t">Sky Kids 1 SB p.43</span><span class="m"><span class="newtag">added 20:44</span> · 2 exercises · 1 track</span><span class="x">×</span></div></div>
+        <div class="pg" data-tab="5"><div class="line"><i class="grip"></i><span class="n">5</span><span class="t">Sky Kids 1 WB p.38</span><span class="m">workbook</span><span class="x">×</span></div></div>
+        <div class="pg" data-tab="6"><div class="line"><i class="grip"></i><span class="n">6</span><span class="t">Phonics Path 1 SB p.24 <em>· short u</em></span><span class="m">1 track</span><span class="x">×</span></div></div>
+        <div class="pg" data-tab="7"><div class="line"><i class="grip"></i><span class="n">7</span><span class="t">Phonics Path 1 WB p.19</span><span class="m">workbook</span><span class="x">×</span></div></div>
+        <div class="addrow"><button class="dash">+ Add pages</button><button class="dash">Book View</button><button class="dash">+ Worksheet from the Bank</button></div>
+      </div>
+
+      <div class="sum" data-tab="10">
+        <b>Wrap Up<small>6:10–6:20</small></b>
+        <p style="color:var(--ink3)">Nothing written yet</p><i>Add</i>
+      </div>
+      <div class="sum" data-tab="11">
+        <b>Home Time</b>
+        <p>WB p.39 <span style="color:var(--ink3)">(done / not done)</span> · Spelling test Friday <span style="color:var(--ink3)">(score out of 6)</span></p><i>Edit</i>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj">
+    <div class="jhead">
+      <div class="live"><i></i>On the projector</div>
+      <small id="cap">Tab 3 of 11 · follows the row you are editing</small>
+    </div>
+    <div class="stagewrap"><div class="stage">
+      <div class="sline" id="sline"></div>
+      <div class="sbody" id="sbody"></div>
+    </div></div>
+
+    <div class="under">
+      <div class="steps"><b class="d"><i>✓</i>Plan</b><s></s><b class="w"><i>2</i>Lesson file</b><s></s><b><i>3</i>Ready</b></div>
+      <span class="stale">File made 20:41 · plan changed since</span>
+      <button class="make">Make lesson file again</button><button class="open">Open file</button>
+    </div>
+    <div class="film" id="film"></div>
+    <div class="hint">Drag a tab to change the order on the projector · click one to see it · + adds a song, worksheet, web page or note</div>
+  </section>
+</div>
+
+<script>
+var ic={
+ doc:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#e8edf2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#7f8b9a" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ vid:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#ff7a6b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+ pg:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#e8edf2"/><path d="M12 4v16" stroke="#7f8b9a" stroke-width="1.2"/><circle cx="17" cy="8.5" r="2" fill="#ffcf3d"/><path d="M5.5 9h4M5.5 12h4M5.5 15h3M14 13h5M14 16h4" stroke="#9aa5b3" stroke-width="1.3" stroke-linecap="round"/></svg>',
+ abc:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="8" height="5" rx="1.5" fill="#8fd0ff"/><rect x="13" y="6" width="8" height="5" rx="1.5" fill="#8fd0ff"/><rect x="3" y="13" width="8" height="5" rx="1.5" fill="#8fd0ff"/><rect x="13" y="13" width="8" height="5" rx="1.5" fill="#8fd0ff"/></svg>',
+ ws:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#e8edf2"/><path d="M8 8h8M8 11h8M8 14h8M8 17h8M11 6v13M14 6v13" stroke="#9aa5b3" stroke-width="1"/></svg>',
+ jr:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#3f8f6b"/><path d="M6 9h8M6 12h11M6 15h6" stroke="#dff3e8" stroke-width="1.4" stroke-linecap="round"/></svg>',
+ reg:'<svg viewBox="0 0 24 24"><g fill="#c7b6ff"><circle cx="6" cy="8" r="2.3"/><circle cx="12" cy="8" r="2.3"/><circle cx="18" cy="8" r="2.3"/><circle cx="6" cy="16" r="2.3"/><circle cx="12" cy="16" r="2.3"/><circle cx="18" cy="16" r="2.3"/></g></svg>'
+};
+function page(o){
+  var ex=o.ex.map(function(e,i){return '<div class="'+(i==0&&e[1]?'play':'')+'"><span class="exn" style="margin:0">'+(i+1)+'</span>'+e[0]+(e[1]?'<em>CD '+e[1]+'</em>':'')+'</div>'}).join('');
+  var first=o.ex.filter(function(e){return e[1]})[0];
+  return '<div class="tp"><div class="sheet"><div class="sun"></div><div class="smile"></div>'+
+   '<div class="u">'+o.unit+'</div><h5 class="fun">'+o.h+'</h5>'+
+   '<div class="rowx"><span class="exn">1</span>'+o.ex[0][0]+'</div>'+
+   '<div class="pics"><i style="background:#6fb4ff">'+o.w[0]+'</i><i style="background:#ff9a56">'+o.w[1]+'</i><i style="background:#7fd08a">'+o.w[2]+'</i><i style="background:#c79bf2">'+o.w[3]+'</i></div>'+
+   (o.ex[1]?'<div class="rowx"><span class="exn">2</span>'+o.ex[1][0]+'</div>':'')+
+   '<div class="txt"><s style="width:88%"></s><s style="width:72%"></s><s style="width:80%"></s><s style="width:55%"></s></div>'+
+   '<div class="pno">'+o.p+'</div></div></div>'+
+   '<div class="side"><h6>'+o.book+'</h6><div class="fun" style="font-size:1.25em;line-height:1;color:#274c8f">'+o.p+'</div>'+
+   '<div class="exl"><h6>Exercises</h6>'+(ex||'')+'</div>'+
+   (first?'<div class="cdp"><div class="pb"></div><div><b>CD track '+first[1]+'</b><small>'+first[0]+' · 0:21 / 1:02</small><div class="pr"><i></i></div></div></div>':'<div class="cdp" style="background:#e9e5da;color:#59616d"><div><b>No CD track on this page</b><small style="color:#8a8f97">Write in the workbook</small></div></div>')+
+   '</div>';
+}
+var tabs=[
+ {s:'Plan',l:'Lesson Plan',i:'doc',b:function(){return '<div class="center"><h5 class="fun">Tue 15 Dec · Sunflowers</h5><p>Week 30 · Winter, Day &amp; Night · "I\'m going now. / Bye-bye! / See you tomorrow."</p><div class="cols"><div><b>Circle Time 4:30</b>Hello Song + Months Song<br>Silent flashcards<br>Snowball throw</div><div><b>Textbook Time 5:30</b>Sky Kids 1 SB p.42–43, WB p.38<br>Phonics Path 1 SB p.24, WB p.19</div><div><b>Home Time 6:10</b>WB p.39<br>Spelling test Friday</div></div></div>'}},
+ {s:'Song',l:'Hello Song',i:'vid',b:function(){return '<div class="center"><div class="video"></div><h5 class="fun" style="font-size:1.4em">Hello Song</h5><p>Video · plays offline</p></div>'}},
+ {s:'SB 42',l:'SK1 SB p.42',i:'pg',b:function(){return page({book:'Sky Kids 1 · Student Book',p:'Page 42',unit:'Unit 9',h:'Bye-bye!',w:['bus','sun','cup','nut'],ex:[['Listen and say','2-14'],['Listen and point','2-15'],['Say goodbye to a friend','']]})}},
+ {s:'SB 43',l:'SK1 SB p.43',i:'pg',n:1,b:function(){return page({book:'Sky Kids 1 · Student Book',p:'Page 43',unit:'Unit 9',h:'See you tomorrow!',w:['day','night','moon','star'],ex:[['Listen and chant','2-16'],['Draw and say','']]})}},
+ {s:'WB 38',l:'SK1 WB p.38',i:'pg',b:function(){return page({book:'Sky Kids 1 · Workbook',p:'Page 38',unit:'Unit 9',h:'Match and write',w:['a','b','c','d'],ex:[['Match and write',''],['Colour the picture','']]})}},
+ {s:'PP 24',l:'PP1 SB p.24',i:'pg',b:function(){return page({book:'Phonics Path 1 · Student Book',p:'Page 24',unit:'Short u',h:'u · u · up!',w:['bug','run','cup','sun'],ex:[['Listen and read','31'],['Circle the short u words','']]})}},
+ {s:'PP WB',l:'PP1 WB p.19',i:'pg',b:function(){return page({book:'Phonics Path 1 · Workbook',p:'Page 19',unit:'Short u',h:'Trace and say',w:['u','u','u','u'],ex:[['Trace and say',''],['Write the missing letter','']]})}},
+ {s:'Spelling',l:'Spelling: this week',i:'abc',b:function(){return '<div class="center"><p style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.62em">Spelling · this week</p><div class="words fun"><b>bus</b><b>nut</b><b>sun</b><b>cup</b><b>bug</b><b>run</b></div><p>Test on Friday · score out of 6</p></div>'}},
+ {s:'Worksheet',l:'Short u word search',i:'ws',b:function(){var g='bugxmnutqsunrkhcuplwzrunjdbusyo';var h={0:1,1:1,2:1,5:1,6:1,7:1,9:1,10:1,11:1,15:1,16:1,17:1,21:1,22:1,23:1,26:1,27:1,28:1};var o='';for(var k=0;k<32;k++)o+='<span class="'+(h[k]?'h':'')+'">'+(g[k]||'e')+'</span>';return '<div class="center"><h5 class="fun" style="font-size:1.4em">Short u word search</h5><div class="ws">'+o+'</div><p>Worksheet · from the Bank</p></div>'}},
+ {s:'Journal',l:'Journal',i:'jr',b:function(){return '<div class="center" style="background:#2f6f55;color:#fff"><h5 class="fun" style="color:#fff">Tuesday 15 December</h5><div class="cols" style="grid-template-columns:1fr 1fr;color:#22262b"><div><b>Homework</b>WB p.39</div><div><b>Friday</b>Spelling test: bus, nut, sun, cup, bug, run</div></div></div>'}},
+ {s:'Register',l:'Register',i:'reg',b:function(){var k=['Mia','Leo','Hana','Sora','Ethan','Yui','Noah','Emma'];return '<div class="center"><h5 class="fun" style="font-size:1.4em">Register · Sunflowers</h5><div class="kids fun">'+k.map(function(n){return '<div><b>'+n+'</b><small>Tap when here</small></div>'}).join('')+'</div><p>Homework marks: WB p.39 · Spelling test</p></div>'}}
+];
+function sel(n){
+  var t=tabs[n-1];
+  document.getElementById('sline').innerHTML='<b>Sunflowers · Tue 15 Dec</b>'+tabs.map(function(x,i){return '<span class="'+(i==n-1?'on':'')+'">'+(i+1)+' '+x.s+'</span>'}).join('');
+  document.getElementById('sbody').innerHTML=t.b();
+  document.getElementById('cap').textContent='Tab '+n+' of 11 · '+t.l+(n>=3&&n<=7?' · follows the row you are editing':'');
+  document.getElementById('film').innerHTML=tabs.map(function(x,i){return '<div class="th '+(i==n-1?'sel':'')+'" data-tab="'+(i+1)+'"><div class="pic"><em>'+(i+1)+'</em>'+ic[x.i]+(x.n?'<u>new</u>':'')+'</div><span>'+x.l+'</span></div>'}).join('')+'<button class="addt" title="Add tab">+</button>';
+  [].forEach.call(document.querySelectorAll('.pg'),function(p){p.classList.toggle('sel',+p.dataset.tab==n)});
+}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-tab]');if(el)sel(+el.dataset.tab)});
+sel(3);
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 12 · Step by step</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17264d;--ink:#1c2540;--mid:#5c6685;--soft:#8f97b0;--line:#e3e6f0;--sun:#ffc531;--sun2:#fff3c9;--rail:#fff8df;--green:#1c9a63;--green2:#dff5ea;--amber:#b86a00;--amber2:#ffe9c4;--sky:#4aa8f0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:600 14px/1.4 Nunito,"Segoe UI",sans-serif;color:var(--ink);background:#fff;overflow:hidden;min-width:1280px}
+button{font:inherit;cursor:pointer}
+.badge{position:fixed;top:6px;right:8px;z-index:99;background:var(--navy);color:#fff;font:700 11px/1 Nunito,"Segoe UI",sans-serif;padding:7px 10px;border-radius:999px;text-decoration:none}
+.badge span{opacity:.65;font-weight:600;margin-left:6px}
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);height:100vh;min-height:700px}
+
+/* rail */
+.rail{background:var(--rail);border-right:1px solid #f1e6b8;padding:16px 16px 12px;display:flex;flex-direction:column}
+.lesson{background:#fff;border:1.5px solid #f1e6b8;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.flower{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#7a4a12 0 33%,transparent 35%),conic-gradient(var(--sun) 0 8%,#ffdf7e 0 16%,var(--sun) 0 25%,#ffdf7e 0 33%,var(--sun) 0 41%,#ffdf7e 0 50%,var(--sun) 0 58%,#ffdf7e 0 66%,var(--sun) 0 75%,#ffdf7e 0 83%,var(--sun) 0 91%,#ffdf7e 0);flex:none}
+.lesson b{display:block;font-size:17px;font-weight:900;line-height:1.15}
+.lesson small{color:var(--mid);font-size:12px;font-weight:700}
+.steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.steps:before{content:"";position:absolute;left:14px;top:16px;bottom:22px;width:3px;background:#eadfae;border-radius:2px}
+.steps li{display:grid;grid-template-columns:31px 1fr;gap:11px;align-items:center;padding:6px 0;position:relative;min-height:51px}
+.c{width:31px;height:31px;border-radius:50%;background:#fff;border:2.5px solid #e1d59f;color:var(--soft);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.steps b{display:block;font-size:14.5px;font-weight:800;line-height:1.2}
+.steps small{color:var(--mid);font-size:12px;font-weight:600;display:block;line-height:1.25}
+.done .c{background:var(--green);border-color:var(--green);color:#fff}
+.have .c{border-color:var(--green);color:var(--green)}
+.now{background:#fff;border-radius:14px;margin:0 -8px;padding:6px 8px!important;box-shadow:0 2px 0 #f1e6b8,0 0 0 1.5px #f1e6b8}
+.now .c{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 4px var(--sun)}
+.warn .c{background:var(--amber2);border-color:#e8a23a;color:var(--amber)}
+.warn small{color:var(--amber);font-weight:800}
+.wk{margin-top:auto;border-top:1.5px dashed #eadfae;padding-top:9px}
+.wk h4{margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3955a;font-weight:800}
+.wk div{display:grid;white-space:nowrap;grid-template-columns:52px 1fr auto;font-size:12.5px;padding:2.5px 6px;border-radius:7px;font-weight:700;color:var(--mid);align-items:center}
+.wk div.on{background:#fff;color:var(--ink);font-weight:800}
+.wk i{font-style:normal;font-size:11px;font-weight:800;padding:0 7px;border-radius:99px;white-space:nowrap}
+.wk .d{background:var(--amber2);color:var(--amber)}.wk .a{border:1.5px dashed #c9cde0;color:var(--soft)}.wk .n{color:#b9bdd0}.wk .r{background:var(--green2);color:var(--green)}
+.nav{display:flex;gap:6px;margin-top:8px;font-size:12px;font-weight:800}
+.nav a{color:var(--navy);text-decoration:none;background:#fff;border:1.5px solid #f1e6b8;border-radius:99px;padding:3px 10px}
+
+/* main */
+.main{padding:20px 34px 0;display:grid;grid-template-rows:auto auto 1fr auto;min-height:0;gap:12px}
+.stepno{display:inline-block;background:var(--sun2);color:#8a6400;font-weight:900;font-size:12px;border-radius:99px;padding:3px 11px;letter-spacing:.04em}
+h1{font-size:30px;font-weight:900;letter-spacing:-.015em;margin:5px 0 1px;color:var(--navy);line-height:1.15}
+.lead{color:var(--mid);font-size:14.5px}
+.last{display:flex;align-items:center;gap:12px;background:#eef6ff;border:1.5px solid #cfe5fb;border-radius:14px;padding:8px 10px 8px 14px;font-size:14px}
+.last b{font-weight:800}
+.last button{margin-left:auto;border:0;background:var(--sky);color:#fff;font-weight:800;border-radius:10px;padding:7px 14px;box-shadow:0 2px 0 #2f84c7;white-space:nowrap}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:22px;min-height:0}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.lab span{letter-spacing:0;text-transform:none;font-weight:700;font-size:12.5px;color:var(--mid)}
+.lab .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.lab input{width:52px;border:1.5px solid var(--line);border-radius:8px;padding:2px 7px;font:inherit;font-weight:800;color:var(--ink)}
+.books{display:flex;gap:14px}
+.bk{flex:1;display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px;position:relative;background:#fff}
+.bk.on{border-color:var(--navy);box-shadow:0 3px 0 var(--navy)}
+.bk.on:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--navy);border-bottom:0}
+.cover{width:54px;height:70px;border-radius:5px 8px 8px 5px;position:relative;flex:none;overflow:hidden;box-shadow:inset 5px 0 0 rgba(0,0,0,.14),0 2px 4px rgba(23,38,77,.25)}
+.cover.sk{background:linear-gradient(#69c0ff 0 60%,#9fe08a 60%)}
+.cover.sk:before{content:"";position:absolute;right:7px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.cover.pp{background:linear-gradient(#ffb27a 0 55%,#ff8a5c 55%)}
+.cover.pp:before{content:"u";position:absolute;right:9px;top:3px;font-weight:900;font-size:26px;color:#fff}
+.cover.w{filter:saturate(.55) brightness(1.08)}
+.cover i{position:absolute;left:5px;right:0;bottom:0;background:rgba(255,255,255,.92);font-style:normal;font-size:9px;font-weight:900;text-align:center;color:var(--navy);padding:2px 0}
+.bk b{display:block;font-weight:900;font-size:14.5px;line-height:1.15}
+.bk small{display:block;color:var(--mid);font-size:12px;font-weight:700}
+.bk em{display:inline-block;margin-top:3px;font-style:normal;font-size:11px;font-weight:800;background:var(--sun2);color:#8a6400;border-radius:99px;padding:0 8px}
+.bk em.z{background:#f1f3f8;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 12px;margin-top:4px}
+.pg{height:150px;border:2px solid var(--line);border-radius:10px;background:#fffdf6;position:relative;padding:8px 9px;overflow:hidden}
+.pg h5{margin:0;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#b9a56a;font-weight:800;white-space:nowrap}
+.pg .ti{height:7px;width:62%;border-radius:3px;background:#33488f;margin:4px 0 6px}
+.pg .im{height:46px;border-radius:5px;background:linear-gradient(#cfe9ff 0 62%,#e9f3d8 62%);position:relative}
+.pg .im:after{content:"";position:absolute;right:7px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--sun)}
+.pg .im.b{background:#ffe3d1}.pg .im.b:after{border-radius:3px;background:#ff9d6e;left:7px;right:auto;width:22px}
+.pg .im.c{background:#e6e0fb}.pg .im.c:after{background:#9c86e8;width:20px;border-radius:6px}
+.pg .tx{height:40px;margin-top:8px;background:repeating-linear-gradient(#ddd5bd 0 2px,transparent 2px 7px)}
+.pg .no{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);font-weight:900;font-size:12.5px;padding:1px 8px;display:flex;justify-content:space-between;align-items:center}
+.pg .no span{font-size:10.5px;font-weight:800;color:var(--soft)}
+.pg.old{opacity:.6}.pg.old .no span{color:var(--sky)}
+.pg.sel{border-color:var(--navy);box-shadow:0 0 0 3px var(--sun)}
+.pg.sel .no{background:var(--navy);color:#fff;border-color:var(--navy)}.pg.sel .no span{color:var(--sun)}
+.pg.sel:before{content:"✓";position:absolute;right:5px;top:5px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;font-size:13px;text-align:center;line-height:22px;box-shadow:0 0 0 2px #fff}
+.pg.hov{border-color:var(--sky);border-style:dashed}
+.pg.hov:before{content:"+ Add";position:absolute;inset:0 0 22px;z-index:2;background:rgba(74,168,240,.9);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+.chosen{background:#f7f8fc;border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;min-height:0;align-self:start}
+.chosen h3{margin:0 0 8px;font-size:15.5px;font-weight:900;color:var(--navy);display:flex;align-items:baseline;gap:8px}
+.chosen h3 span{font-size:12px;font-weight:700;color:var(--mid)}
+.ch{display:grid;grid-template-columns:12px 24px 1fr 18px;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:6px 9px;margin-bottom:6px}
+.ch .g{color:#c3c8d8;font-size:12px;letter-spacing:-2px}
+.ch .n{width:24px;height:24px;border-radius:50%;background:var(--sun);font-weight:900;font-size:12.5px;text-align:center;line-height:24px;color:var(--navy)}
+.ch b{display:block;font-weight:800;font-size:13.5px;line-height:1.2}
+.ch small{display:block;font-size:11.5px;color:var(--mid);font-weight:700}
+.ch small u{text-decoration:none;color:#1f6fbf}
+.ch .x{color:var(--soft);font-weight:800}
+.tip{font-size:12px;color:var(--mid);padding:4px 4px 0;line-height:1.4}
+.tip b{color:var(--ink)}
+
+.foot{display:flex;align-items:center;gap:14px;border-top:1.5px solid var(--line);padding:11px 0 13px}
+.back{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:800;color:var(--mid)}
+.saved{color:var(--mid);font-size:13px}.saved b{color:var(--green)}
+.skip{margin-left:auto;color:var(--mid);font-weight:800;font-size:13px;text-decoration:none}
+.next{border:0;background:var(--navy);color:#fff;border-radius:12px;padding:12px 22px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #0a1330}
+.next span{color:var(--sun)}
+</style>
+</head>
+<body>
+<a class="badge" href="../index.html">Mock-up 12 · Step by step<span>All designs</span></a>
+<div class="app">
+  <aside class="rail">
+    <div class="lesson"><div class="flower"></div><div><b>Sunflowers</b><small>Tue 15 Dec · Week 30</small></div></div>
+    <ol class="steps">
+      <li class="done"><span class="c">✓</span><div><b>Lesson facts</b><small>Saying goodbye; short u words</small></div></li>
+      <li class="done"><span class="c">✓</span><div><b>Circle Time</b><small>Snowball throw</small></div></li>
+      <li class="now"><span class="c">3</span><div><b>Textbook pages</b><small>5 pages so far</small></div></li>
+      <li class="have"><span class="c">4</span><div><b>Songs &amp; worksheets</b><small>Hello Song, spelling, word search</small></div></li>
+      <li class="have"><span class="c">5</span><div><b>Home Time</b><small>2 homework items</small></div></li>
+      <li class="warn"><span class="c">6</span><div><b>Make &amp; check</b><small>Made 20:41 · plan changed since</small></div></li>
+      <li><span class="c">7</span><div><b>Ready</b><small>Not ready to teach yet</small></div></li>
+    </ol>
+    <div class="wk">
+      <h4>This week</h4>
+      <div class="on"><span>Tue 15</span><span>Sunflowers</span><i class="d">this one</i></div>
+      <div><span>Wed 16</span><span>Rockets</span><i class="a">auto draft</i></div>
+      <div><span>Thu 17</span><span>Acorns</span><i class="d">draft</i></div>
+      <div><span>Fri 18</span><span>Rockets</span><i class="n">nothing yet</i></div>
+      <div><span>Sat 19</span><span>Saturday Stars</span><i class="r">ready</i></div>
+      <div class="nav" style="display:flex;padding:0"><a href="#">Calendar</a><a href="#">Classes</a><a href="#">Bank</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <span class="stepno">STEP 3 OF 7 · PERIOD 2 · 5:30–6:10</span>
+      <h1>Which textbook pages will you teach?</h1>
+      <div class="lead">Pick a book, then tap its pages. Each page becomes one tab on the projector, with its CD tracks.</div>
+    </header>
+    <div class="last"><span><b>Last week</b> Sunflowers got to Sky Kids 1 SB p.41 and Phonics Path 1 SB p.23. You have added p.42 and p.43.</span><button>Continue: add p.44</button></div>
+
+    <div class="body">
+      <section>
+        <div class="lab">1 · Pick a book</div>
+        <div class="books">
+          <div class="bk on"><div class="cover sk"><i>SB</i></div><div><b>Sky Kids 1</b><small>Student Book</small><em>2 pages</em></div></div>
+          <div class="bk"><div class="cover sk w"><i>WB</i></div><div><b>Sky Kids 1</b><small>Workbook</small><em>1 page</em></div></div>
+          <div class="bk"><div class="cover pp"><i>SB</i></div><div><b>Phonics Path 1</b><small>Student Book</small><em>1 page</em></div></div>
+          <div class="bk"><div class="cover pp w"><i>WB</i></div><div><b>Phonics Path 1</b><small>Workbook</small><em>1 page</em></div></div>
+        </div>
+        <div class="lab" style="margin-top:20px">2 · Tap the pages <span>Sky Kids 1 Student Book · Units 8–10</span>
+          <span class="r"><span>‹ earlier</span><span>later ›</span><span>or type a page</span><input value="44"></span></div>
+        <div class="grid">
+          <div class="pg"><h5>Unit 8</h5><div class="ti"></div><div class="im c"></div><div class="tx"></div><div class="no">p.38</div></div>
+          <div class="pg"><h5>Unit 8</h5><div class="ti"></div><div class="im b"></div><div class="tx"></div><div class="no">p.39</div></div>
+          <div class="pg old"><h5>Unit 8</h5><div class="ti"></div><div class="im c"></div><div class="tx"></div><div class="no">p.40<span>last week</span></div></div>
+          <div class="pg old"><h5>Unit 8</h5><div class="ti"></div><div class="im b"></div><div class="tx"></div><div class="no">p.41<span>last week</span></div></div>
+          <div class="pg sel"><h5>Unit 9</h5><div class="ti"></div><div class="im"></div><div class="tx"></div><div class="no">p.42<span>tab 3</span></div></div>
+          <div class="pg sel"><h5>Unit 9</h5><div class="ti"></div><div class="im"></div><div class="tx"></div><div class="no">p.43<span>tab 4</span></div></div>
+          <div class="pg hov"><h5>Unit 9</h5><div class="ti"></div><div class="im b"></div><div class="tx"></div><div class="no">p.44<span>2 exercises</span></div></div>
+          <div class="pg"><h5>Unit 9</h5><div class="ti"></div><div class="im"></div><div class="tx"></div><div class="no">p.45</div></div>
+          <div class="pg"><h5>Unit 10</h5><div class="ti"></div><div class="im c"></div><div class="tx"></div><div class="no">p.46</div></div>
+          <div class="pg"><h5>Unit 10</h5><div class="ti"></div><div class="im"></div><div class="tx"></div><div class="no">p.47</div></div>
+          <div class="pg"><h5>Unit 10</h5><div class="ti"></div><div class="im b"></div><div class="tx"></div><div class="no">p.48</div></div>
+          <div class="pg"><h5>Unit 10</h5><div class="ti"></div><div class="im c"></div><div class="tx"></div><div class="no">p.49</div></div>
+        </div>
+      </section>
+
+      <aside class="chosen">
+        <h3>Your pages <span>5 · drag to reorder</span></h3>
+        <div class="ch"><span class="g">⋮⋮</span><span class="n">1</span><div><b>Sky Kids 1 SB p.42</b><small>3 exercises · <u>CD 2-14, 2-15</u></small></div><span class="x">×</span></div>
+        <div class="ch"><span class="g">⋮⋮</span><span class="n">2</span><div><b>Sky Kids 1 SB p.43</b><small>2 exercises · <u>CD 2-16</u></small></div><span class="x">×</span></div>
+        <div class="ch"><span class="g">⋮⋮</span><span class="n">3</span><div><b>Sky Kids 1 WB p.38</b><small>Workbook</small></div><span class="x">×</span></div>
+        <div class="ch"><span class="g">⋮⋮</span><span class="n">4</span><div><b>Phonics Path 1 SB p.24</b><small>short u · <u>track 31</u></small></div><span class="x">×</span></div>
+        <div class="ch"><span class="g">⋮⋮</span><span class="n">5</span><div><b>Phonics Path 1 WB p.19</b><small>Workbook</small></div><span class="x">×</span></div>
+        <div class="tip">These will be <b>tabs 3–7 of 11</b> in the lesson file. Five pages in 40 minutes is about <b>8 minutes a page</b>.</div>
+      </aside>
+    </div>
+
+    <footer class="foot">
+      <button class="back">← Circle Time</button>
+      <span class="saved"><b>✓ Saved 20:30</b> · stop any time, your place is kept</span>
+      <a class="skip" href="#">Skip to Make &amp; check</a>
+      <button class="next">Next: Songs &amp; worksheets <span>→</span></button>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
