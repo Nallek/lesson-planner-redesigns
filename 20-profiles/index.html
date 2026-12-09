@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock-up 20 · Teacher profiles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Calm week look (mock-ups 17 to 19): warm paper, one green accent, class = thin bar. New here: a teacher = a small round initial. */
+@font-face{font-family:"Baloo 2";src:url("fonts/Baloo2-latin.woff2") format("woff2");font-weight:400 800;font-display:block}
+@font-face{font-family:Nunito;src:url("fonts/Nunito-latin.woff2") format("woff2");font-weight:200 1000;font-display:block}
+:root{
+  --bg:#f4f1ea; --sf:#fffdf9; --line:#e3ddd0; --line2:#d5cebf; --tint:#faf6ec;
+  --ink:#2b2931; --ink2:#47434d; --mut:#655f6b; --faint:#8a8491;
+  --ac:#3f6f61; --ac-d:#2c5247; --acs:#e6efe9;
+  --warn:#6b4a00; --warn-s:#fbefd2; --warn-l:#ecd59a;
+  --sun:#e0ac2b; --roc:#5d86cf; --aco:#c57a4e; --sat:#9773c4; --win:#4a9aa3; --com:#4f9a8a; --pan:#cf6f95;
+  --st-prog:#d59a2a; --st-file:#4b79b8; --st-ready:#3d8f64;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.35;color:var(--ink);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;min-width:1240px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+.badge{position:fixed;top:13px;right:12px;z-index:99;font:700 11px/1 Nunito,system-ui,sans-serif;background:var(--ink);color:#fff;padding:7px 11px;border-radius:999px;text-decoration:none}
+.badge span{opacity:.65;font-weight:600;margin-left:5px}
+.sun{--c:var(--sun)}.aco{--c:var(--aco)}.roc{--c:var(--roc)}.sat{--c:var(--sat)}.win{--c:var(--win)}.com{--c:var(--com)}.pan{--c:var(--pan)}
+
+.d{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block;vertical-align:-2px}
+.d.s0{box-shadow:inset 0 0 0 2px #aaa4ae}
+.d.s1{background:conic-gradient(var(--st-prog) 0 50%,transparent 0);box-shadow:inset 0 0 0 2px var(--st-prog)}
+.d.s2{background:var(--st-file)}
+.d.s3{background:var(--st-ready) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 7.3l2.3 2.3 4.5-4.9'/%3E%3C/svg%3E")}
+
+/* a teacher: round initial in the profile's colour */
+.av{width:22px;height:22px;border-radius:50%;background:var(--t,#8a8491);color:#fff;display:inline-grid;place-items:center;font:800 12px/1 "Baloo 2",sans-serif;padding-top:1px;flex:none;box-shadow:0 0 0 2px var(--sf)}
+.av.sm{width:17px;height:17px;font-size:10px;box-shadow:none}
+.av.lg{width:46px;height:46px;font-size:24px}
+.avs{display:inline-flex;flex:none}.avs .av+.av{margin-left:-8px}
+
+.top{height:54px;flex:none;display:flex;align-items:center;gap:6px;padding:0 268px 0 16px;background:var(--sf);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px/1 "Baloo 2",sans-serif;margin-right:16px;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--acs);display:grid;place-items:center;color:var(--ac)}
+.nav,.seg{display:flex;gap:3px;background:#efeadf;border-radius:999px;padding:4px}
+.nav button,.seg button{border:0;background:none;white-space:nowrap;padding:6px 15px;border-radius:999px;font-weight:800;color:var(--mut);display:inline-flex;align-items:center;gap:7px}
+.nav button.on,.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,30,.16)}
+.seg.sm{padding:3px}.seg.sm button{padding:4px 12px;font-size:13px}
+.sp{flex:1}
+.saved{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink2);white-space:nowrap;font-size:13.5px;margin-right:8px}
+.saved:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--st-ready)}
+/* the profile chip */
+.who{height:40px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:0 12px 0 7px;display:flex;align-items:center;gap:9px;white-space:nowrap;text-align:left}
+.who:hover,.who.open{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.who b{display:block;font:800 15.5px/1.05 "Baloo 2",sans-serif}
+.who small{display:block;font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.1}
+.who .av{width:26px;height:26px;font-size:14px}
+.sw{position:absolute;top:50px;right:268px;width:356px;background:var(--sf);border:1px solid var(--line2);border-radius:18px;box-shadow:0 14px 34px rgba(40,30,20,.24);padding:10px;display:none}
+.sw.open{display:block}
+.sw h4{margin:4px 8px 7px;font:800 11px/1 Nunito;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.sw .p{width:100%;display:flex;align-items:center;gap:11px;border:1.5px solid transparent;background:none;border-radius:13px;padding:7px 10px;text-align:left}
+.sw .p:hover{background:var(--tint)}
+.sw .p.on{background:var(--acs);border-color:var(--ac)}
+.sw .p .av,.sw .p .avs .av{width:30px;height:30px;font-size:16px}
+.sw .p .avs .av{width:22px;height:30px;border-radius:11px;font-size:12px}
+.sw .p div{flex:1;min-width:0}
+.sw .p b{display:block;font:800 16px/1.1 "Baloo 2",sans-serif}
+.sw .p small{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw .p u{text-decoration:none;font-size:11px;font-weight:800;color:var(--ac-d);white-space:nowrap}
+.sw .p em{font-style:normal;font:800 10.5px/1 Nunito;background:#e9e4d9;border-radius:999px;padding:3px 7px;color:var(--ink2)}
+.sw hr{border:0;border-top:1px solid var(--line);margin:7px 4px}
+.sw .row{display:flex;gap:7px;padding:0 4px}
+.sw .row button{flex:1;height:34px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:800;font-size:13px}
+.sw .row button:first-child{border-style:dashed}
+.sw .pc{display:flex;align-items:center;gap:9px;margin:8px 4px 0;font-size:12.5px;color:var(--ink2)}
+.sw .fine{margin:8px 4px 2px;background:var(--tint);border:1px solid var(--line);border-radius:11px;padding:7px 10px;font-size:12.5px;color:var(--ink2);line-height:1.35}
+.sw .fine b{font-weight:800;color:var(--ink)}
+.tg{width:34px;height:20px;border-radius:999px;background:#c9c3cd;border:0;padding:0;position:relative;flex:none}
+.tg:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .12s}
+.tg.on{background:var(--ac)}.tg.on:after{left:16px}
+
+.head{flex:none;height:62px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.head h1{font-size:30px;font-weight:800;line-height:1;margin:2px 0 0;letter-spacing:-.01em;white-space:nowrap}
+.head h1 em{font-style:normal;color:var(--faint);font-weight:600}
+.head p{margin:4px 0 0;color:var(--mut);font-size:13.5px;white-space:nowrap}
+.btn{height:36px;border:1.5px solid var(--line2);background:var(--sf);border-radius:999px;padding:0 15px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+.btn:hover{background:#f7f3ea}
+.btn.sq{padding:0;width:36px;justify-content:center;font-size:17px}
+.btn.dash{border-style:dashed}
+.legend{margin-left:auto;display:flex;align-items:center;gap:13px;color:var(--mut);font-size:13px;white-space:nowrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.cap{font:800 11px/1 Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.lnk{border:0;background:none;padding:0;color:var(--ac);font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none}
+.viewing{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap}
+
+.screen{display:none;flex:1;min-height:0;flex-direction:column}
+body[data-s=cal] #s-cal,body[data-s=plan] #s-plan,body[data-s=stu] #s-stu,body[data-s=tpl] #s-tpl,body[data-s=bank] #s-bank,body[data-s=ed] #s-ed{display:flex}
+
+/* ---------- calendar */
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:0 16px 14px;gap:14px}
+.sheeton .work{grid-template-columns:minmax(0,1fr) 392px}
+.calbox{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.grid{display:grid;grid-template-columns:50px 50px repeat(5,minmax(0,1fr))}
+.dow{flex:none;border-bottom:1px solid var(--line);background:var(--tint)}
+.dow div{padding:8px 10px;font-size:13.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden}
+.dow div.cl{color:var(--faint);justify-content:center;padding:8px 0}
+.dow div i{width:4px;height:15px;border-radius:2px;background:var(--c);flex:none}
+.dow div small{font-size:12.5px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.weeks{flex:1;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));min-height:0}
+.week{border-bottom:1px solid var(--line)}
+.week:last-child{border-bottom:0}
+.week.now{background:var(--tint)}
+.day{border-left:1px solid var(--line);padding:5px 7px 6px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day:first-child{border-left:0}
+.day.closed{background:#f0ece2;padding:5px 0;align-items:center}
+.day.out .n,.day.closed .n,.past .n{color:#b3adb8}
+.n{font:700 16px/22px "Baloo 2",sans-serif;color:var(--ink2);display:flex;align-items:center;gap:6px;height:22px;flex:none;white-space:nowrap}
+.n .wkno{font:700 11.5px/1 Nunito,sans-serif;color:var(--faint);margin-left:auto}
+.n .tag{font:800 11px/18px Nunito,sans-serif;border-radius:999px;padding:0 8px;background:#efeadf;color:var(--ink2)}
+.todaydot{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 15px/1 "Baloo 2",sans-serif}
+.todaylbl{font-size:10.5px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.05em}
+.closedlbl{writing-mode:vertical-rl;font-size:10.5px;font-weight:700;color:#a8a2ad;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.hol{font-size:12.5px;color:var(--faint);margin-top:4px}
+.free{font-size:12.5px;color:#a8a2ad;margin:2px 2px 0}
+
+.chip{flex:1;min-height:0;max-height:78px;border-radius:12px;padding:4px 8px 5px 16px;position:relative;border:1.5px solid var(--line2);background:#fff;display:flex;flex-direction:column;justify-content:center;gap:1px;text-align:left;overflow:hidden}
+.chip:before{content:"";position:absolute;left:6px;top:7px;bottom:7px;width:4px;border-radius:2px;background:var(--c)}
+.chip .r1{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip .cls{font-weight:800;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.chip .tm{font-size:12px;color:var(--faint);margin-left:auto;font-weight:700}
+.chip .r2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.chip .r2 .d{width:12px;height:12px}
+.chip .r3{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.s0{border-style:dashed;background:transparent}
+.chip:hover,.row1:hover{border-color:var(--ac)}
+.chip.sel,.row1.sel{border-color:var(--ac);border-style:solid;background:var(--acs);box-shadow:0 0 0 3px rgba(63,111,97,.22)}
+.past .chip,.past .row1{opacity:.55}
+.warnline{color:var(--warn)!important;font-weight:800}
+.cov{font:800 10.5px/17px Nunito,sans-serif;border-radius:999px;padding:0 7px;background:var(--ink);color:#fff;flex:none;white-space:nowrap}
+.cov.o{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line2)}
+/* one-line lesson: used when a day holds several things, and for other teachers' lessons */
+.row1{flex:none;height:25px;border-radius:9px;border:1.5px solid var(--line2);background:#fff;display:flex;align-items:center;gap:6px;padding:0 7px 0 5px;white-space:nowrap;text-align:left;overflow:hidden;font-size:13px;width:100%}
+.row1:before{content:"";width:4px;height:13px;border-radius:2px;background:var(--c);flex:none}
+.row1 b{font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.row1 span{color:var(--faint);font-size:11.5px;font-weight:700}
+.row1 .d{width:11px;height:11px;margin-left:auto}
+.row1.ghost{border-style:dashed;background:transparent;color:var(--mut)}
+.row1.ghost b{font-weight:700}
+.row1.pv:before{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.row1.pv.ghost:before{background:var(--faint)}
+
+.sheet{display:none;min-width:0;min-height:0}
+.sheeton .sheet{display:block}
+.shin{height:100%;background:var(--sf);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.sh{padding:13px 18px 11px 30px;border-bottom:1px solid var(--line);position:relative}
+.sh:before{content:"";position:absolute;left:16px;top:16px;bottom:14px;width:5px;border-radius:3px;background:var(--c)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.sh h2{font-size:25px;font-weight:800;line-height:1.1;margin:1px 0 0}
+.sh p{margin:0;color:var(--mut);font-size:13.5px}
+.x{position:absolute;right:12px;top:12px;border:0;background:none;font-size:22px;line-height:1;width:30px;height:30px;border-radius:50%;color:var(--mut)}
+.sb{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:11px 18px 0}
+.st3{display:grid;gap:6px;margin-bottom:10px}
+.st3 div{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mut)}
+.st3 b{color:var(--ink);font-weight:800;width:74px;flex:none}
+.st3 strong{color:var(--ink);font-weight:800}
+.note{background:var(--warn-s);color:var(--warn);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.35;margin-bottom:10px}
+.note.calm{background:var(--tint);border:1px solid var(--line);color:var(--ink2)}
+.acts{display:flex;gap:8px;margin-bottom:13px}
+.primary{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:0 18px;height:44px;font:800 17px/1 "Baloo 2",sans-serif;flex:1;box-shadow:0 3px 0 var(--ac-d);white-space:nowrap}
+.ghostb{background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:0 13px;height:44px;font-weight:800;font-size:13px;white-space:nowrap}
+dl{margin:6px 0 11px;display:grid;grid-template-columns:96px 1fr;row-gap:3px;font-size:13.5px}
+dt{color:var(--mut);font-family:Consolas,monospace;font-size:12.5px;padding-top:1px}dd{margin:0;font-weight:700}
+.sf{flex:none;border-top:1px solid var(--line);padding:9px 18px;font-size:12px;color:var(--mut);background:var(--tint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- planner (only the This week rail matters here) */
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;padding:0 16px 14px}
+.rail{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 0 10px;display:flex;flex-direction:column;overflow:hidden}
+.rail h2{font-size:18px;font-weight:800;line-height:1;margin:0 14px 6px;display:flex;justify-content:space-between;align-items:baseline}
+.wk{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 0;line-height:1.2}
+.wk:before{content:"";width:4px;align-self:stretch;border-radius:0 3px 3px 0;background:var(--c);margin-right:1px}
+.wk div{flex:1;min-width:0}
+.wk b{display:block;font:700 16px/1.15 "Baloo 2",sans-serif}
+.wk span{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.wk.on{background:var(--acs)}
+.wk.gh{opacity:.6}.wk.gh b,.wk.gh span{font-weight:600}
+.rail .peek{margin:8px 14px 0;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;padding:14px 18px}
+.card h2{font-size:21px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.card p{margin:0 0 6px;color:var(--ink2);max-width:760px}
+
+/* ---------- lists: students, templates, bank */
+.two{flex:1;min-height:0;display:grid;grid-template-columns:430px minmax(0,1fr);gap:14px;padding:0 16px 14px}
+.one{flex:1;min-height:0;padding:0 16px 14px;display:flex}
+.col{background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0;display:flex;flex-direction:column;flex:1}
+.colh{display:flex;align-items:center;gap:9px;padding:11px 16px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.colh h2{font-size:18px;font-weight:800;line-height:1}
+.colh small{color:var(--mut);font-size:12.5px}
+.rows{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-bottom:8px}
+.gh{display:flex;align-items:center;gap:8px;padding:10px 16px 4px;white-space:nowrap}
+.gh b{font:800 12px/1 Nunito;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.gh small{color:var(--faint);font-size:12.5px}
+.cc{margin:5px 12px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:8px 12px 9px 18px;position:relative}
+.cc:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--c)}
+.cc.dim,.r.dim{opacity:.55}
+.cc h3{font-size:17px;font-weight:800;line-height:1.15;display:flex;align-items:baseline;gap:8px}
+.cc h3 small{font:600 12.5px Nunito;color:var(--mut)}
+.cc h3 span{margin-left:auto;font:700 12.5px Nunito;color:var(--mut)}
+.tl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tp{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:2px 10px 2px 3px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#fff}
+.tp.me{border-color:var(--ink);}
+.tp em{font-style:normal;color:var(--mut);font-weight:700}
+.r{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 16px;border-top:1px solid #f0ebe0;min-height:40px}
+.r.t{grid-template-columns:210px minmax(0,1fr) auto}
+.r b.nm{font:700 15.5px/1.15 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r b.nm small{display:block;font:600 12px Nunito;color:var(--mut)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.cchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:0 9px 0 6px;font-weight:800;font-size:12px;line-height:21px;white-space:nowrap}
+.cchip i{width:4px;height:12px;border-radius:2px;background:var(--c)}
+.cchip em{font-style:normal;color:var(--faint);font-weight:700}
+.cchip em.me{color:var(--ink)}
+.rn{font-size:12.5px;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pvb{font:800 11.5px/20px Nunito,sans-serif;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--ink);color:#fff}
+
+/* ---------- profile editor */
+.ed{flex:1;min-height:0;display:grid;grid-template-columns:262px minmax(0,1fr) 318px;gap:14px;padding:0 16px 14px}
+.pl{padding:8px}
+.pl .p{width:100%;display:flex;align-items:center;gap:10px;border:1.5px solid transparent;background:none;border-radius:13px;padding:7px 9px;text-align:left}
+.pl .p:hover{background:var(--tint)}
+.pl .p.on{background:var(--acs);border-color:var(--ac)}
+.pl .p .av{width:30px;height:30px;font-size:16px}
+.pl .p .avs .av{width:22px;height:30px;border-radius:11px;font-size:12px}
+.pl .p div{flex:1;min-width:0}
+.pl .p b{display:block;font:800 16px/1.1 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .p small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .p em{font-style:normal;font:800 10.5px/1 Nunito;background:#e9e4d9;border-radius:999px;padding:3px 7px;color:var(--ink2)}
+.pl .newp{width:calc(100% - 8px);margin:6px 4px}
+.fine{margin:auto 12px 12px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.fine b{font-weight:800;color:var(--ink)}
+.eb{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:12px 18px 14px}
+.idrow{display:grid;grid-template-columns:auto 1fr 132px;gap:12px;align-items:end;margin-bottom:9px}
+.fld label{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin:0 0 3px 2px;white-space:nowrap}
+.fld label small{font-weight:600;color:var(--faint)}
+.in{width:100%;height:34px;border:1.5px solid var(--line2);border-radius:11px;padding:0 11px;background:#fff;font-weight:700;outline:0;min-width:0}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.in.big{font:700 18px/1 "Baloo 2",sans-serif;height:38px}
+.opts{display:flex;gap:22px;align-items:flex-end;margin-bottom:6px;flex-wrap:wrap}
+.sws{display:flex;gap:6px;height:34px;align-items:center}
+.swc{width:26px;height:26px;border-radius:50%;border:0;background:var(--t);padding:0}
+.swc.on{box-shadow:0 0 0 2.5px var(--sf),0 0 0 5px var(--t)}
+.pillb{height:32px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:0 13px;font-weight:800;font-size:13px;color:var(--mut)}
+.pillb.on{border-color:var(--ac);background:var(--acs);color:var(--ac-d)}
+.sec{margin-top:13px}
+.sech{display:flex;align-items:baseline;gap:9px;margin-bottom:6px;white-space:nowrap}
+.sech h3{font-size:17px;font-weight:800;line-height:1}
+.sech small{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.sech .lnk{margin-left:auto}
+.box{border:1.5px solid var(--line2);border-radius:13px;background:#fff;overflow:hidden}
+.mr{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 0;border-bottom:1px solid #f0ebe0;white-space:nowrap;min-height:38px}
+.mr:last-child{border-bottom:0}
+.mr:before{content:"";width:4px;align-self:stretch;border-radius:0 3px 3px 0;background:var(--c,transparent)}
+.mr>b{font:700 15.5px/1.05 "Baloo 2",sans-serif;width:150px;flex:none}
+.mr>b small{display:block;font:600 11.5px/1.2 Nunito,sans-serif;color:var(--mut)}
+.mr>span{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.mr .cvt{display:flex;align-items:center;gap:7px;font-weight:700}
+.mr .x2{border:0;background:none;color:var(--faint);font-size:17px;line-height:1;padding:0 2px}
+.dp{border:1.5px solid var(--line2);background:#fff;border-radius:10px;height:28px;padding:0 10px 0 9px;font-weight:800;font-size:12.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.dp:hover{border-color:var(--ink2)}
+.dp.m{border-color:var(--c);background:var(--c);color:#fff}
+.dp.none{border-style:dashed;border-color:var(--warn-l);background:var(--warn-s);color:var(--warn)}
+.banner{background:var(--acs);color:var(--ac-d);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:11px;font-weight:700}
+.banner b{font-weight:800}
+.setg{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.setl{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink2);height:34px}
+.sees{padding:6px 16px 4px}
+.sees div{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #f0ebe0;font-size:13px}
+.sees div:last-child{border-bottom:0}
+.sees b{font-weight:800}
+.sees span{color:var(--ink2)}
+.sees span i{font-style:normal;color:var(--mut);display:block;font-size:12.5px}
+.where{margin:auto 12px 12px;border:1px solid var(--line);background:var(--tint);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.where b{font-weight:800;color:var(--ink)}
+.where code{font:700 12px Consolas,monospace;color:var(--ink)}
+</style>
+</head>
+<body data-s="cal">
+<a class="badge" href="../index.html" title="All designs">Mock-up 20 · Teacher profiles<span>· All designs</span></a>
+
+<header class="top">
+  <div class="brand"><i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="12" rx="3"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/></svg></i><span>Lesson Planner</span></div>
+  <nav class="nav" id="nav" aria-label="Screens">
+    <button data-s="cal">Calendar</button>
+    <button data-s="plan">Planner</button>
+    <button data-s="bank">Worksheet Bank</button>
+    <button data-s="stu">Students</button>
+    <button data-s="tpl">Templates</button>
+  </nav>
+  <div class="sp"></div>
+  <div class="saved">Saved 20:30</div>
+  <button class="who" id="who" aria-haspopup="true" title="Change who is using the planner"></button>
+  <div class="sw" id="sw" role="menu"></div>
+</header>
+
+<!-- ===== Calendar ===== -->
+<section class="screen" id="s-cal">
+  <div class="head">
+    <h1>December <em>2026</em></h1>
+    <button class="btn sq" aria-label="Previous month">‹</button>
+    <button class="btn sq" aria-label="Next month" style="margin-left:-6px">›</button>
+    <button class="btn">Today · Mon 14</button>
+    <span id="calview"></span>
+    <div class="legend">
+      <span><i class="d s0"></i>Not started</span>
+      <span><i class="d s1"></i>In progress</span>
+      <span><i class="d s2"></i>File made</span>
+      <span><i class="d s3"></i>Ready</span>
+    </div>
+  </div>
+  <div class="work">
+    <div class="calbox">
+      <div class="grid dow" id="dow"></div>
+      <div class="weeks" id="weeks"></div>
+    </div>
+    <aside class="sheet" aria-label="Day summary"><div class="shin" id="sheet"></div></aside>
+  </div>
+</section>
+
+<!-- ===== Planner: the This week rail ===== -->
+<section class="screen" id="s-plan">
+  <div class="head"><h1>Tue 15 Dec <em>·</em> Sunflowers</h1><span class="viewing" id="planwho"></span></div>
+  <div class="shell">
+    <nav class="rail" id="rail"></nav>
+    <main>
+      <div class="card"><h2>The plan form is unchanged</h2>
+        <p>This is the planner from mock-up 17. A profile changes two things here: the <b>This week</b> rail lists only your lessons (with a link to peek at everyone's), and a new plan's <b>Teacher</b> box starts with the teacher of that class on that day.</p>
+        <p style="color:var(--mut)">Opening someone else's plan is always allowed. The top of the form then says whose lesson it is, so nobody edits the wrong plan by accident.</p></div>
+      <div class="card" id="plancard"></div>
+    </main>
+  </div>
+</section>
+
+<!-- ===== Students ===== -->
+<section class="screen" id="s-stu">
+  <div class="head"><div><h1>Students</h1></div><span id="stuview"></span><span class="sp"></span><span class="viewing" id="stucount"></span></div>
+  <div class="two">
+    <section class="col"><div class="colh"><h2>Classes</h2><small id="clsnote"></small></div><div class="rows" id="clslist"></div></section>
+    <section class="col"><div class="colh"><h2>Students</h2><small id="stunote"></small></div><div class="rows" id="stulist"></div></section>
+  </div>
+</section>
+
+<!-- ===== Templates ===== -->
+<section class="screen" id="s-tpl">
+  <div class="head"><div><h1>Templates</h1></div><span class="viewing" id="tplnote"></span></div>
+  <div class="one"><section class="col"><div class="rows" id="tpllist"></div></section></div>
+</section>
+
+<!-- ===== Worksheet Bank ===== -->
+<section class="screen" id="s-bank">
+  <div class="head"><div><h1>Worksheet Bank</h1></div><span id="bankview"></span><span class="viewing">Shared by the whole school. A profile never hides a worksheet.</span></div>
+  <div class="one"><section class="col"><div class="rows" id="banklist"></div></section></div>
+</section>
+
+<!-- ===== Profile editor ===== -->
+<section class="screen" id="s-ed">
+  <div class="head"><div><h1>Profiles</h1></div><p>Who teaches what, and what each teacher sees.</p><span class="sp"></span><button class="btn" id="eddone">Done</button></div>
+  <div class="ed">
+    <section class="col"><div class="pl" id="edlist"></div>
+      <div class="fine"><b>No passwords.</b> A profile is a view, not a lock: anyone at this PC can pick any profile, and "Everyone" always shows it all.</div></section>
+    <section class="col"><div class="eb" id="edmid"></div></section>
+    <section class="col"><div class="colh"><h2 id="seesh"></h2></div><div class="sees" id="sees"></div>
+      <div class="where"><b>Where it is saved.</b> Teachers, who teaches what and cover days live in the shared school file (<code>school.json</code>), so every PC agrees. Only "this PC opens as" stays on this PC.</div></section>
+  </div>
+</section>
+
+<script>
+// Invented sample school. Ms Hart stands in for the app's owner.
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var T=[
+ {id:'hart',name:'Ms Hart',short:'Hart',col:'#3f6f61',schools:['Uehonmachi'],sign:'Ms Hart'},
+ {id:'cole',name:'Mr Cole',short:'Cole',col:'#a8504a',schools:['Uehonmachi','Horie'],sign:'Mr Cole'},
+ {id:'reyes',name:'Ms Reyes',short:'Reyes',col:'#5a5f9e',schools:['Horie'],sign:'Ms Reyes'}];
+var COLS=['#3f6f61','#a8504a','#5a5f9e','#b07a1f','#3d7fa3','#7a5a8e'];
+var C=[
+ {id:'sun',name:'Sunflowers',school:'Uehonmachi',time:'4:30',ages:'7–8',tpl:'Weekday lesson',teach:{Tue:'hart'}},
+ {id:'roc',name:'Rockets',school:'Uehonmachi',time:'5:00',ages:'10–11',tpl:'Rockets',teach:{Wed:'hart',Fri:'cole'}},
+ {id:'aco',name:'Acorns',school:'Uehonmachi',time:'3:30',ages:'4–5',tpl:'Weekday lesson',teach:{Thu:'hart'}},
+ {id:'sat',name:'Saturday Stars',school:'Uehonmachi',time:'10:00',ages:'6–8',tpl:'Saturday full day',teach:{Sat:'hart'}},
+ {id:'com',name:'Comets',school:'Horie',time:'5:00',ages:'8–9',tpl:'Weekday lesson',teach:{Tue:'reyes',Thu:'reyes'}},
+ {id:'pan',name:'Pandas',school:'Horie',time:'4:00',ages:'5–6',tpl:'Little ones',teach:{Wed:'cole'}}];
+var COVER=[{d:17,cls:'aco',by:'cole'},{d:4,cls:'roc',by:'hart'}];   // one lesson, one day, another teacher
+var WINTER={23:['Day 1','hart'],24:['Day 2','cole'],25:['Day 3','hart'],26:['Day 4','cole'],29:['Day 5','hart'],30:['Day 6','reyes']};
+var S=[ // students: [name, memberships {class:[days]}, private [day,time,teacher]]
+ ['Hana',{sun:['Tue'],roc:['Fri']},['Thu','6:30','cole']],['Mia',{sun:['Tue']}],['Leo',{sun:['Tue'],sat:['Sat']}],['Sora',{sun:['Tue']}],
+ ['Ethan',{aco:['Thu']},['Fri','6:30','hart']],['Yui',{roc:['Wed','Fri']}],['Noah',{roc:['Wed']}],['Emma',{roc:['Fri']}],
+ ['Riku',{roc:['Wed','Fri'],com:['Thu']}],['Kaito',{aco:['Thu']}],['Mio',{aco:['Thu'],sat:['Sat']}],['Haru',{sat:['Sat']}],
+ ['Ren',{com:['Tue','Thu']}],['Daiki',{com:['Tue']}],['Sara',{com:['Thu'],pan:['Wed']}],['Nao',{pan:['Wed']}],['Kota',{pan:['Wed']}]];
+var TPL=[['Weekday lesson','Circle Time, Textbook Time, Wrap Up',[['sun','Tue'],['aco','Thu'],['com','Tue'],['com','Thu']]],
+ ['Rockets','Two lessons a week, spelling test on Friday',[['roc','Wed'],['roc','Fri']]],
+ ['Saturday full day','Four periods and Lunch',[['sat','Sat']]],['Little ones','Short blocks, songs first',[['pan','Wed']]]];
+var BANK=[['Short u word search','Word search','hart',4],['Winter bingo','Bingo','cole',6],['Days of the week maze','Maze','hart',2],
+ ['Animal crossword','Crossword','reyes',3],['Christmas colouring','Colouring','cole',5],['Short a / short u sort','Sorting','hart',1]];
+var ST=['Not started','In progress','File made','Ready to teach'];
+var STAT={sun15:[2,'Plan changed since',1],roc16:[0,'Auto draft'],aco17:[1,'Draft, saved Sun'],roc18:[0,'No plan yet'],sat19:[3,'Christmas party'],
+ com15:[3],pan16:[2],com17:[1,'Draft'],sun22:[0,'Auto draft'],com22:[0],win23:[1]};
+var WKNO={1:28,8:29,15:30,22:31};
+
+var me='hart', pcOpens='hart', peek=false, sel=null, ed='hart', bankMine=false, stuMine=true, isNew=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tOf(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];return null}
+function cOf(id){for(var i=0;i<C.length;i++)if(C[i].id===id)return C[i];return null}
+function tn(id){var t=tOf(id);return t?esc(t.name||'New teacher'):'Nobody'}
+function av(id,cls){var t=tOf(id);if(!t)return '<span class="av '+(cls||'')+'" style="--t:#b9b3a6">?</span>';
+  return '<span class="av '+(cls||'')+'" style="--t:'+t.col+'" title="'+esc(t.name)+'">'+esc((t.short||t.name||'?').charAt(0).toUpperCase())+'</span>'}
+function avAll(){return '<span class="avs">'+T.slice(0,3).map(function(t){return av(t.id)}).join('')+'</span>'}
+function all(){return me==='all'}
+
+// every lesson on a December day: who usually teaches it, and who teaches it that day
+function lessons(n,c){
+  if(WINTER[n]) return [{id:'win',name:'Winter school',school:'Uehonmachi',time:'10:00',ages:'all ages',usual:WINTER[n][1],by:WINTER[n][1],sub:WINTER[n][0],n:n,c:c}];
+  return C.filter(function(k){return DN[c] in k.teach}).map(function(k){
+    var cv=COVER.filter(function(x){return x.d===n&&x.cls===k.id})[0],u=k.teach[DN[c]];
+    return {id:k.id,name:k.name,school:k.school,time:k.time,ages:k.ages,usual:u,by:cv&&cv.by!==u?cv.by:u,n:n,c:c};
+  });
+}
+function privates(c){return S.filter(function(s){return s[2]&&s[2][0]===DN[c]}).map(function(s){return {kid:s[0],time:s[2][1],by:s[2][2]}})}
+function stat(l){if(l.n<14)return [3];return STAT[l.id+l.n]||[0]}
+// what the current profile sees of a lesson: 'own', 'ghost' (someone else's, or mine but covered), or nothing
+function kind(l){ if(all()||l.by===me) return 'own'; if(l.usual===me) return 'ghost'; return peek?'ghost':'' }
+function coverText(l,short){
+  if(l.by===l.usual) return '';
+  if(l.by===me) return 'Covering for '+tn(l.usual);
+  if(l.usual===me) return tn(l.by)+' covers';
+  return short?'cover':tn(l.by)+' covers for '+tn(l.usual);
+}
+function isSel(l){return sel&&sel.n===l.n&&sel.id===l.id}
+
+function chipFull(l,mid){
+  var s=stat(l),cv=coverText(l),sub=cv||(l.n<14?'':(l.sub||s[1]||''));
+  var who=all()?av(l.by,'sm'):'';
+  return '<button class="chip '+l.id+' s'+s[0]+(isSel(l)?' sel':'')+'" data-n="'+l.n+'" data-id="'+l.id+'"><span class="r1"><span class="cls">'+l.name+'</span>'+
+    (cv&&mid?'':who)+(cv?'<span class="cov">cover</span>':'')+'<span class="tm">'+l.time+'</span></span>'+
+    '<span class="r2"><i class="d s'+s[0]+'"></i>'+(mid&&sub?(cv?sub:ST[s[0]]+' · '+sub):ST[s[0]])+'</span>'+
+    (!mid&&sub?'<span class="r3'+(s[2]?' warnline':'')+'">'+sub+'</span>':'')+'</button>';
+}
+function chipRow(l,ghost){
+  var s=stat(l),cv=l.by!==l.usual;
+  return '<button class="row1 '+l.id+(ghost?' ghost':'')+(isSel(l)?' sel':'')+'" data-n="'+l.n+'" data-id="'+l.id+'">'+
+    '<b>'+l.name+'</b>'+((all()||ghost)?av(l.by,'sm'):'')+(cv?'<span class="cov'+(ghost?' o':'')+'">'+(ghost&&l.usual===me?tOf(l.by).short+' covers':'cover')+'</span>':'<span>'+l.time+'</span>')+
+    '<i class="d s'+s[0]+'"></i></button>';
+}
+function pvRow(p,ghost){return '<div class="row1 pv'+(ghost?' ghost':'')+'"><b>Private · '+p.kid+'</b>'+((all()||ghost)?av(p.by,'sm'):'')+'<span>'+p.time+'</span></div>'}
+function dayItems(n,c){
+  var ls=lessons(n,c).map(function(l){return {l:l,k:kind(l)}}).filter(function(x){return x.k});
+  var ps=WINTER[n]?[]:privates(c).map(function(p){return {p:p,k:all()||p.by===me?'own':(peek?'ghost':'')}}).filter(function(x){return x.k});
+  ls.sort(function(a,b){return (a.k==='own'?0:1)-(b.k==='own'?0:1)});
+  return {ls:ls,ps:ps};
+}
+function renderCal(){
+  // header row: this profile's classes on each weekday
+  var h='<div class="cl">Sun</div><div class="cl">Mon</div>';
+  for(var c=2;c<7;c++){
+    var mine=C.filter(function(k){var t=k.teach[DN[c]];return t!==undefined&&(all()||t===me)});
+    h+='<div style="--c:'+(mine.length===1?'var(--'+mine[0].id+')':'var(--line2)')+'"><i></i>'+DN[c]+' <small>'+
+      (mine.length===0?(privates(c).some(function(p){return p.by===me})?'private lesson':'no class'):mine.length>2?mine.length+' classes':mine.map(function(k){return k.name}).join(' · '))+'</small></div>';
+  }
+  $('dow').innerHTML=h;
+  var out='';
+  for(var w=0;w<5;w++){
+    out+='<div class="week grid'+(w===2?' now':'')+'">';
+    for(var c2=0;c2<7;c2++){
+      var d=new Date(2026,10,29+w*7+c2),n=d.getDate(),dec=d.getMonth()===11,past=dec&&n<14,cl='day'+(dec?'':' out')+(past?' past':''),inner;
+      if(c2<2){cl+=' closed';
+        inner=dec&&n===14?'<div class="todaydot">14</div><div class="todaylbl">Today</div>':'<div class="n">'+n+'</div>'+(w===0?'<div class="closedlbl">closed</div>':'');
+      }else if(!dec||n===31){cl+=' closed" style="align-items:flex-start;padding:5px 7px';
+        inner='<div class="n">'+(n===1?'1 Jan':n)+'</div><div class="hol">'+(n===31?'New Year holiday':'')+'</div>';
+      }else{
+        var it=dayItems(n,c2),tot=it.ls.length+it.ps.length,own=it.ls.filter(function(x){return x.k==='own'}).length;
+        inner='<div class="n">'+(n===1?'1 Dec':n)+(n===19?' <span class="tag">Party day</span>':n===23?' <span class="tag">Winter school</span>':'')+
+          (c2===2&&WKNO[n]?'<span class="wkno">Week '+WKNO[n]+'</span>':'')+'</div>';
+        it.ls.forEach(function(x){
+          if(x.k==='own'&&own===1&&tot<=2) inner+=chipFull(x.l,tot===2); else inner+=chipRow(x.l,x.k==='ghost');
+        });
+        it.ps.forEach(function(x){inner+=pvRow(x.p,x.k==='ghost')});
+        if(!tot) inner+='<div class="free">'+(all()?'':'Nothing of yours')+'</div>';
+      }
+      out+='<div class="'+cl+'">'+inner+'</div>';
+    }
+    out+='</div>';
+  }
+  $('weeks').innerHTML=out;
+  $('calview').innerHTML=all()
+    ?'<span class="viewing">'+avAll()+' Everyone: '+C.length+' classes, '+T.length+' teachers, both schools</span>'
+    :'<span class="seg sm"><button class="'+(peek?'':'on')+'" data-peek="0">'+av(me,'sm')+'My lessons</button><button class="'+(peek?'on':'')+'" data-peek="1">+ Everyone\'s</button></span>';
+  renderSheet();
+}
+function renderSheet(){
+  document.body.classList.toggle('sheeton',!!sel);
+  if(!sel){$('sheet').innerHTML='';return}
+  var l=lessons(sel.n,sel.c).filter(function(x){return x.id===sel.id})[0];
+  if(!l){sel=null;return renderSheet()}
+  var s=stat(l),cv=l.by!==l.usual,by=tOf(l.by)||{name:'Nobody',short:'Nobody'};
+  $('sheet').className='shin '+l.id;
+  $('sheet').innerHTML='<div class="sh"><button class="x" id="shx" aria-label="Close">×</button>'+
+    '<div class="eyebrow">'+(l.n===15?'Tomorrow · ':'')+'Week '+(WKNO[l.n-(l.c-2)]||'')+'</div>'+
+    '<h2>'+DN[l.c]+' '+l.n+' Dec · '+l.name+'</h2><p>'+l.time+' · '+l.school+' · ages '+l.ages+'</p></div>'+
+    '<div class="sb"><div class="st3">'+
+      '<div><b>Teacher</b>'+av(l.by,'sm')+'<span><strong>'+tn(l.by)+'</strong>'+(cv?', covering for '+tn(l.usual):'')+'</span></div>'+
+      '<div><b>Plan</b><i class="d s'+s[0]+'"></i>'+ST[s[0]]+(s[1]?' · '+s[1]:'')+'</div></div>'+
+    (cv?'<div class="note calm"><b>Cover day.</b> '+tn(l.usual)+' is away. For this one lesson the plan is '+tn(l.by)+'\'s: it is on '+
+      'their calendar and This week, and the Word plan is signed '+esc(by.sign||by.name)+'. '+l.name+' stays '+tn(l.usual)+'\'s class; they still see the day, faded.</div>':
+      (!all()&&l.by!==me?'<div class="note calm">This is '+tn(l.by)+'\'s lesson. You can open it; the plan says whose it is at the top.</div>':''))+
+    '<div class="acts"><button class="primary">Open plan →</button><button class="ghostb" id="shcover" title="Give this one lesson to another teacher">Change teacher for this day</button></div>'+
+    '<div class="cap">What the plan file records</div><dl>'+
+      '<dt>teacher</dt><dd>'+tn(l.by)+'</dd>'+
+      (cv?'<dt>coverFor</dt><dd>'+tn(l.usual)+'</dd>':'')+
+      '<dt>school</dt><dd>'+l.school+'</dd><dt>madeWith</dt><dd>Lesson Planner 0.9.4</dd></dl>'+
+    '<div class="cap">Who sees this lesson</div><dl style="grid-template-columns:1fr">'+
+      '<dd>'+av(l.by,'sm')+' '+tn(l.by)+' · in their calendar and This week</dd>'+
+      (cv?'<dd>'+av(l.usual,'sm')+' '+tn(l.usual)+' · faded, "'+esc(by.short)+' covers"</dd>':'')+
+      '<dd>'+avAll()+' Everyone · always</dd></dl></div>'+
+    '<div class="sf">Wk'+(WKNO[l.n-(l.c-2)]||'')+'-2026-12-'+l.n+'-'+DN[l.c]+'-'+l.name.replace(/ /g,'')+'-'+l.school+'-'+esc(by.short)+'</div>';
+}
+function renderTop(){
+  var t=tOf(me);
+  $('who').innerHTML=(t?av(me):avAll())+'<span><b>'+(t?tn(me):'Everyone')+'</b><small>'+(t?sum(me).line:'All classes, both schools')+'</small></span>'+
+    '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.500-3.500" fill="none" stroke="#8a8491" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var h='<h4>Who is using the planner?</h4>';
+  h+='<button class="p'+(all()?' on':'')+'" data-me="all">'+avAll()+'<div><b>Everyone</b><small>Every class, teacher and school</small></div>'+(all()?'<u>✓ viewing</u>':'')+'</button>';
+  T.forEach(function(x){h+='<button class="p'+(me===x.id?' on':'')+'" data-me="'+x.id+'">'+av(x.id)+'<div><b>'+tn(x.id)+'</b><small>'+sum(x.id).line+'</small></div>'+
+    (pcOpens===x.id?'<em>this PC</em>':'')+(me===x.id?'<u>✓ viewing</u>':'')+'</button>'});
+  h+='<hr><div class="row"><button id="swnew">+ New profile</button><button id="swedit">Edit profiles…</button></div>'+
+    '<div class="pc"><button class="tg'+(pcOpens===me?' on':'')+'" id="swpc" aria-label="This PC opens as this profile"></button><span>This PC opens as <b>'+(pcOpens==='all'?'Everyone':tn(pcOpens))+'</b>'+(pcOpens===me?'':' · switch on to use '+(t?tn(me):'Everyone')+' instead')+'</span></div>'+
+    '<div class="fine"><b>No passwords.</b> A profile only chooses what you see. It hides nothing for good: anyone at this PC can switch, and Everyone shows it all.</div>';
+  $('sw').innerHTML=h;
+  [].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.dataset.s===document.body.dataset.s)});
+}
+// what a profile owns, in numbers
+function sum(id){
+  var cls=C.filter(function(k){return Object.keys(k.teach).some(function(d){return k.teach[d]===id})});
+  var les=0,cov=0;
+  for(var w=0;w<5;w++)for(var c=2;c<7;c++){var d=new Date(2026,10,29+w*7+c);if(d.getMonth()!==11||d.getDate()===31)continue;
+    lessons(d.getDate(),c).forEach(function(l){if(l.by===id){les++;if(l.usual!==id)cov++}})}
+  var stu=S.filter(function(s){return mineStu(s,id)}).length,pv=S.filter(function(s){return s[2]&&s[2][2]===id}).length;
+  var tp=TPL.filter(function(t){return t[2].some(function(u){return cOf(u[0]).teach[u[1]]===id})}).length;
+  var t=tOf(id),sch=t.schools.length===2?'both schools':(t.schools[0]||'no school yet');
+  return {cls:cls,les:les,cov:cov,stu:stu,pv:pv,tp:tp,bank:BANK.filter(function(b){return b[2]===id}).length,
+    line:(cls.length?cls.length+(cls.length===1?' class':' classes'):'No classes yet')+' · '+sch};
+}
+function mineStu(s,id){
+  return Object.keys(s[1]).some(function(k){return s[1][k].some(function(d){return cOf(k).teach[d]===id})})||(s[2]&&s[2][2]===id);
+}
+
+function renderRail(){
+  var h='<h2>This week <button class="lnk" data-s="cal">Calendar</button></h2>',any=0;
+  for(var c=2;c<7;c++){var n=13+c,it=dayItems(n,c);
+    it.ls.forEach(function(x){var l=x.l,s=stat(l),cv=coverText(l);any++;
+      h+='<div class="wk '+l.id+(x.k==='ghost'?' gh':'')+(n===15&&l.id==='sun'?' on':'')+'"><div><b>'+DN[c]+' '+n+'</b><span>'+l.name+'</span><small>'+
+        (cv||(x.k==='ghost'||all()?tn(l.by):ST[s[0]].toLowerCase()))+'</small></div>'+(x.k==='ghost'||all()?av(l.by,'sm'):'')+'<i class="d s'+s[0]+'"></i></div>'});
+    it.ps.forEach(function(x){any++;h+='<div class="wk'+(x.k==='ghost'?' gh':'')+'" style="--c:var(--ink)"><div><b>'+DN[c]+' '+n+'</b><span>Private · '+x.p.kid+'</span><small>'+x.p.time+(all()||x.k==='ghost'?' · '+tn(x.p.by):'')+'</small></div></div>'});
+  }
+  if(!any) h+='<div class="peek" style="border:0">Nothing of yours this week.</div>';
+  if(!all()) h+='<div class="peek">'+(peek?'Showing everyone\'s lessons, faded. ':'Only your lessons. ')+'<button class="lnk" data-peek="'+(peek?0:1)+'">'+(peek?'Only mine':'Show everyone\'s')+'</button></div>';
+  $('rail').innerHTML=h;
+  $('planwho').innerHTML=all()?avAll()+' Everyone\'s week':av(me,'sm')+' '+tn(me)+'\'s week';
+  var k=cOf('sun');
+  $('plancard').innerHTML='<h2>Lesson facts</h2><p><b>Teacher</b> &nbsp;'+av(k.teach.Tue,'sm')+' '+tn(k.teach.Tue)+' <span style="color:var(--mut)">· from "who teaches Sunflowers on Tue"; change it here for one lesson and it becomes a cover day</span></p>'+
+    (!all()&&k.teach.Tue!==me?'<div class="note calm" style="margin:8px 0 0">You are looking at '+tn(k.teach.Tue)+'\'s plan as '+tn(me)+'.</div>':'');
+}
+function renderStu(){
+  var mineC=function(k){return all()||Object.keys(k.teach).some(function(d){return k.teach[d]===me})};
+  var card=function(k,dim){var days=Object.keys(k.teach),n=S.filter(function(s){return s[1][k.id]}).length;
+    return '<div class="cc '+k.id+(dim?' dim':'')+'"><h3>'+k.name+' <small>'+k.school+' · '+k.time+'</small><span>'+n+' students</span></h3><div class="tl">'+
+      days.map(function(d){var t=k.teach[d];return '<span class="tp'+(t===me?' me':'')+'">'+av(t,'sm')+d+' <em>'+tn(t)+'</em></span>'}).join('')+'</div></div>'};
+  var a=C.filter(mineC),b=C.filter(function(k){return !mineC(k)});
+  $('clslist').innerHTML=(all()?'':'<div class="gh"><b>My classes</b><small>'+a.length+'</small></div>')+a.map(function(k){return card(k)}).join('')+
+    (b.length?'<div class="gh"><b>Other teachers\' classes</b><small>'+b.length+' · still open to you</small></div>'+b.map(function(k){return card(k,1)}).join(''):'');
+  $('clsnote').textContent=all()?'every class':'yours first';
+  var list=S.filter(function(s){return all()||!stuMine||mineStu(s,me)});
+  $('stulist').innerHTML=list.map(function(s){
+    var mine=all()||mineStu(s,me);
+    var chips=Object.keys(s[1]).map(function(k){return '<span class="cchip '+k+'"><i></i>'+cOf(k).name+' '+s[1][k].map(function(d){return '<em class="'+(all()||cOf(k).teach[d]===me?'me':'')+'">'+d+'</em>'}).join(' ')+'</span>'}).join('');
+    var mineDays=[];Object.keys(s[1]).forEach(function(k){s[1][k].forEach(function(d){if(cOf(k).teach[d]===me)mineDays.push(d)})});
+    var total=0;Object.keys(s[1]).forEach(function(k){total+=s[1][k].length});
+    return '<div class="r'+(mine?'':' dim')+'"><b class="nm">'+s[0]+'</b><div class="chips">'+chips+'</div><div class="rn">'+
+      (!all()&&mine&&mineDays.length&&mineDays.length<total?'yours on '+mineDays.join(', '):'')+
+      (s[2]?'<span class="pvb">Private '+s[2][0]+' '+s[2][1]+'</span>'+av(s[2][2],'sm'):'')+'</div></div>'}).join('');
+  $('stuview').innerHTML=all()?'':'<span class="seg sm"><button class="'+(stuMine?'on':'')+'" data-stu="1">'+av(me,'sm')+'My students</button><button class="'+(stuMine?'':'on')+'" data-stu="0">All students</button></span>';
+  $('stunote').textContent=all()?'':(stuMine?'in a class on a day you teach, or a private lesson with you':'yours in full, the rest faded');
+  $('stucount').textContent=list.length+' of '+S.length+' students';
+}
+function renderTpl(){
+  var row=function(t,dim){
+    var by={};t[2].forEach(function(u){(by[u[0]]=by[u[0]]||[]).push(u[1])});
+    return '<div class="r t'+(dim?' dim':'')+'"><b class="nm">'+t[0]+'<small>'+t[1]+'</small></b><div class="chips"><span class="cap" style="align-self:center;margin-right:4px">Used by</span>'+
+      Object.keys(by).map(function(k){return '<span class="cchip '+k+'"><i></i>'+cOf(k).name+' '+by[k].map(function(d){return '<em class="'+(all()||cOf(k).teach[d]===me?'me':'')+'">'+d+'</em>'}).join(' ')+'</span>'}).join('')+
+      '</div><div class="rn">'+Object.keys(by).map(function(k){return by[k].map(function(d){return cOf(k).teach[d]})}).join(',').split(',').filter(function(x,i,a){return a.indexOf(x)===i}).map(function(x){return av(x,'sm')}).join('')+'</div></div>'};
+  var mineT=function(t){return all()||t[2].some(function(u){return cOf(u[0]).teach[u[1]]===me})};
+  var a=TPL.filter(mineT),b=TPL.filter(function(t){return !mineT(t)});
+  $('tpllist').innerHTML=(all()?'':'<div class="gh"><b>Used by my classes</b><small>'+a.length+'</small></div>')+a.map(function(t){return row(t)}).join('')+
+    (b.length?'<div class="gh"><b>Other templates</b><small>'+b.length+' · shared; changing one changes it for the teachers who use it</small></div>'+b.map(function(t){return row(t,1)}).join(''):'');
+  $('tplnote').innerHTML=all()?'Every template':'Templates are shared. Yours are the ones a class uses on a day you teach.';
+}
+function renderBank(){
+  var list=BANK.filter(function(b){return !bankMine||all()||b[2]===me});
+  $('banklist').innerHTML=list.map(function(b){return '<div class="r t"><b class="nm">'+b[0]+'<small>'+b[1]+'</small></b><div class="rn">'+av(b[2],'sm')+' Made by '+tn(b[2])+'</div><div class="rn">used in '+b[3]+' plans</div></div>'}).join('');
+  $('bankview').innerHTML=all()?'':'<span class="seg sm"><button class="'+(bankMine?'':'on')+'" data-bank="0">All worksheets</button><button class="'+(bankMine?'on':'')+'" data-bank="1">'+av(me,'sm')+'Made by me</button></span>';
+}
+
+// ---------- profile editor
+function renderEdList(){
+  var h='<button class="p'+(ed==='all'?' on':'')+'" data-ed="all">'+avAll()+'<div><b>Everyone</b><small>Sees everything</small></div></button>';
+  T.forEach(function(x){h+='<button class="p'+(ed===x.id?' on':'')+'" data-ed="'+x.id+'">'+av(x.id)+'<div><b>'+tn(x.id)+'</b><small>'+sum(x.id).line+'</small></div>'+(pcOpens===x.id?'<em>this PC</em>':'')+'</button>'});
+  $('edlist').innerHTML=h+'<button class="btn dash newp" id="ednew">+ New profile</button>';
+}
+function renderSees(){
+  if(ed==='all'){$('seesh').textContent='What Everyone sees';
+    $('sees').innerHTML='<div><b>Calendar</b><span>Every lesson, each with its teacher\'s initial</span></div><div><b>This week</b><span>All teachers\' lessons, by day</span></div><div><b>Students</b><span>All '+S.length+' students, all '+C.length+' classes</span></div><div><b>Templates</b><span>All '+TPL.length+'</span></div><div><b>Worksheets</b><span>All '+BANK.length+'</span></div>';return}
+  var s=sum(ed);$('seesh').textContent='What '+(tOf(ed).name||'this teacher')+' sees';
+  $('sees').innerHTML='<div><b>Calendar</b><span>'+s.les+' lessons in December<i>'+(s.cov?s.cov+' of them a cover day · ':'')+'"+ Everyone\'s" shows the rest, faded</i></span></div>'+
+    '<div><b>This week</b><span>Only their lessons<i>with a "Show everyone\'s" link</i></span></div>'+
+    '<div><b>Students</b><span>'+s.stu+' of '+S.length+' students<i>'+s.cls.length+' of '+C.length+' classes first'+(s.pv?' · '+s.pv+' private lesson'+(s.pv>1?'s':''):'')+'</i></span></div>'+
+    '<div><b>Templates</b><span>'+s.tp+' of '+TPL.length+' first<i>the others stay one click away</i></span></div>'+
+    '<div><b>Worksheets</b><span>All '+BANK.length+', shared<i>'+s.bank+' made by them</i></span></div>';
+}
+function renderEdMid(){
+  if(ed==='all'){$('edmid').innerHTML='<div class="idrow" style="grid-template-columns:auto 1fr"><span class="avs">'+T.slice(0,3).map(function(t){return av(t.id,'lg')}).join('')+'</span><div><h2 style="font-size:25px">Everyone</h2><div style="color:var(--mut)">The see-everything profile. It cannot be renamed or removed.</div></div></div>'+
+    '<div class="sec"><div class="box"><div class="mr"><b style="width:auto;padding-left:8px">Shows every class, teacher and school</b><span>like the app today</span></div><div class="mr"><b style="width:auto;padding-left:8px">Each lesson carries its teacher\'s initial</b><span>so the week stays readable</span></div><div class="mr"><b style="width:auto;padding-left:8px">Good for the office PC, timetabling and moving students</b><span></span></div></div></div>';return}
+  var t=tOf(ed),h='';
+  if(isNew===ed) h+='<div class="banner"><b>New profile.</b> 1. Type the name. 2. Pick the school. 3. Tap the days they teach. Nothing moves from another teacher until you tap it.</div>';
+  h+='<div class="idrow">'+av(ed,'lg')+'<div class="fld"><label>Name <small>shown on plans and chips</small></label><input class="in big" id="fname" value="'+esc(t.name)+'" placeholder="e.g. Ms Lin"></div>'+
+    '<div class="fld"><label>Short name <small>file names</small></label><input class="in" id="fshort" value="'+esc(t.short)+'" placeholder="Lin"></div></div>';
+  h+='<div class="opts"><div class="fld"><label>Colour</label><div class="sws">'+COLS.map(function(c){return '<button class="swc'+(t.col===c?' on':'')+'" style="--t:'+c+'" data-col="'+c+'" aria-label="Colour"></button>'}).join('')+'</div></div>'+
+    '<div class="fld"><label>Schools</label><div class="sws">'+['Uehonmachi','Horie'].map(function(s){return '<button class="pillb'+(t.schools.indexOf(s)>=0?' on':'')+'" data-sch="'+s+'">'+s+'</button>'}).join('')+'</div></div>'+
+    '<div class="fld"><label>Word plan signed as</label><input class="in" style="width:150px" id="fsign" value="'+esc(t.sign||'')+'" placeholder="same as name"></div></div>';
+  var shown=C.filter(function(k){return t.schools.indexOf(k.school)>=0||Object.keys(k.teach).some(function(d){return k.teach[d]===ed})});
+  h+='<div class="sec"><div class="sech"><h3>Classes taught</h3><small>Tap a day to make it '+(esc(t.name)||'theirs')+'\'s. A class can have a different teacher on each day.</small></div><div class="box">'+
+    (shown.length?shown.map(function(k){
+      var days=Object.keys(k.teach),n=days.filter(function(d){return k.teach[d]===ed}).length,oth=days.filter(function(d){return k.teach[d]&&k.teach[d]!==ed}).map(function(d){return k.teach[d]}).filter(function(x,i,a){return a.indexOf(x)===i});
+      return '<div class="mr '+k.id+'"><b>'+k.name+'<small>'+k.school+' · '+k.time+'</small></b>'+days.map(function(d){var o=k.teach[d];
+        return '<button class="dp'+(o===ed?' m':o?'':' none')+'" data-cls="'+k.id+'" data-day="'+d+'">'+d+(o===ed?' ✓':o?' · '+av(o,'sm')+esc(tOf(o).short):' · nobody')+'</button>'}).join('')+
+        '<span>'+(n===0?'not theirs':n===days.length?(days.length>1?'both days':'every '+days[0]):'shared with '+oth.map(tn).join(', '))+'</span></div>'}).join('')
+      :'<div class="mr"><span style="margin:0 auto">Pick a school to list its classes.</span></div>')+'</div></div>';
+  var cv=COVER.filter(function(x){var k=cOf(x.cls),day=DN[new Date(2026,11,x.d).getDay()];return x.by===ed||k.teach[day]===ed});
+  h+='<div class="sec"><div class="sech"><h3>Cover days</h3><small>One lesson, one day, another teacher.</small><button class="lnk" id="addcov">+ Add a cover day</button></div><div class="box">'+
+    (cv.length?cv.map(function(x){var k=cOf(x.cls),dt=new Date(2026,11,x.d),u=k.teach[DN[dt.getDay()]];
+      return '<div class="mr '+k.id+'"><b>'+DN[dt.getDay()]+' '+x.d+' Dec<small>'+k.name+'</small></b><div class="cvt">'+av(x.by,'sm')+(x.by===ed?'covering for '+tn(u):tn(x.by)+' covers for '+tn(u))+'</div>'+
+        '<span>'+(x.d<14?'taught':'coming up')+'</span><button class="x2" data-uncov="'+x.d+x.cls+'" title="Remove">×</button></div>'}).join('')
+      :'<div class="mr"><span style="margin:0 auto 0 12px">None. Add one here, or with "Change teacher for this day" on a lesson in the calendar.</span></div>')+'</div></div>';
+  var pv=S.filter(function(s){return s[2]&&s[2][2]===ed});
+  h+='<div class="sec"><div class="sech"><h3>Private lessons</h3><small>Set on each student\'s page.</small></div><div class="chips">'+
+    (pv.length?pv.map(function(s){return '<span class="pvb">'+s[2][0]+' '+s[2][1]+' · '+s[0]+'</span>'}).join(''):'<span style="color:var(--mut);font-size:13px">None</span>')+'</div></div>';
+  h+='<div class="sec"><div class="sech"><h3>On this PC</h3></div><div class="setl"><button class="tg'+(pcOpens===ed?' on':'')+'" id="edpc" aria-label="This PC opens as this profile"></button>This PC opens as '+(esc(t.name)||'this profile')+
+    '<span style="color:var(--mut)">· other PCs keep their own choice</span><span class="sp"></span><button class="lnk" id="edrm" style="color:var(--mut)">Remove profile…</button></div></div>';
+  $('edmid').innerHTML=h;
+}
+function renderEd(){renderEdList();renderEdMid();renderSees()}
+function render(){renderTop();renderCal();renderRail();renderStu();renderTpl();renderBank();renderEd()}
+function go(s){document.body.dataset.s=s;$('sw').classList.remove('open');$('who').classList.remove('open');renderTop()}
+function newProfile(){
+  var id='t'+Date.now();T.push({id:id,name:'',short:'',col:COLS[T.length%COLS.length],schools:[],sign:''});ed=id;isNew=id;go('ed');render();
+  var f=$('fname');if(f)f.focus();
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button,[data-n]');
+  if(!e.target.closest('#sw')&&!e.target.closest('#who')){$('sw').classList.remove('open');$('who').classList.remove('open')}
+  if(!b) return;
+  var ds=b.dataset;
+  if(b.id==='who'){var o=$('sw').classList.toggle('open');b.classList.toggle('open',o);return}
+  if(ds.me){me=ds.me;sel=null;peek=false;$('sw').classList.remove('open');$('who').classList.remove('open');return render()}
+  if(ds.s&&b.closest('#nav,#rail')) return go(ds.s);
+  if(ds.peek!==undefined){peek=ds.peek==='1';return render()}
+  if(ds.stu!==undefined){stuMine=ds.stu==='1';return renderStu()}
+  if(ds.bank!==undefined){bankMine=ds.bank==='1';return renderBank()}
+  if(ds.n&&ds.id){var n=+ds.n,c=new Date(2026,11,n).getDay();sel=(sel&&sel.n===n&&sel.id===ds.id)?null:{n:n,c:c,id:ds.id};return renderCal()}
+  if(b.id==='shx'){sel=null;return renderCal()}
+  if(b.id==='shcover'){ // hand this one lesson to the next teacher; back to the usual teacher removes the cover
+    var l=lessons(sel.n,sel.c).filter(function(x){return x.id===sel.id})[0];if(!l||l.id==='win')return;
+    var i=(T.indexOf(tOf(l.by))+1)%T.length;COVER=COVER.filter(function(x){return !(x.d===l.n&&x.cls===l.id)});
+    if(T[i].id!==l.usual)COVER.push({d:l.n,cls:l.id,by:T[i].id});return render()}
+  if(b.id==='swedit'){ed=all()?'all':me;return go('ed'),render()}
+  if(b.id==='swnew'||b.id==='ednew') return newProfile();
+  if(b.id==='swpc'){pcOpens=pcOpens===me?'all':me;return render()}
+  if(b.id==='eddone') return go('cal');
+  if(ds.ed){ed=ds.ed;return renderEd()}
+  if(ds.col){tOf(ed).col=ds.col;return render()}
+  if(ds.sch){var t=tOf(ed),k=t.schools.indexOf(ds.sch);if(k>=0)t.schools.splice(k,1);else t.schools.push(ds.sch);t.schools.sort().reverse();return render()}
+  if(ds.cls&&ds.day){var kk=cOf(ds.cls);kk.teach[ds.day]=kk.teach[ds.day]===ed?null:ed;return render()}
+  if(ds.uncov){COVER=COVER.filter(function(x){return x.d+x.cls!==ds.uncov});return render()}
+  if(b.id==='addcov'){ // the mock-up adds an example: this teacher takes the next lesson that is not theirs
+    for(var d=15;d<23;d++){var cc=new Date(2026,11,d).getDay();var f=lessons(d,cc).filter(function(x){return x.by!==ed&&x.usual!==ed&&x.by===x.usual})[0];
+      if(f){COVER.push({d:d,cls:f.id,by:ed});break}}return render()}
+  if(b.id==='edpc'){pcOpens=pcOpens===ed?'all':ed;return render()}
+  if(b.id==='edrm'){if(T.length>1&&ed!=='all'){var gone=ed;T=T.filter(function(x){return x.id!==gone});C.forEach(function(k){Object.keys(k.teach).forEach(function(d){if(k.teach[d]===gone)k.teach[d]=null})});
+    COVER=COVER.filter(function(x){return x.by!==gone});if(me===gone)me='all';if(pcOpens===gone)pcOpens='all';ed='all';render()}return}
+});
+// typing a name must not redraw the form (the caret would jump): update everything around it instead
+document.addEventListener('input',function(e){
+  var t=tOf(ed);if(!t)return;
+  if(e.target.id==='fname'){t.name=e.target.value;var parts=t.name.trim().split(/\s+/);if(isNew===ed){t.short=parts[parts.length-1]||'';t.sign=t.name;$('fshort').value=t.short;$('fsign').value=t.sign}}
+  else if(e.target.id==='fshort')t.short=e.target.value;
+  else if(e.target.id==='fsign')t.sign=e.target.value;
+  else return;
+  renderTop();renderEdList();renderSees();
+  var a=document.querySelector('#edmid .idrow .av');if(a)a.textContent=(t.short||t.name||'?').charAt(0).toUpperCase();
+});
+// #switch opens the switcher, #editor the profile editor, #as=cole / #as=all picks a profile
+(location.hash.slice(1).split('&')).forEach(function(p){
+  if(p.indexOf('as=')===0&&(p.slice(3)==='all'||tOf(p.slice(3))))me=p.slice(3);
+  if(p==='editor')document.body.dataset.s='ed';
+  if(p==='peek')peek=true;
+  if(/^s=/.test(p))document.body.dataset.s=p.slice(2);
+});
+render();
+if(/(^|[#&])switch/.test(location.hash)){$('sw').classList.add('open');$('who').classList.add('open')}
+</script>
+</body>
+</html>
